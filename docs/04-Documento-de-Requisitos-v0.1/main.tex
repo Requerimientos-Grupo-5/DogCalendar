@@ -1,0 +1,2499 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={v0.1},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{v0.1}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2996}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5560}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Asignatura}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+Ingeniería de Requerimientos
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Proyecto}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Sistema web de agendamiento y gestión para un centro canino de
+adiestramiento
+\end{quote}
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Equipo}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Grupo 5
+\end{quote}
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Integrantes}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Brandon Macas Mateo Rojas Christian Vaca Damian Acosta Rafael Vargas
+Ismael Chalan
+\end{quote}
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Stakeholder principal}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+José Luis Andrade Camacho, propietario del centro canino
+\end{quote}
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Versión}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+0.1
+\end{quote}
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Fecha}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+01/11/2026
+\end{quote}
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Curso}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+3-SI-A
+\end{quote}
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Estado}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+En proceso de confirmación total
+\end{quote}
+\end{minipage} \\
+\end{longtable}
+}
+
+\section{Control de versiones}\label{control-de-versiones}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1349}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1868}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2281}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4502}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Versión}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Fecha}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Responsable}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Descripción}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{0.1} & 01/11/2026 & Equipo & Primera versión de requisitos
+obtenidos mediante el proceso de elicitación \\
+\end{longtable}
+}
+
+\section{Relación con el Project
+Charter}\label{relaciuxf3n-con-el-project-charter}
+
+\subsection{Propósito}\label{propuxf3sito}
+
+\begin{quote}
+Este documento complementa el Project Charter mediante la identificación
+y documentación inicial de los requisitos que deberá satisfacer la
+solución propuesta.
+\end{quote}
+
+\subsection{Relación con el Charter}\label{relaciuxf3n-con-el-charter}
+
+\begin{quote}
+El Project Charter define principalmente:
+\end{quote}
+
+\begin{itemize}
+\item
+  problema;
+\item
+  necesidad;
+\item
+  objetivo;
+\item
+  alcance inicial;
+\item
+  stakeholders;
+\item
+  contexto del proyecto.
+\end{itemize}
+
+\begin{quote}
+El presente documento profundiza en:
+\end{quote}
+
+\begin{itemize}
+\item
+  requisitos de negocio;
+\item
+  requisitos funcionales;
+\item
+  requisitos no funcionales;
+\item
+  reglas de negocio;
+\item
+  trazabilidad de los requisitos.
+\end{itemize}
+
+\begin{quote}
+\textbf{Importante: el estado de cada requisito se detalla en la sección
+12. Los requisitos que no figuran como Validados siguen pendientes de
+validación o de aclaración con el stakeholder.}
+\end{quote}
+
+\section{Contexto del proyecto}\label{contexto-del-proyecto}
+
+\subsection{Problema}\label{problema}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 0\tabcolsep) * \real{1.0000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Descripción}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+José Luis es propietario de un centro canino donde ofrece adiestramiento
+y, a sus clientes de adiestramiento o de muchos años, guardería y
+hospedaje. Toda la agenda depende de él y la lleva casi de memoria y por
+chats de WhatsApp. Como consecuencia, olvida citas ya agendadas, agenda
+a dos clientes en el mismo horario, pierde direcciones y datos de
+clientes y perros, y no tiene un registro claro de los montos que cada
+cliente debe pagar.
+
+La ayudante fija no accede directamente a la agenda y el personal debe
+consultarle al propietario los datos de cada
+
+perro, por ejemplo para administrar un medicamento. Agendar una cita
+toma como mínimo 15 minutos. El resultado es insatisfacción y pérdida de
+clientes. \\
+\end{longtable}
+}
+
+\subsection{Necesidad}\label{necesidad}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 0\tabcolsep) * \real{1.0000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Descripción}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Nuestro stakeholder es el propietario de un centro de adiestramiento
+canino, un negocio que ofrece hospedaje, guardería, adiestramiento y
+servicio a domicilio, funciona hoy de manera informal, depende casi por
+completo de la memoria de su propietario y de conversaciones dispersas
+en WhatsApp, Facebook e Instagram, sin un registro fijo ni compartido.
+Esto provoca olvidos de citas, sobreagendamiento y cruces de horarios,
+además de pérdida de datos de clientes y de perros, falta de control
+sobre fechas de servicio y cobros, y ausencia de métricas y políticas
+definidas. A la vez, la colaboradora no tiene acceso directo a la agenda
+ni a la información de los perros, por lo que todo depende del dueño.
+Por ello, el cliente necesita un sistema compartido que le permita
+registrar sus citas sin cruces, conservar ordenadamente la información
+de los clientes y de los canes, controlar servicios, cupos y cobros, y
+comunicarse con su equipo sin depender de su memoria. Con esto se busca
+reducir errores y pérdida de clientes, mejorar la calidad de la atención
+y eliminar la dependencia total de una sola persona. \\
+\end{longtable}
+}
+
+\subsection{Objetivo}\label{objetivo}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 0\tabcolsep) * \real{1.0000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Descripción}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Reemplazar el agendamiento manual y el registro mental por un sistema
+web que permita agendar y organizar las citas sin cruces, enviar
+recordatorios, centralizar los datos de clientes y perros, controlar los
+servicios y los cobros, y dar acceso al personal según su rol. Con esto
+se busca reducir el tiempo de agendamiento y mejorar la atención a los
+clientes. \\
+\end{longtable}
+}
+
+\subsection{Solución propuesta}\label{soluciuxf3n-propuesta}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 0\tabcolsep) * \real{1.0000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Descripción}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Un aplicativo web accesible desde celular y computador, sin instalación.
+El equipo lo recomendó durante las entrevistas 1 y 2 frente a una app
+móvil, que obligaría a los clientes a descargarla, y a un sistema local,
+que solo funcionaría desde un dispositivo. El stakeholder aceptó la
+recomendación.
+
+El sistema permitirá agendar citas dentro del horario de atención, dar
+acceso a la agenda y a las fichas de los perros según el rol, y enviar
+recordatorios por WhatsApp o correo. También controlará hospedaje,
+guardería,
+
+adiestramiento, cupos, pertenencias, cobros y descuentos. También
+cuidará los datos personales de clientes y empleados, como pide la Ley
+Orgánica de Protección de Datos Personales (LOPDP) del Ecuador (RF-29,
+RF-30 y RF-32), y evitará destellos en pantalla que puedan afectar a
+personas con epilepsia (RF-31). \\
+\end{longtable}
+}
+
+\section{Stakeholders relacionados con los
+requisitos}\label{stakeholders-relacionados-con-los-requisitos}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1038}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2697}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2074}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4190}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{ID}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Stakeholder}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Rol}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Interés / necesidad}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{ST-01} & José Luis & Propietario & Dueño y adiestrador
+principal. Necesita ordenar su agenda, no olvidar citas ni cobros, tener
+los datos en un solo lugar y recibir los recordatorios en su WhatsApp.
+Es el responsable de los datos personales de clientes y empleados. \\
+\textbf{ST-02} & Ayudante fija & Empleada, usuario de primer nivel &
+Necesita ver la agenda y consultar y editar las notas de cada perro.
+Trabaja con los perros que están en guardería. Lo que hace en el sistema
+queda registrado (RF-26). \\
+\textbf{ST-03} & Ayudante ocasional & Empleado, usuario de segundo nivel
+& Necesita consultar la agenda y la información de los perros. Solo
+tiene permiso de lectura. Lo que hace en el sistema queda registrado
+(RF-26). \\
+\textbf{ST-04} & Clientes (dueños de los perros) & Usuario & Necesitan
+agendar y reagendar con rapidez, recibir recordatorios y confirmar
+asistencia sin descargar una aplicación. Necesitan saber qué datos suyos
+se guardan y poder pedir que los corrijan o los borren. \\
+\textbf{ST-05} & Personas que están en la dirección del servicio a
+domicilio & Tercero afectado & Su dirección queda guardada en la cita
+(RF-17). Solo se debe guardar lo necesario para llegar. \\
+\textbf{ST-06} & Veterinario que designa el dueño & Tercero & Atiende al
+can si se enferma (RN-13). Solo debe recibir los datos del can y del
+cliente que necesite. \\
+\textbf{ST-07} & Proveedores de WhatsApp Business, correo y alojamiento
+& Proveedor externo & Manejan datos de los clientes para enviar
+recordatorios y guardar la información. Solo deben recibir lo
+necesario. \\
+\textbf{ST-08} & Superintendencia de Protección de Datos Personales &
+Autoridad de control & Controla que se cumpla la LOPDP y recibe las
+denuncias de los clientes. \\
+\textbf{ST-09} & Usuarios con epilepsia u otras enfermedades
+neurológicas & Usuario afectado & Pueden tener una crisis si la pantalla
+tiene destellos o parpadeos. Necesitan una pantalla estable (RF-31). \\
+\end{longtable}
+}
+
+\section{Requisitos de negocio}\label{requisitos-de-negocio}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0829}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3928}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2278}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1062}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1903}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{ID}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Descripción (objetivo o necesidad de negocio)}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Fuente}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Prioridad}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Estado}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{RB-01} & Evitar que las citas se pierdan o se crucen, para
+atender bien a los clientes y no perderlos. & Documento de problemas:
+PP-01, PP-02, PP-05, PP-09 & Alta & \textbf{Aceptado} \\
+\textbf{RB-02} & Reducir el tiempo de agendamiento, que hoy toma 15
+minutos o más. & Entrevistas 1 y 2; Documento de problemas: PP-10 & Alta
+& \textbf{Aceptado} \\
+\textbf{RB-03} & Contar con un registro confiable de clientes, perros,
+servicios e historial, en lugar del registro mental y los chats. &
+Documento de problemas: PP-04, PS-03, PS-06, PS-20 & Alta &
+\textbf{Aceptado} \\
+\textbf{RB-04} & Compartir la agenda y la información de cada perro
+entre el propietario y su personal, con permisos según el rol. &
+Entrevistas 1 y 2; Documento de problemas: PP-07, PS-07, PS-09, PS-10 &
+Alta & \textbf{Aceptado} \\
+\textbf{RB-05} & Llevar un control claro de cobros, abonos, gastos extra
+y descuentos. & Entrevistas 1 y 2; Documento de problemas: PS-02, PS-11
+& Alta & \textbf{Aceptado} \\
+\textbf{RB-06} & Controlar cupos, fechas y requisitos de hospedaje,
+guardería y adiestramiento, sobre todo en temporada alta. & Entrevistas
+1 y 2; Documento de problemas: PS-01, PS-08, PS-14, PS-15, PS-19 & Media
+& \textbf{Aceptado} \\
+\textbf{RB-07} & Identificar a los clientes activos para darles
+seguimiento. & Documento de problemas: PS-05 & Media &
+\textbf{Negado} \\
+\textbf{RB-09} & Cuidar los datos personales de clientes y empleados y
+cumplir la LOPDP. & Análisis del equipo; LOPDP & Alta &
+\textbf{Pendiente de validación} \\
+\end{longtable}
+}
+
+\section{Requisitos funcionales}\label{requisitos-funcionales}
+
+\subsection{Convención de
+identificación}\label{convenciuxf3n-de-identificaciuxf3n}
+
+\begin{quote}
+Los requisitos funcionales se identifican como RF-01, RF-02, RF-03, etc.
+\end{quote}
+
+\subsection{Matriz de requisitos
+funcionales}\label{matriz-de-requisitos-funcionales}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0829}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3840}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1661}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2114}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1556}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{ID}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Requisito funcional}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Actor / usuario}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Fuente}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Estado}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{RF-01} & El sistema debe permitir registrar cada cita con el
+cliente, el can, el tipo de servicio, la fecha, la hora, la duración
+estimada, el responsable de la atención y la modalidad (en el centro de
+adiestramiento o a domicilio). &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Cliente, administrador
+\end{quote}
+\end{minipage} & Entrevistas 1 y 2; Documento de problemas: PP-04,
+PP-06, PP-10, PS-12, PS-18 & \textbf{Validado} \\
+\textbf{RF-02} & El sistema debe validar la disponibilidad del
+responsable antes de guardar una cita e impedir que se agenden dos citas
+en el mismo horario para la misma persona. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Sistema
+\end{quote}
+\end{minipage} & Documento de problemas: PP-02, PP-05, PP-09 &
+\textbf{Validado} \\
+\textbf{RF-03} & El sistema debe mostrar la agenda en vista diaria,
+semanal y mensual, con la posibilidad de filtrarla por responsable y por
+tipo de servicio. & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Administrador, personal
+\end{quote}
+\end{minipage} & Documento de problemas: PP-01, PP-03 &
+\textbf{Validado} \\
+\textbf{RF-04} & El sistema debe enviar recordatorios automáticos de
+cada cita al entrenador asignado y al cliente. 24 horas antes le llega
+al administrador una lista con el itinerario del día para confirmar la
+asistencia, y 45 minutos antes se le recuerda la cita al cliente. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Sistema, administrador, cliente
+\end{quote}
+\end{minipage} & Entrevistas 1 y 2; Documento de problemas: PP-01, PP-05
+& \textbf{Validado} \\
+\textbf{RF-05} & El sistema debe permitir reagendar o cancelar una cita
+por parte del administrador y del cliente, registrando el motivo, quién
+realizó el cambio y el historial completo de modificaciones. Esto
+incluirá la opción de cancelar las citas de todo un día en caso de una
+emergencia. & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Administrador, cliente
+\end{quote}
+\end{minipage} & Documento de problemas: PP-03, PP-05, PP-08 &
+\textbf{Validado} \\
+\textbf{RF-06} & El sistema debe permitir asignar las citas entre el
+dueño y su colaboradora según la disponibilidad y la carga de trabajo de
+cada uno. & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Administrador
+\end{quote}
+\end{minipage} & Entrevistas 1 y 2; Documento de problemas: PP-07 &
+\textbf{Validado} \\
+\textbf{RF-07} & Si hay un cruce de horarios, el sistema debe avisar al
+usuario y proponer horarios libres de los responsables disponibles, para
+que nadie atienda a dos clientes a la vez. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Administrador, cliente
+\end{quote}
+\end{minipage} & Documento de problemas: PP-09 & \textbf{Validado} \\
+\textbf{RF-08} & El sistema debe permitir el agendamiento dentro del
+horario laboral (8:00 a 18:00) y los días no laborables deberán ser
+registrados como excepción autorizada, como los días domingos. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Administrador
+\end{quote}
+\end{minipage} & Entrevistas 1 y 2; Documento de problemas: PS-17 &
+\textbf{Validado} \\
+\textbf{RF-09} & El sistema debe registrar la ficha de cada cliente con
+el nombre, número de cédula, su dirección (en caso de hospedaje o
+adiestramiento a domicilio), número de teléfono, fecha de registro e
+historial de servicios contratados. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Administrador, personal
+\end{quote}
+\end{minipage} & Documento de problemas: PP-04, PS-03, PS-06 &
+\textbf{Validado} \\
+\textbf{RF-10} & El sistema debe registrar la ficha de cada can con
+nombre, raza, edad, enfermedades, medicamentos, dosis y observaciones
+(comportamiento y avance previo). Solo el administrador y el usuario de
+primer nivel pueden crear y editar la ficha. El usuario de segundo nivel
+solo la consulta (RN-12). Los campos obligatorios se confirman con el
+stakeholder (Q-03). & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Administrador, personal
+\end{quote}
+\end{minipage} & Entrevistas 1 y 2; Documento de problemas: PP-04,
+PS-03, PS-07, PS-20 & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de aclaración}
+\end{quote}
+\end{minipage} \\
+\textbf{RF-11} & El sistema debe mostrar información visible al personal
+cuando ellos realizan una búsqueda con el nombre del can, la información
+que se debe mostrar es: tipo de comportamiento, enfermedades,
+tratamiento médico y dosis de medicamento. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Personal
+\end{quote}
+\end{minipage} & Entrevistas 1 y 2; Documento de problemas: PS-07 &
+\textbf{Validado} \\
+\textbf{RF-12} & El sistema debe clasificar automáticamente a los
+clientes como activos o inactivos según la frecuencia con la que
+utilizan los servicios. & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Sistema, administrador
+\end{quote}
+\end{minipage} & Documento de problemas: PS-05 & \textbf{Validado} \\
+\textbf{RF-13} & El sistema debe registrar el carné de vacunas (apartado
+de confirmación de vacunas al día) y la aplicación de la pipeta
+antipulgas de cada can, y avisar cuando falte alguno de los dos antes de
+confirmar el ingreso del can. A qué servicios se aplica se define en
+Q-02 (por ahora, hospedaje). &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Administrador, personal
+\end{quote}
+\end{minipage} & Entrevistas 1 y 2; Documento de problemas: PS-14 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de aclaración}
+\end{quote}
+\end{minipage} \\
+\textbf{RF-14} & El sistema debe registrar cada hospedaje con su fecha
+de inicio y de finalización, y avisar con anticipación de los ingresos y
+salidas programados. & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Administrador, personal
+\end{quote}
+\end{minipage} & Documento de problemas: PS-01 & \textbf{Validado} \\
+\textbf{RF-15} & El sistema debe registrar el adiestramiento (programa
+de 4 semanas por cada uno de los 3 niveles) y la guardería, con sus
+fechas de inicio y fin y con el respectivo avance de cada can. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Administrador, personal
+\end{quote}
+\end{minipage} & Entrevistas 1 y 2; Documento de problemas: PS-08, PS-20
+& \textbf{Validado} \\
+\textbf{RF-16} & El sistema debe controlar los cupos disponibles de
+hospedaje (15 entre jaulas y kennels) y permitir reservas anticipadas
+con una lista de espera para temporada alta, visible solo para el
+administrador, con la posibilidad de deshabilitar el servicio de
+hospedaje cuando sea necesario. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Administrador, cliente
+\end{quote}
+\end{minipage} & Entrevistas 1 y 2; Documento de problemas: PS-15, PS-19
+& \textbf{Validado} \\
+\textbf{RF-17} & El sistema debe guardar la dirección del servicio a
+domicilio dentro de la propia cita, junto con un enlace a su ubicación
+en el mapa. & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Administrador, personal
+\end{quote}
+\end{minipage} & Documento de problemas: PS-06 & \textbf{Validado} \\
+\textbf{RF-18} & El sistema debe dar acceso a la agenda y a la ficha del
+can según el rol: administrador, usuario de primer nivel, usuario de
+segundo nivel y cliente. El cliente solo ve sus propias citas y las
+fichas de sus canes. & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Administrador, personal, cliente
+\end{quote}
+\end{minipage} & Entrevistas 1 y 2; Documento de problemas: PP-06,
+PP-07, PS-09 & \textbf{Validado} \\
+\textbf{RF-19} & El sistema debe notificar a la persona de turno las
+llegadas y los retiros de perros programados para el día (hospedaje y
+guardería). & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Personal de turno
+\end{quote}
+\end{minipage} & Documento de problemas: PS-10 & \textbf{Validado} \\
+\textbf{RF-20} & El sistema debe permitir registrar el retraso de un
+cliente y notificar al personal. Esto no afecta a la siguiente cita, se
+debe reagendar una nueva cita para otra fecha si el cliente aún desea el
+servicio. & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Administrador, personal
+\end{quote}
+\end{minipage} & Documento de problemas: PS-10 & \textbf{Validado} \\
+\textbf{RF-21} & El sistema debe registrar por cada cliente los abonos,
+el saldo pendiente y los gastos extra, como comida o medicamentos. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Administrador
+\end{quote}
+\end{minipage} & Entrevistas 1 y 2; Documento de problemas: PS-02, PS-11
+& \textbf{Validado} \\
+\textbf{RF-22} & El sistema debe generar la cuenta total al finalizar el
+hospedaje, la guardería o el adiestramiento, según sus fechas de
+finalización, y llevar un registro de confirmación después de cada pago.
+& \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Administrador
+\end{quote}
+\end{minipage} & Entrevistas 1 y 2; Documento de problemas: PS-02,
+PS-08, PS-11 & \textbf{Validado} \\
+\textbf{RF-23} & El sistema debe administrar un catálogo de tarifas por
+servicio y registrar cada descuento (``Si es más de un perro para
+adiestramiento cobro \$50 menos por perro. Si son ya clientes míos el
+hospedaje se los dejo a mínimo \$10 el día. O si son más de 10 días
+también suelo redondear"), aplicado junto con su motivo (opcional, bajo
+responsabilidad del administrador) y la cantidad de descuento. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Administrador
+\end{quote}
+\end{minipage} & Entrevistas 1 y 2; Documento de problemas: PS-11 &
+\textbf{Validado} \\
+\textbf{RF-24} & El sistema debe registrar las sugerencias de los
+clientes en un apartado, que permita la lectura únicamente del
+administrador. & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Cliente, administrador
+\end{quote}
+\end{minipage} & Análisis del equipo & \textbf{Validado} \\
+\textbf{RF-25} & El sistema debe gestionar usuarios con roles
+diferenciados (dueño/administrador, empleados y clientes), cada uno con
+sus propios permisos. El administrador puede crear, modificar y
+desactivar usuarios, y un usuario desactivado pierde el acceso al
+instante. & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Administrador
+\end{quote}
+\end{minipage} & Entrevistas 1 y 2; Documento de problemas: PP-06, PS-09
+& \textbf{Validado} \\
+\textbf{RF-26} & El sistema debe registrar qué usuario creó, modificó o
+canceló cada cita o cobro, junto con la fecha y la hora del cambio. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Sistema
+\end{quote}
+\end{minipage} & Análisis del equipo; Documento de problemas: PP-08 &
+\textbf{Validado} \\
+\textbf{RF-27} & El sistema debe permitir registrar las cosas que envían
+los dueños de los canes por categorías (alimento/snacks con el tipo y
+descripción, también objetos personales (apartado para escribir) y
+medicamentos (apartado para escribir). &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Personal
+\end{quote}
+\end{minipage} & Entrevistas 1 y 2; Documento de problemas: PS-21 &
+\textbf{Validado} \\
+\textbf{RF-28} & El sistema debe ser de tipo ``sistema web''. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Todos
+\end{quote}
+\end{minipage} & Entrevistas 1 y 2; Documento de problemas: PP-06, PS-12
+& \textbf{Validado} \\
+\textbf{RF-29} & El sistema debe pedirle al cliente permiso para
+enviarle recordatorios por WhatsApp o correo, dejarle escoger o cambiar
+el canal y dejarle cancelar los recordatorios cuando quiera. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Cliente
+\end{quote}
+\end{minipage} & Análisis del equipo; LOPDP & \textbf{Pendiente de
+validación} \\
+\textbf{RF-30} & El sistema debe mostrar a cada rol solo los datos
+personales que necesita. El cliente ve únicamente sus datos, los de sus
+canes y sus citas. Los empleados ven los datos de clientes que necesitan
+para atender la cita. La cédula y los cobros solo los ve el
+administrador. & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Todos
+\end{quote}
+\end{minipage} & Análisis del equipo; LOPDP & \textbf{Pendiente de
+validación} \\
+\textbf{RF-31} & El sistema no debe usar animaciones, parpadeos ni
+destellos que se repitan más de tres veces por segundo, para no provocar
+una crisis a personas con epilepsia u otras enfermedades neurológicas
+parecidas. Las alertas y los avisos se muestran con color y texto fijos,
+y el usuario puede desactivar las animaciones. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Todos
+\end{quote}
+\end{minipage} & Análisis del equipo & \textbf{Pendiente de
+validación} \\
+\textbf{RF-32} & El sistema debe manejar los datos personales de
+clientes y empleados como pide la Ley Orgánica de Protección de Datos
+Personales (LOPDP) del Ecuador: pedir solo los datos que hacen falta,
+avisarle al cliente para qué se usan y poder mostrarle, corregirle o
+borrarle sus datos cuando él lo pida. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Cliente, administrador
+\end{quote}
+\end{minipage} & Análisis del equipo; LOPDP & \textbf{Pendiente de
+validación} \\
+\end{longtable}
+}
+
+\section{Requisitos no funcionales}\label{requisitos-no-funcionales}
+
+\subsection{Convención}\label{convenciuxf3n}
+
+\begin{quote}
+Los requisitos no funcionales se identifican como RNF-01, RNF-02,
+RNF-03, etc.
+\end{quote}
+
+\subsection{Matriz de requisitos no
+funcionales}\label{matriz-de-requisitos-no-funcionales}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0929}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1507}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3810}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2104}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1651}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{ID}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Categoría}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Requisito}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Fuente}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Estado}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{RNF-01} & Usabilidad &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+El registro de una cita debe completarse en un máximo de 20 minutos.
+(Mejora por nuestra parte, si es posible).
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2; Documento de problemas: PP-10
+\end{quote}
+\end{minipage} & \textbf{Validado} \\
+\textbf{RNF-02} & Compatibilidad &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+El sistema debe funcionar principalmente bien en smartphones, ya que es
+el dispositivo el cual opera actualmente el negocio y por lo tanto es el
+dispositivo más usado en general.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2
+\end{quote}
+\end{minipage} & \textbf{Validado} \\
+\textbf{RNF-03} & Usabilidad &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+El sistema debe estar en español y utilizar fechas en formato
+dd/mm/aaaa, montos en dólares (USD) y la hora oficial de Ecuador.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2
+\end{quote}
+\end{minipage} & \textbf{Validado} \\
+\textbf{RNF-05} & Disponibilidad &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+El sistema debe estar disponible las 24 horas de los 7 días de la
+semana. Los domingos no se pueden agendar citas (RF-08).
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2; Documento de problemas: PS-17
+\end{quote}
+\end{minipage} & \textbf{Validado} \\
+\textbf{RNF-06} & Disponibilidad &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Los recordatorios de RF-04 (24 horas y 45 minutos antes de la cita)
+deben reintentarse automáticamente si el envío falla (mediante protocolo
+de reintento).
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2; Documento de problemas: PP-01
+\end{quote}
+\end{minipage} & \textbf{Validado} \\
+\textbf{RNF-07} & Disponibilidad &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+El sistema debe realizar dos respaldos automáticos diarios (principal y
+de emergencia) y permitir la recuperación de la información ante fallos.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y2; Documento de problemas: PP-04, PS-03
+\end{quote}
+\end{minipage} & \textbf{Validado} \\
+\textbf{RNF-08} & Seguridad &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+El sistema debe pedir autenticación a cada usuario y limitar la
+información que ve según su rol (administrador, usuario de primer nivel,
+usuario de segundo nivel y cliente).
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2; Documento de problemas: PS-09
+\end{quote}
+\end{minipage} & \textbf{Validado} \\
+\textbf{RNF-10} & Rendimiento &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+El sistema debe evitar dobles reservas cuando varios usuarios intenten
+agendar el mismo horario de forma simultánea, mediante un protocolo de
+espera momentánea.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2; Documento de problemas: PP-02
+\end{quote}
+\end{minipage} & \textbf{Validado} \\
+\textbf{RNF-11} & Rendimiento &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+La información debe sincronizarse en tiempo real entre los dispositivos
+del dueño y de los empleados.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2; Documento de problemas: PS-09
+\end{quote}
+\end{minipage} & \textbf{Validado} \\
+\textbf{RNF-12} & Rendimiento &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+El sistema debe tener un tiempo de respuesta de 2 segundos o menos al
+pasar de un apartado a otro.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2; Documento de problemas: PP-10
+\end{quote}
+\end{minipage} & \textbf{Validado} \\
+\textbf{RNF-13} & Operación &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+El sistema no debe dejar agendar citas para el mismo día. La cita más
+próxima es la del día siguiente (RN-03).
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2
+\end{quote}
+\end{minipage} & \textbf{Validado} \\
+\textbf{RNF-14} & Compatibilidad &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Los recordatorios de cada cita deben enviarse al WhatsApp del
+stakeholder y, según la elección de cada cliente, a su correo o a su
+WhatsApp.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2; Documento de problemas: PP-01
+\end{quote}
+\end{minipage} & \textbf{Validado} \\
+\end{longtable}
+}
+
+\begin{quote}
+\emph{Categorías posibles: rendimiento, seguridad, usabilidad,
+disponibilidad, compatibilidad, mantenibilidad, escalabilidad y
+accesibilidad.}
+\end{quote}
+
+\section{Reglas de negocio}\label{reglas-de-negocio}
+
+\begin{quote}
+Convención: RN-01, RN-02, RN-03, etc.
+\end{quote}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0829}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4151}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1713}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1556}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1750}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{ID}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Regla de negocio}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Fuente}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Requisitos relacionados}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Estado}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{RN-01} & El centro atiende de 8:00 a 18:00 y no se agenda los
+domingos. & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2
+\end{quote}
+\end{minipage} & RF-08, RNF-05 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de validación}
+\end{quote}
+\end{minipage} \\
+\textbf{RN-02} & Duración estimada: evaluación presencial de 30 a 40
+minutos como máximo, clase de adiestramiento de 30 minutos y visita a
+las instalaciones de 15 minutos. En citas a domicilio se suman 15
+minutos de ida y 15 de regreso. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2
+\end{quote}
+\end{minipage} & RF-01 & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de validación}
+\end{quote}
+\end{minipage} \\
+\textbf{RN-03} & No se pueden agendar citas para el mismo día. La cita
+más próxima es la del día siguiente. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2
+\end{quote}
+\end{minipage} & RNF-13 & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de validación}
+\end{quote}
+\end{minipage} \\
+\textbf{RN-04} & El hospedaje tiene un máximo de 15 cupos entre jaulas y
+kennels. & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2
+\end{quote}
+\end{minipage} & RF-16 & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de validación}
+\end{quote}
+\end{minipage} \\
+\textbf{RN-05} & La guardería y el hospedaje se ofrecen a clientes de
+adiestramiento o a clientes de muchos años. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2
+\end{quote}
+\end{minipage} & RF-14, RF-16 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de validación}
+\end{quote}
+\end{minipage} \\
+\textbf{RN-06} & Todo perro que ingresa a las instalaciones debe tener
+las vacunas al día y una pipeta antipulgas. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2
+\end{quote}
+\end{minipage} & RF-13 & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de validación}
+\end{quote}
+\end{minipage} \\
+\textbf{RN-07} & Los métodos de pago aceptados son efectivo y
+transferencia. & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2
+\end{quote}
+\end{minipage} & RF-22 & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de validación}
+\end{quote}
+\end{minipage} \\
+\textbf{RN-08} & La guardería y el hospedaje se cobran al final del
+servicio. El sistema no exige el pago anticipado; solo notifica el
+cobro. & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2; Documento de problemas: PS-11
+\end{quote}
+\end{minipage} & RF-21, RF-22 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de validación}
+\end{quote}
+\end{minipage} \\
+\textbf{RN-09} & Descuentos: \$50 menos por perro cuando hay más de un
+perro en adiestramiento; hospedaje desde \$10 el día para clientes de
+muchos años; redondeo de la tarifa en estadías de más de 10 días. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2
+\end{quote}
+\end{minipage} & RF-23 & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de validación}
+\end{quote}
+\end{minipage} \\
+\textbf{RN-10} & El adiestramiento tiene 3 niveles de 4 semanas cada
+uno: obediencia básica; destrezas, vínculo con el dueño y socialización;
+y comportamiento libre en un lugar seguro. Quien lo desee puede
+continuar con adiestramiento especializado bajo la misma modalidad. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2; Documento de problemas: PS-08
+\end{quote}
+\end{minipage} & RF-15 & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de validación}
+\end{quote}
+\end{minipage} \\
+\textbf{RN-11} & Las evaluaciones y el adiestramiento los realiza el
+propietario. La ayudante fija también trabaja con los perros que están
+en guardería. & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2
+\end{quote}
+\end{minipage} & RF-06 & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de validación}
+\end{quote}
+\end{minipage} \\
+\textbf{RN-12} & Solo el propietario y la ayudante fija pueden ver y
+editar las notas de un perro. El ayudante ocasional solo puede verlas. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2
+\end{quote}
+\end{minipage} & RF-11, RF-18, RF-25 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de validación}
+\end{quote}
+\end{minipage} \\
+\textbf{RN-13} & La comida la deja el dueño. Si se acaba o la estadía se
+prolonga, el propietario la compra y el valor se suma a la cuenta. Si el
+perro se enferma, se notifica al dueño y se lo lleva al veterinario que
+este designe. & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2
+\end{quote}
+\end{minipage} & RF-21, RF-27 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de validación}
+\end{quote}
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{ID}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Regla de negocio}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Fuente}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Requisitos relacionados}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Estado}
+\end{quote}
+\end{minipage} \\
+\textbf{RN-14} & La temporada alta abarca casi todo el año, excepto el
+inicio de clases y enero, con más hospedajes en feriados. No cambian los
+precios ni se ofrecen promociones. &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2
+\end{quote}
+\end{minipage} & RF-16, RF-23 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de validación}
+\end{quote}
+\end{minipage} \\
+\textbf{RN-15} & Los recordatorios se envían el día anterior para
+confirmar asistencia y 45 minutos antes de la cita, de preferencia al
+WhatsApp del propietario. & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2
+\end{quote}
+\end{minipage} & RF-04, RNF-14 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de validación}
+\end{quote}
+\end{minipage} \\
+\end{longtable}
+}
+
+\section{Matriz de trazabilidad}\label{matriz-de-trazabilidad}
+
+\subsection{Trazabilidad hacia la
+fuente}\label{trazabilidad-hacia-la-fuente}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1763}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2490}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2906}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2842}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Requisito}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Fuente}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pregunta / evidencia}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Necesidad relacionada}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{RF-01} & Entrevistas 1 y 2; Documento de problemas: PP-04,
+PP-06, PP-10, PS-12, PS-18 & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: se acordó definir la duración estimada de cada tipo
+de cita y mostrarla al cliente al agendar. Documento de problemas:
+registro mental y agendamiento lento.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-01, N-03, N-08
+\end{quote}
+\end{minipage} \\
+\textbf{RF-02} & Documento de problemas: PP-02, PP-05, PP-09 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+El propietario sobreagenda y a veces atiende a dos clientes a la vez.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-01, N-02
+\end{quote}
+\end{minipage} \\
+\textbf{RF-03} & Documento de problemas: PP-01, PP-03 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Olvida citas ya agendadas y debe mover muchas a otro día u hora.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-01, N-02
+\end{quote}
+\end{minipage} \\
+\textbf{RF-04} & Entrevistas 1 y 2; Documento de problemas: PP-01, PP-05
+& \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: recordatorio el día anterior para confirmar
+asistencia y 45 minutos antes de la cita.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-01, N-02
+\end{quote}
+\end{minipage} \\
+\textbf{RF-05} & Documento de problemas: PP-03, PP-05, PP-08 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+No existe política de cancelación ni proceso de reagendamiento.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-01, N-02
+\end{quote}
+\end{minipage} \\
+\textbf{RF-06} & Entrevistas 1 y 2; Documento de problemas: PP-07 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: el propietario realiza evaluaciones y adiestramiento;
+la ayudante fija trabaja con los perros en guardería. No hay un sistema
+para repartir las citas.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-04
+\end{quote}
+\end{minipage} \\
+\textbf{RF-07} & Documento de problemas: PP-09 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+No hay protocolo para los cruces de citas; el propietario improvisa.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-01
+\end{quote}
+\end{minipage} \\
+\textbf{RF-08} & Entrevistas 1 y 2; Documento de problemas: PS-17 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: atención de 8:00 a 18:00. Los horarios y la
+disponibilidad no están definidos.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-01
+\end{quote}
+\end{minipage} \\
+\textbf{RF-09} & Documento de problemas: PP-04, PS-03, PS-06 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Pierde datos de clientes y las direcciones de domicilio.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-03
+\end{quote}
+\end{minipage} \\
+\textbf{RF-10} & Entrevistas 1 y 2; Documento de problemas: PP-04,
+PS-03, PS-07, PS-20 & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: propone una carpeta por perro y dueño, similar a una
+historia clínica.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-03, N-04
+\end{quote}
+\end{minipage} \\
+\textbf{RF-11} & Entrevistas 1 y 2; Documento de problemas: PS-07 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: solo el propietario y la ayudante fija ven y editan
+las notas. Olvida avisar el comportamiento o las enfermedades de un
+perro.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-04
+\end{quote}
+\end{minipage} \\
+\textbf{RF-12} & Documento de problemas: PS-05 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Le cuesta identificar a los clientes que frecuentan su negocio.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-07
+\end{quote}
+\end{minipage} \\
+\textbf{RF-13} & Entrevistas 1 y 2; Documento de problemas: PS-14 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: vacunas al día y pipeta antipulgas como requisito
+para ingresar a las instalaciones.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-05
+\end{quote}
+\end{minipage} \\
+\textbf{RF-14} & Documento de problemas: PS-01 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Olvida las fechas de inicio y fin del hospedaje.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-05
+\end{quote}
+\end{minipage} \\
+\textbf{RF-15} & Entrevistas 1 y 2; Documento de problemas: PS-08, PS-20
+& \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: describe los 3 niveles de adiestramiento. No registra
+fechas ni avance.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-03, N-05
+\end{quote}
+\end{minipage} \\
+\textbf{RF-16} & Entrevistas 1 y 2; Documento de problemas: PS-15, PS-19
+& \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: 15 cupos entre jaulas y kennels; temporada alta casi
+todo el año, salvo inicio de clases y enero.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-05
+\end{quote}
+\end{minipage} \\
+\textbf{RF-17} & Documento de problemas: PS-06 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Las direcciones de domicilio solo quedan guardadas en un chat.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-03
+\end{quote}
+\end{minipage} \\
+\textbf{RF-18} & Entrevistas 1 y 2; Documento de problemas: PP-06,
+PP-07, PS-09 & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: la ayudante fija ve y edita; el ayudante ocasional
+solo ve. La empleada no tiene acceso directo a la agenda.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-04, N-08
+\end{quote}
+\end{minipage} \\
+\textbf{RF-19} & Documento de problemas: PS-10 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+A veces olvida avisar a la persona de turno las llegadas y retiros.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-04
+\end{quote}
+\end{minipage} \\
+\textbf{RF-20} & Documento de problemas: PS-10 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+No hay aviso de retrasos; se entera cuando el cliente ya está en la
+puerta.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-04
+\end{quote}
+\end{minipage} \\
+\textbf{RF-21} & Entrevistas 1 y 2; Documento de problemas: PS-02, PS-11
+& \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: la comida adicional se suma a la cuenta. Los abonos y
+gastos extra se anotan a mano.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-06
+\end{quote}
+\end{minipage} \\
+\textbf{RF-22} & Entrevistas 1 y 2; Documento de problemas: PS-02,
+PS-08, PS-11 & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: guardería y hospedaje se pagan al final; considera
+útiles las notificaciones de cobro.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-05, N-06
+\end{quote}
+\end{minipage} \\
+\textbf{RF-23} & Entrevistas 1 y 2; Documento de problemas: PS-11 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: \$50 menos por perro en adiestramiento, hospedaje
+desde \$10 el día a clientes de años y redondeo en más de 10 días.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-06
+\end{quote}
+\end{minipage} \\
+\textbf{RF-24} & Análisis del equipo &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+No se asocia a un problema del documento; surge del análisis del equipo.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-07
+\end{quote}
+\end{minipage} \\
+\textbf{RF-25} & Entrevistas 1 y 2; Documento de problemas: PP-06, PS-09
+& \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: permisos diferenciados por rol sobre las notas de los
+perros.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-04, N-08
+\end{quote}
+\end{minipage} \\
+\textbf{RF-26} & Análisis del equipo; Documento de problemas: PP-08 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+No hay seguimiento de lo cancelado ni constancia de quién modifica cada
+dato.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-02, N-03
+\end{quote}
+\end{minipage} \\
+\textbf{RF-27} & Entrevistas 1 y 2; Documento de problemas: PS-21 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: la comida la deja el dueño. No se registra lo que
+dejan los dueños.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-05
+\end{quote}
+\end{minipage} \\
+\textbf{RF-28} & Entrevistas 1 y 2; Documento de problemas: PP-06, PS-12
+& \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: el stakeholder aceptó el aplicativo web recomendado.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-08
+\end{quote}
+\end{minipage} \\
+\textbf{RF-29} & Análisis del equipo; LOPDP &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Los recordatorios (RF-04, RNF-14) usan el teléfono y el correo del
+cliente, así que hace falta su permiso.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-02, N-03
+\end{quote}
+\end{minipage} \\
+\textbf{RF-30} & Análisis del equipo; LOPDP &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Complementa RF-18, RF-25 y RNF-08: además de qué pantallas ve cada rol,
+se define qué datos personales ve.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-04
+\end{quote}
+\end{minipage} \\
+\textbf{RF-31} & Análisis del equipo &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Las personas con epilepsia fotosensible pueden tener una crisis con
+pantallas que parpadean, y el sistema muestra alertas y recordatorios en
+celulares.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-08
+\end{quote}
+\end{minipage} \\
+\textbf{RF-32} & Análisis del equipo; LOPDP &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+La LOPDP pide informar al cliente, guardar solo lo necesario y atender
+sus pedidos sobre sus datos. Hoy los datos están en chats, sin ningún
+control.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-03
+\end{quote}
+\end{minipage} \\
+\textbf{RNF-01} & Entrevistas 1 y 2; Documento de problemas: PP-10 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: registrar una cita toma unos 20 minutos, 15 en el
+mejor caso; pidió reducirlo.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-08
+\end{quote}
+\end{minipage} \\
+\textbf{RNF-02} & Entrevistas 1 y 2 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+El negocio opera actualmente desde el celular.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-08
+\end{quote}
+\end{minipage} \\
+\textbf{RNF-03} & Análisis del equipo &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Contexto local del negocio (Ecuador, dólares).
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-08
+\end{quote}
+\end{minipage} \\
+\textbf{RNF-05} & Entrevistas 1 y 2; Documento de problemas: PS-17 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+No se agendan citas los domingos; los horarios no están definidos.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-01
+\end{quote}
+\end{minipage} \\
+\textbf{RNF-06} & Entrevistas 1 y 2; Documento de problemas: PP-01 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: confirmación de asistencia el día anterior; olvida
+citas agendadas.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-02
+\end{quote}
+\end{minipage} \\
+\textbf{RNF-07} & Análisis del equipo; Documento de problemas: PP-04,
+PS-03 & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+El registro es mental y se pierden datos; no existe respaldo.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-03
+\end{quote}
+\end{minipage} \\
+\textbf{RNF-08} & Entrevistas 1 y 2; Documento de problemas: PS-09 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: acceso diferenciado por rol. La empleada y el
+personal necesitan acceso directo.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-04
+\end{quote}
+\end{minipage} \\
+\textbf{RNF-10} & Análisis del equipo; Documento de problemas: PP-02 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Riesgo de sobreagendamiento si dos usuarios reservan el mismo horario.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-01
+\end{quote}
+\end{minipage} \\
+\textbf{RNF-11} & Documento de problemas: PS-09 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Las citas se comparten con capturas de pantalla en un grupo de WhatsApp.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-04
+\end{quote}
+\end{minipage} \\
+\textbf{RNF-12} & Entrevistas 1 y 2; Documento de problemas: PP-10 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: aceptó un tiempo de respuesta de 2 segundos o menos.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-08
+\end{quote}
+\end{minipage} \\
+\textbf{RNF-13} & Entrevistas 1 y 2 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: no se pueden agendar citas el mismo día, como mínimo
+para el día siguiente.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-01
+\end{quote}
+\end{minipage} \\
+\textbf{RNF-14} & Entrevistas 1 y 2; Documento de problemas: PP-01 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: prefiere recibir los recordatorios en su WhatsApp.
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+N-02
+\end{quote}
+\end{minipage} \\
+\end{longtable}
+}
+
+\section{Matriz de trazabilidad
+completa}\label{matriz-de-trazabilidad-completa}
+
+\begin{quote}
+Recorrido: Problema → Necesidad → Evidencia → Requisito. Cada requisito
+se clasifica exclusivamente como funcional (RF) o no funcional (RNF) y
+se presenta en su propia columna; el guion (---) indica que el problema
+no tiene requisitos de ese tipo asociados.
+\end{quote}
+
+\subsection{Trazabilidad desde los
+problemas}\label{trazabilidad-desde-los-problemas}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1887}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1312}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2295}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1573}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1574}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1359}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Problema}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Necesidad}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Fuente y evidencia}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Requisitos funcionales}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Requisitos no funcionales}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Stakeholder}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{PP-01 Olvida citas ya agendadas} & N-02 & Documento de
+problemas. Entrevistas 1 y 2: recordatorio el día anterior y 45 minutos
+antes. & RF-03, RF-04 & RNF-06, RNF-14 & ST-01, ST-02 \\
+\textbf{PP-02 Sobreagenda por olvido} & N-01 & Documento de problemas. &
+RF-02 & RNF-10 & ST-01 \\
+\textbf{PP-03 Desorganización y citas movidas} & N-01, N-02 & Documento
+de problemas. & RF-03, RF-05 & --- & ST-01, ST-02 \\
+\textbf{PP-04 Sin registro fijo, solo mental} & N-03 & Documento de
+problemas. Entrevistas 1 y 2: carpeta por perro y dueño. & RF-01, RF-09,
+RF-10 & RNF-07 & ST-01 \\
+\textbf{PP-05 Clientes molestos y pérdida de clientes} & N-01, N-02 &
+Documento de problemas. Consecuencia de PP-01 a PP-04. & RF-02, RF-04,
+RF-05 & --- & ST-01, ST-02 \\
+\textbf{PP-06 Todo el agendamiento depende del propietario} & N-08 &
+Documento de problemas. Entrevistas 1 y 2: aceptó el aplicativo web. &
+RF-01, RF-18, RF-25, RF-28 & --- & ST-01, ST-02 \\
+\textbf{PP-07 Sin sistema para repartir citas} & N-04 & Documento de
+problemas. Entrevistas 1 y 2: quién atiende cada tipo de cita. & RF-06,
+RF-18 & --- & ST-01, ST-03 \\
+\textbf{PP-08 Sin política de cancelación ni reagendamiento} & N-02 &
+Documento de problemas. & RF-05, RF-26 & --- & ST-01, ST-02 \\
+\textbf{PP-09 Sin protocolo para cruces de citas} & N-01 & Documento de
+problemas. & RF-02, RF-07 & --- & ST-01 \\
+\textbf{PP-10 Agendamiento lento} & N-08 & Documento de problemas.
+Entrevistas 1 y 2: unos 20 minutos, 15 en el mejor caso. & RF-01 &
+RNF-01, RNF-12 & ST-01, ST-02 \\
+\textbf{PS-01 Olvida fechas del hospedaje} & N-05 & Documento de
+problemas. & RF-14 & --- & ST-01 \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Problema}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Necesidad}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Fuente y evidencia}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Requisitos funcionales}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Requisitos no funcionales}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Stakeholder}
+\end{quote}
+\end{minipage} \\
+\textbf{PS-02 Sin registro claro de cuentas por cobrar} & N-06 &
+Documento de problemas. Entrevistas 1 y 2: la comida adicional se suma a
+la cuenta. & RF-21, RF-22 & --- & ST-01 \\
+\textbf{PS-03 Pierde datos de clientes y perros} & N-03 & Documento de
+problemas. Entrevistas 1 y 2: carpeta por perro y dueño. & RF-09, RF-10
+& RNF-07 & ST-01 \\
+\textbf{PS-04 No identifica a los clientes activos} & N-07 & Documento
+de problemas. & RF-12 & --- & ST-01 \\
+\textbf{PS-05 Pierde direcciones de domicilio} & N-03 & Documento de
+problemas. & RF-09, RF-17 & --- & ST-01, ST-03 \\
+\textbf{PS-06 No avisa comportamiento ni enfermedades} & N-04 &
+Documento de problemas. Entrevistas 1 y 2: si el perro se enferma se
+avisa al dueño. & RF-10, RF-11 & --- & ST-01, ST-03, ST-04 \\
+\textbf{PS-07 No registra fechas de adiestramiento ni guardería} & N-05
+& Documento de problemas. Entrevistas 1 y 2: 3 niveles de
+adiestramiento. & RF-15, RF-22 & --- & ST-01 \\
+\textbf{PS-08 La empleada no accede a la agenda} & N-04 & Documento de
+problemas. Entrevistas 1 y 2: permisos por rol. & RF-18, RF-25, RF-30 &
+RNF-08, RNF-11 & ST-01, ST-03, ST-04 \\
+\textbf{PS-9 Falla la comunicación de llegadas, retiros y retrasos} &
+N-04 & Documento de problemas. & RF-19, RF-20 & --- & ST-01, ST-03,
+ST-04 \\
+\textbf{PS-10 Cobros sin protocolo} & N-06 & Documento de problemas.
+Entrevistas 1 y 2: pago al final, efectivo y transferencia, descuentos.
+& RF-21, RF-22, RF-23 & --- & ST-01, ST-02 \\
+\textbf{PS-11 Solicitudes por varios canales} & N-08 & Documento de
+problemas. Entrevistas 1 y 2: aceptó el aplicativo web. & RF-01, RF-28 &
+--- & ST-01, ST-02 \\
+\textbf{PS-12 Sin control de vacunas ni pipeta} & N-05 & Documento de
+problemas. Entrevistas 1 y 2: requisito de ingreso a las instalaciones.
+& RF-13 & --- & ST-01, ST-02 \\
+\textbf{PS-13 Sin planificación de temporadas altas} & N-05 & Documento
+de problemas. Entrevistas 1 y 2: temporada alta casi todo el año. &
+RF-16 & --- & ST-01, ST-02 \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Problema}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Necesidad}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Fuente y evidencia}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Requisitos funcionales}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Requisitos no funcionales}
+\end{quote}
+\end{minipage} & \textbf{Stakeholder} \\
+\textbf{PS-14 Horarios y disponibilidad no definidos} & N-01 & Documento
+de problemas. Entrevistas 1 y 2: atención de 8:00 a 18:00. & RF-08 &
+RNF-05 & ST-01, ST-02 \\
+\textbf{PS-15 Duración variable de las citas} & N-01 & Documento de
+problemas. Entrevistas 1 y 2: duraciones estimadas por tipo de cita. &
+RF-01 & --- & ST-01, ST-02 \\
+\textbf{PS-16 Sin control de cupos entre hospedaje y guardería} & N-05 &
+Documento de problemas. Entrevistas 1 y 2: 15 cupos entre jaulas y
+kennels. & RF-16 & --- & ST-01, ST-02 \\
+\textbf{PS-17 Sin registro de avance y comportamiento} & N-03 &
+Documento de problemas. Entrevistas 1 y 2: historia por perro. & RF-10,
+RF-15 & --- & ST-01, ST-03 \\
+\textbf{PS-18 Sin registro de pertenencias} & N-05 & Documento de
+problemas. Entrevistas 1 y 2: la comida la deja el dueño. & RF-27 & ---
+& ST-01, ST-03 \\
+\end{longtable}
+}
+
+\subsection{Requisitos sin problema
+asociado}\label{requisitos-sin-problema-asociado}
+
+\begin{quote}
+Los siguientes requisitos no derivan de un problema identificado en el
+Documento de problemas. Su origen son las entrevistas o el análisis del
+equipo y se trazan directamente a una necesidad.
+\end{quote}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1140}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1350}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2178}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3982}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1350}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Requisito}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Tipo}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Fuente}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Evidencia}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Necesidad}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{RF-24} & Funcional & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Análisis del equipo
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+No se asocia a un problema del documento; surge del análisis del equipo.
+\end{quote}
+\end{minipage} & N-07 \\
+\textbf{RF-29} & Funcional & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Análisis del equipo; LOPDP
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Los recordatorios (RF-04, RNF-14) usan el teléfono y el correo del
+cliente, así que hace falta su permiso.
+\end{quote}
+\end{minipage} & N-02, N-03 \\
+\textbf{RF-30} & Funcional & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Análisis del equipo; LOPDP
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Complementa RF-18, RF-25 y RNF-08: además de qué pantallas ve cada rol,
+se define qué datos personales ve.
+\end{quote}
+\end{minipage} & N-04 \\
+\textbf{RF-31} & Funcional & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Análisis del equipo
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Las personas con epilepsia fotosensible pueden tener una crisis con
+pantallas que parpadean, y el sistema muestra alertas y recordatorios en
+celulares.
+\end{quote}
+\end{minipage} & N-08 \\
+\textbf{RF-32} & Funcional & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Análisis del equipo; LOPDP
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+La LOPDP pide informar al cliente, guardar solo lo necesario y atender
+sus pedidos sobre sus datos. Hoy los datos están en chats, sin ningún
+control.
+\end{quote}
+\end{minipage} & N-03 \\
+\textbf{RNF-02} & No funcional &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+El negocio opera actualmente desde el celular.
+\end{quote}
+\end{minipage} & N-08 \\
+\textbf{RNF-03} & No funcional &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Análisis del equipo
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Contexto local del negocio (Ecuador, dólares).
+\end{quote}
+\end{minipage} & N-08 \\
+\textbf{RNF-13} & No funcional &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Entrevistas 1 y 2: no se pueden agendar citas el mismo día, como mínimo
+para el día siguiente.
+\end{quote}
+\end{minipage} & N-01 \\
+\end{longtable}
+}
+
+\section{Preguntas y ambigüedades
+pendientes}\label{preguntas-y-ambiguxfcedades-pendientes}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0829}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1557}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2700}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3255}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1660}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{ID}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Requisito relacionado}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Duda / ambigüedad}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pregunta para el stakeholder}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Estado}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Q-01} & RF-08, RN-01 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+El horario es de 8:00 a 18:00 y no se agenda los domingos, pero el
+Documento de problemas (PS-17) indica que a veces se atiende los
+sábados.
+\end{quote}
+\end{minipage} & ¿Los sábados serán día de atención en el sistema o se
+habilitarán solo como excepción autorizada? &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de aclaración}
+\end{quote}
+\end{minipage} \\
+\textbf{Q-02} & RF-13, RN-06 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Se exige vacuna y pipeta para ingresar a las instalaciones, pero no
+queda claro si aplica a todos los servicios o solo al hospedaje.
+\end{quote}
+\end{minipage} & ¿En qué servicios se exigen las vacunas y la pipeta?
+¿Qué vacunas son obligatorias y con qué vigencia? &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de aclaración}
+\end{quote}
+\end{minipage} \\
+\textbf{Q-03} & RF-10, RN-12 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+La ficha del can no dice qué campos son obligatorios ni qué parte ve
+cada rol. RN-12 solo habla de las notas.
+\end{quote}
+\end{minipage} & ¿Qué campos de la ficha del can son obligatorios y
+cuáles puede ver el usuario de segundo nivel (por ejemplo, medicamentos
+y dosis)? & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de aclaración}
+\end{quote}
+\end{minipage} \\
+\textbf{Q-04} & RF-09, RF-32 &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+RF-09 pide la cédula a todos los clientes y la LOPDP pide guardar solo
+los datos necesarios. Tampoco se sabe si hay clientes menores de edad.
+\end{quote}
+\end{minipage} & ¿La cédula es obligatoria para todos o solo se pide
+para facturar? ¿Hay clientes menores de edad? &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de aclaración}
+\end{quote}
+\end{minipage} \\
+\textbf{Q-05} & RF-29 & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Los recordatorios por WhatsApp pueden depender de una cuenta de WhatsApp
+Business (observación 6).
+\end{quote}
+\end{minipage} & ¿El centro tiene o va a contratar una cuenta de
+WhatsApp Business para los recordatorios? &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Pendiente de aclaración}
+\end{quote}
+\end{minipage} \\
+\end{longtable}
+}
+
+\section{Estado de los requisitos}\label{estado-de-los-requisitos}
+
+\begin{quote}
+Cada requisito, regla de negocio y pregunta pendiente se registra con
+uno de los estados definidos a continuación y se identifica con el mismo
+código de color en todas las tablas del documento. El estado vigente
+proviene de la revisión del documento de requisitos anterior; los
+requisitos de negocio y las reglas de negocio permanecen como Pendientes
+de validación hasta su revisión con el stakeholder. Estados posibles:
+\end{quote}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3113}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6887}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+\begin{quote}
+\textbf{Estado}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Significado}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Pendiente de validación} & Aún no revisado por el
+stakeholder. \\
+\textbf{Validado} & Aprobado por el stakeholder. \\
+\textbf{Requiere modificación} & El stakeholder solicitó cambios. \\
+\textbf{Rechazado} & El stakeholder descartó el requisito. \\
+\textbf{Pendiente de aclaración} & Existe una duda que debe
+resolverse \\
+\end{longtable}
+}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1451}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5852}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2697}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{ID}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Requisito}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Estado}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{1.0000} + 4\tabcolsep}@{}}{%
+\textbf{Requisitos de negocio (RB)}} \\
+\textbf{RB-01} & Evitar la pérdida y el cruce de citas &
+\textbf{Pendiente de validación} \\
+\textbf{RB-02} & Reducir el tiempo de agendamiento & \textbf{Pendiente
+de validación} \\
+\textbf{RB-03} & Registro confiable de clientes, perros e historial &
+\textbf{Pendiente de validación} \\
+\textbf{RB-04} & Información compartida con el personal según rol &
+\textbf{Pendiente de validación} \\
+\textbf{RB-05} & Control de cobros, abonos, gastos extra y descuentos &
+\textbf{Pendiente de validación} \\
+\textbf{RB-06} & Control de cupos, fechas y requisitos de servicio &
+\textbf{Pendiente de validación} \\
+\textbf{RB-07} & Identificación de clientes activos & \textbf{Pendiente
+de validación} \\
+\textbf{RB-08} & Reducción de la dependencia del propietario &
+\textbf{Pendiente de validación} \\
+\textbf{RB-09} & Protección de datos personales & \textbf{Pendiente de
+validación} \\
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{1.0000} + 4\tabcolsep}@{}}{%
+\textbf{Requisitos funcionales (RF)}} \\
+\textbf{RF-01} & Registro de citas & \textbf{Validado} \\
+\textbf{RF-02} & Validación de disponibilidad & \textbf{Validado} \\
+\textbf{RF-03} & Visualización de la agenda & \textbf{Validado} \\
+\textbf{RF-04} & Recordatorios automáticos de citas &
+\textbf{Validado} \\
+\textbf{RF-05} & Reagendamiento y cancelación & \textbf{Validado} \\
+\textbf{RF-06} & Asignación de citas al personal & \textbf{Validado} \\
+\textbf{RF-07} & Resolución de cruces de citas & \textbf{Validado} \\
+\textbf{RF-08} & Configuración de horarios laborales &
+\textbf{Validado} \\
+\textbf{RF-09} & Ficha del cliente & \textbf{Validado} \\
+\textbf{RF-10} & Ficha del perro & \textbf{Pendiente de aclaración} \\
+\textbf{RF-11} & Alertas de cuidado especial & \textbf{Validado} \\
+\textbf{RF-12} & Clasificación de clientes activos &
+\textbf{Validado} \\
+\textbf{RF-13} & Control de requisitos de ingreso & \textbf{Pendiente de
+aclaración} \\
+\textbf{RF-14} & Control del hospedaje canino & \textbf{Validado} \\
+\textbf{RF-15} & Control de adiestramiento y guardería &
+\textbf{Validado} \\
+\textbf{RF-16} & Capacidad y reservas en temporada alta &
+\textbf{Validado} \\
+\textbf{RF-17} & Direcciones del servicio a domicilio &
+\textbf{Validado} \\
+\textbf{RF-18} & Acceso del personal a la agenda & \textbf{Validado} \\
+\textbf{RF-19} & Aviso de llegadas y retiros & \textbf{Validado} \\
+\textbf{RF-20} & Aviso de retrasos & \textbf{Validado} \\
+\textbf{RF-21} & Cuentas por cobrar & \textbf{Validado} \\
+\textbf{RF-22} & Generación y registro de cobros & \textbf{Validado} \\
+\textbf{RF-23} & Catálogo de tarifas y descuentos & \textbf{Validado} \\
+\textbf{RF-24} & Buzón de sugerencias & \textbf{Validado} \\
+\textbf{RF-25} & Gestión de usuarios y roles & \textbf{Validado} \\
+\textbf{RF-26} & Registro de cambios & \textbf{Validado} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{ID}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Requisito}
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Estado}
+\end{quote}
+\end{minipage} \\
+\textbf{RF-27} & Registro de pertenencias & \textbf{Validado} \\
+\textbf{RF-28} & Tipo de sistema & \textbf{Validado} \\
+\textbf{RF-29} & Autorización de recordatorios & \textbf{Pendiente de
+validación} \\
+\textbf{RF-30} & Acceso mínimo según el rol & \textbf{Pendiente de
+validación} \\
+\textbf{RF-31} & Pantallas sin destellos & \textbf{Pendiente de
+validación} \\
+\textbf{RF-32} & Cumplimiento de la LOPDP & \textbf{Pendiente de
+validación} \\
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{1.0000} + 4\tabcolsep}@{}}{%
+\textbf{Requisitos no funcionales (RNF)}} \\
+\textbf{RNF-01} & Facilidad de uso & \textbf{Validado} \\
+\textbf{RNF-02} & Uso desde dispositivos móviles & \textbf{Validado} \\
+\textbf{RNF-03} & Idioma y formatos locales & \textbf{Validado} \\
+\textbf{RNF-05} & Disponibilidad del servicio & \textbf{Validado} \\
+\textbf{RNF-06} & Confiabilidad de los recordatorios &
+\textbf{Validado} \\
+\textbf{RNF-07} & Respaldo de la información & \textbf{Validado} \\
+\textbf{RNF-08} & Autenticación y control de acceso &
+\textbf{Validado} \\
+\textbf{RNF-10} & Control de concurrencia & \textbf{Validado} \\
+\textbf{RNF-11} & Sincronización & \textbf{Validado} \\
+\textbf{RNF-12} & Tiempo de respuesta & \textbf{Validado} \\
+\textbf{RNF-13} & Citas el mismo día & \textbf{Validado} \\
+\textbf{RNF-14} & Envío de recordatorios & \textbf{Validado} \\
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{1.0000} + 4\tabcolsep}@{}}{%
+\textbf{Reglas de negocio (RN)}} \\
+\textbf{RN-01} & Horario de atención y días no laborables &
+\textbf{Pendiente de validación} \\
+\textbf{RN-02} & Duración estimada de las citas & \textbf{Pendiente de
+validación} \\
+\textbf{RN-03} & Agendamiento a partir del día siguiente &
+\textbf{Pendiente de validación} \\
+\textbf{RN-04} & Capacidad máxima de hospedaje & \textbf{Pendiente de
+validación} \\
+\textbf{RN-05} & Acceso a guardería y hospedaje & \textbf{Pendiente de
+validación} \\
+\textbf{RN-06} & Requisitos sanitarios de ingreso & \textbf{Pendiente de
+validación} \\
+\textbf{RN-07} & Métodos de pago aceptados & \textbf{Pendiente de
+validación} \\
+\textbf{RN-08} & Momento de cobro de guardería y hospedaje &
+\textbf{Pendiente de validación} \\
+\textbf{RN-09} & Descuentos y redondeo de tarifas & \textbf{Pendiente de
+validación} \\
+\textbf{RN-10} & Estructura del programa de adiestramiento &
+\textbf{Pendiente de validación} \\
+\textbf{RN-11} & Responsables de evaluación y adiestramiento &
+\textbf{Pendiente de validación} \\
+\textbf{RN-12} & Permisos sobre las notas del perro & \textbf{Pendiente
+de validación} \\
+\textbf{RN-13} & Alimentación y atención veterinaria & \textbf{Pendiente
+de validación} \\
+\textbf{RN-14} & Temporada alta y tarifas & \textbf{Pendiente de
+validación} \\
+\textbf{RN-15} & Recordatorios de citas & \textbf{Pendiente de
+validación} \\
+\end{longtable}
+}
+
+\section{Observaciones del equipo}\label{observaciones-del-equipo}
+
+\begin{quote}
+En esta versión se han identificado los siguientes aspectos que
+requieren aclaración durante la próxima sesión con el stakeholder:
+\end{quote}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Días de atención: el horario es de 8:00 a 18:00 y los domingos no se
+  agenda, pero en los problemas indica que a veces se atiende los
+  sábados. Se debe confirmar si el sábado será día laborable o una
+  excepción.
+\item
+  Cupos: el hospedaje tiene 15 cupos entre jaulas y kennels. No está
+  claro si la guardería y el adiestramiento con estadía comparten esos
+  cupos, lo que puede generar solapamiento entre servicios.
+\item
+  Descuentos: la regla de "mínimo \$10 el día" para clientes de muchos
+  años y el redondeo en estadías de más de 10 días requieren la tarifa
+  base y el criterio de cálculo.
+\item
+  Cobros: se conoce el pago al final para guardería y hospedaje, pero no
+  el momento de cobro del adiestramiento ni de las evaluaciones.
+\item
+  Requisitos de ingreso: la vacuna y la pipeta se exigen para ingresar a
+  las instalaciones. Falta definir si aplican a todos los servicios.
+  RF-10 y RF-13 están marcados como pendientes de aclaración.
+\item
+  Recordatorios: el envío por WhatsApp puede tener costo o depender de
+  una cuenta de WhatsApp Business.
+\item
+  Alcance: los problemas PS-04 (clientes potenciales), PS-13 (rutas de
+  transporte) y PS-16 (métricas del negocio) no tienen requisito en esta
+  versión.
+\item
+  La numeración de los requisitos no funcionales conserva la del
+  documento de requisitos, por lo que no existen el RNF-04 ni el RNF-09.
+\item
+  Protección de datos: RF-29, RF-30 y RF-32 son una propuesta del equipo
+  basada en la LOPDP, y RF-31 cubre a usuarios con epilepsia. El
+  stakeholder todavía no los ha revisado.
+\item
+  Quedan pendientes los campos obligatorios de la ficha del can, si la
+  cédula es obligatoria, los clientes menores de edad y la cuenta de
+  WhatsApp Business (Q-03 a Q-05).
+\end{enumerate}
+
+\section{Resumen de requisitos}\label{resumen-de-requisitos}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4813}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2074}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3113}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Tipo}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Cantidad}
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbf{Estado}
+\end{quote}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Requisitos de negocio} & 9 & Revisados; RB-09 pendiente de
+validación \\
+\textbf{Funcionales} & 32 & Revisados; RF-29 a RF-32 pendientes de
+validación \\
+\textbf{No funcionales} & 12 & Revisados \\
+\textbf{Reglas de negocio} & 15 & Pendiente \\
+\end{longtable}
+}
+
+\subsubsection{Declaración de Uso de Inteligencia
+Artificial}\label{declaraciuxf3n-de-uso-de-inteligencia-artificial}
+
+\begin{quote}
+En la elaboración de este documento se utilizó la herramienta de
+Inteligencia Artificial Claude (Anthropic) como apoyo en la construcción
+de la matriz de trazabilidad.
+
+Se usó para organizar y relacionar cada requisito con su fuente, con los
+problemas identificados durante la elicitación y con los elementos que
+se derivan de él, de forma que se pueda seguir cada requisito a lo largo
+del proyecto.
+
+También se usó para redactar la propuesta de los requisitos de
+protección de datos personales (RF-29, RF-30 y RF-32), para sugerir
+ajustes a los requisitos en duda y para revisar que las secciones del
+documento concuerden entre sí.
+
+La información de partida salió del levantamiento de requerimientos que
+hizo el grupo. Antes de incluir en el documento el contenido generado,
+los integrantes lo revisaron, lo corrigieron y lo validaron, así que la
+responsabilidad sobre el resultado final es del equipo de trabajo.
+\end{quote}
+
+\end{document}
