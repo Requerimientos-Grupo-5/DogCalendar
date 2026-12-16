@@ -18,7 +18,7 @@
 \setlength{\parskip}{6pt}
 
 \begin{document}
-
+% Revision de estructura y formato - Damian Acosta
 \begin{center}
     \textbf{Pontificia Universidad Católica del Ecuador -- Sede Ambato} \\
     \textit{Seréis mis testigos} \\
@@ -108,12 +108,12 @@ Los actores se identifican como AC-01, AC-02, AC-03, etc. Un actor es un rol que
 Los casos de uso se identifican como CU-01, CU-02, CU-03, etc. El nombre se redacta con verbo en infinitivo + objeto desde el punto de vista del actor (por ejemplo: «Registrar pedido», «Consultar historial»). Se evita nombrar pantallas, botones o tecnologías.
 
 \subsection*{Matriz de casos de uso}
-
+% Revision de estructura y formato - Damian Acosta
 \begin{longtable}{|p{1.8cm}|p{3.8cm}|p{2.8cm}|p{3.2cm}|p{1.6cm}|p{1.8cm}|}
     \hline
     \textbf{ID} & \textbf{Caso de uso} & \textbf{Actor principal} & \textbf{RF relacionados} & \textbf{Prioridad} & \textbf{Estado} \\ \hline
     \endhead
-    CU-01 & Registrar clientes y canes & AC-04 Cliente & RF-09, RF-10, RF-25 & Alta & Pendiente \\ \hline
+    CU-01 & Registrar clientes & canes & AC-04 Cliente & RF-09, RF-10, RF-25 & Alta & Pendiente \\ \hline
     CU-02 & Modificar información personal del cliente & AC-01 Administrador & RF-09, RF-18 & Media & Pendiente \\ \hline
     CU-03 & Modificar información de los canes & AC-02 Empleado de primer nivel & RF-10, RF-11, RF-13 & Alta & Pendiente \\ \hline
     CU-04 & Cancelar cita & AC-01 Administrador & RF-05, RF-26 & Alta & Pendiente \\ \hline
@@ -174,14 +174,14 @@ Los casos de uso se identifican como CU-01, CU-02, CU-03, etc. El nombre se reda
 \textbf{Nota.} Las imágenes con fondo blanco fueron creadas a partir de los requisitos funcionales y las imágenes de fondo negro fueron creadas en base a los requisitos no funcionales.
 
 \subsection*{Lista de verificación del diagrama}
-
+% Revision de estructura y formato - Damian Acosta
 \begin{tabularx}{\textwidth}{|X|c|}
     \hline
     \textbf{Criterio} & \textbf{Cumple (Sí / No)} \\ \hline
     Todos los actores de la sección 3 aparecen en el diagrama & \\ \hline
     Todos los casos de uso de la sección 4 aparecen dentro del límite del sistema & \\ \hline
     Cada caso de uso está asociado al menos a un actor (directamente o mediante include/extend) & \\ \hline
-    Los nombres usan verbo en infinitivo + objeto & \\ \hline
+    Los nombres usan verbo en infinitivo acompañado de un  objeto & \\ \hline
     Las relaciones «include» y «extend» tienen la dirección correcta & \\ \hline
     El diagrama no describe secuencias de pasos ni pantallas & \\ \hline
 \end{tabularx}
@@ -212,13 +212,13 @@ Cada caso de uso del catálogo se describe con la plantilla siguiente. Duplique 
     \textbf{Precondiciones} & El cliente no tiene cuenta registrada. No requiere iniciar sesión. \\ \hline
     \textbf{Disparador} & Un cliente nuevo desea usar el centro canino, o un empleado/administrador debe darlo de alta. \\ \hline
 \end{tabularx}
-
+% Revision de estructura y formato - Damian Acosta
 \textbf{Flujo principal}
 \begin{tabularx}{\textwidth}{|l|X|X|}
     \hline
     \textbf{Paso} & \textbf{Actor} & \textbf{Sistema} \\ \hline
     1 & & Muestra la opción de registro de cliente nuevo. \\ \hline
-    2 & Selecciona “Registrarse” / “Nuevo cliente”. & \\ \hline
+    2 & Selecciona “Registrarse”. & \\ \hline
     3 & & Presenta el formulario del cliente (nombre, identificación, teléfono, dirección) y del can (nombre, raza, edad, observaciones de salud o comportamiento). \\ \hline
     4 & Ingresa los datos y confirma. & \\ \hline
     5 & & Valida campos obligatorios y que el cliente no exista previamente. \\ \hline
@@ -249,7 +249,7 @@ Cada caso de uso del catálogo se describe con la plantilla siguiente. Duplique 
     \textbf{Preguntas pendientes} & \\ \hline
     \textbf{Estado} & Pendiente de validación \\ \hline
 \end{tabularx}
-
+% Revision de estructura y formato - Damian Acosta
 % ================= CU-02 =================
 \subsection*{Especificación CU-02}
 \begin{tabularx}{\textwidth}{|l|X|}
@@ -258,7 +258,7 @@ Cada caso de uso del catálogo se describe con la plantilla siguiente. Duplique 
     \textbf{ID} & CU-02 \\ \hline
     \textbf{Nombre} & Modificar información personal del cliente \\ \hline
     \textbf{Actor principal} & AC-01 Administrador \\ \hline
-    \textbf{Actores secundarios} & Ninguno \\ \hline
+    \textbf{Actores secundarios} & None \\ \hline
     \textbf{Descripción} & Actualizar los datos personales de un cliente registrado (teléfono, dirección, correo, etc.). \\ \hline
     \textbf{Requisitos relacionados} & RNF-08, RNF-09, RNF-10 \\ \hline
     \textbf{Reglas de negocio} & RN-01, RN-03, RN-04 \\ \hline
@@ -738,7 +738,7 @@ Cada caso de uso del catálogo se describe con la plantilla siguiente. Duplique 
     \textbf{Precondiciones} & CU-23 completado (sesión iniciada) con rol Administrador. Existe un calendario configurado. \\ \hline
     \textbf{Disparador} & Cambia el horario de atención, hay un feriado o se necesita bloquear una fecha. \\ \hline
 \end{tabularx}
-
+% Revision de estructura y formato - Damian Acosta
 \textbf{Flujo principal}
 \begin{tabularx}{\textwidth}{|l|X|X|}
     \hline
