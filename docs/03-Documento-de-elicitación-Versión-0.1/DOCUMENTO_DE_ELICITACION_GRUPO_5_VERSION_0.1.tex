@@ -1,0 +1,606 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Si tu instalación de TeX tiene babel-spanish, se activa automáticamente
+\IfFileExists{spanish.ldf}{\usepackage[spanish,es-nodecimaldot]{babel}}{}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{amssymb}
+
+% Columnas proporcionales al ancho de línea (evita desbordes)
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash\setlength{\parskip}{4pt}}p{\dimexpr #1\linewidth-2\tabcolsep-2\arrayrulewidth\relax}}
+
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\setlist{itemsep=2pt,topsep=2pt}
+
+% ---------- Datos censurados (editar aquí si se requiere) ----------
+\newcommand{\NP}{*************}          % nombre completo de persona
+\newcommand{\NS}{*********************} % nombre completo del stakeholder
+\newcommand{\NA}{*******}                    % apellido
+\newcommand{\NI}{*.}                         % inicial
+\newcommand{\NN}{********************}       % nombre del proyecto
+\newcommand{\NO}{*********}                  % organización
+\newcommand{\NU}{*********************}      % institución
+\newcommand{\ND}{************}                % fecha
+\newcommand{\NH}{******}                     % hora
+% -------------------------------------------------------------------
+
+% Encabezados sin numeración automática (la numeración es manual)
+\newcommand{\Sec}[1]{\vspace{8pt}{\large\bfseries #1}\par\vspace{2pt}}
+\newcommand{\Sub}[1]{\vspace{4pt}{\normalsize\bfseries #1}\par}
+
+\begin{document}
+\pagestyle{plain}
+
+{\bfseries DOCUMENTO DE ELICITACIÓN DE REQUERIMIENTOS}\par
+{\bfseries Versión 0.1 --- Planificación de la Elicitación}\par
+\vspace{2pt}\hrule
+
+%==============================================================
+\Sec{1. Información general del proyecto}
+
+\begin{longtable}{|P{0.225}|P{0.775}|}
+\hline
+\textbf{Campo} & \textbf{Información} \\ \hline
+\endhead
+Nombre del proyecto & \NN \\ \hline
+Equipo & \NP, \NP, \NP, \NP, \NP, \NP \\ \hline
+Fecha & \ND \\ \hline
+Versión del documento & 0.1 \\ \hline
+Stakeholder & \NS \\ \hline
+\end{longtable}
+
+\Sub{1.1 Integrantes y roles}
+
+\begin{longtable}{|P{0.200}|P{0.237}|P{0.562}|}
+\hline
+\textbf{Integrante} & \textbf{Rol dentro del equipo} & \textbf{Responsabilidad durante la elicitación} \\ \hline
+\endhead
+\NP & Scummaster & Facilitar y coordinar las sesiones de entrevista, gestionar los tiempos, asegurar el uso de buenas prácticas y remover bloqueos durante la comunicación con el stakeholder. \\ \hline
+\NP & Desarrollador Backend & Se encargará principalmente del desarrollo del apartado funcional del sistema. \\ \hline
+\NP & Desarrollador Frontend & Se encargará del apartado grafico del sistema en conjunto con otro desarrollador frontend. \\ \hline
+\NP & Desarrollador Frontend & Se encargará del apartado grafico del sistema en conjunto con otro desarrollador frontend. \\ \hline
+\NP & Requerimientos & Se encargará de verificar que las exigencias del cliente se cumplan. \\ \hline
+\NP & Tester & Se encargará de probar las distintas versiones del sistema y también de reportar a los desarrolladores los distintos problemas y ``bug's'' que tengan las versiones de prueba. \\ \hline
+\end{longtable}
+
+Nota. Los roles no son fijos, todos pueden ayudar a cualquier otro miembro del equipo que requiera ayuda.
+
+%==============================================================
+\Sec{2. Contexto del proyecto}
+
+\Sub{2.1 Descripción inicial}
+
+Describir brevemente la idea del proyecto.
+
+¿Qué problema general busca abordar el proyecto?
+
+El proyecto busca solucionar los errores que se llegan a comer por la falta de un registro fijo, mas concretamente, los problemas con el sobre agendamiento, errores con la administración, olvido frecuente de citas y frecuentes olvidos con las fechas de entrada/salida del hospedaje canino.
+
+\Sub{2.2 Contexto}
+
+Describir el entorno en el que se presenta el problema.
+
+Considerar:
+\begin{itemize}
+  \item Organización o contexto.
+  \item Personas involucradas.
+  \item Proceso actual conocido.
+  \item Situación que motivó la propuesta.
+  \item Información disponible hasta el momento.
+\end{itemize}
+
+Descripción:
+
+[Redactar aquí]
+
+\Sub{2.3 Situación actual conocida}
+
+¿Qué conoce actualmente el equipo sobre el problema?
+
+\begin{longtable}{|P{0.170}|P{0.459}|P{0.371}|}
+\hline
+\textbf{Aspecto} & \textbf{Información conocida} & \textbf{Fuente} \\ \hline
+\endhead
+Proceso actual &
+Se encuentra en una fase de identificación completa del problema y en conversación con el cliente para el ajuste de todos los detalles del proyecto.
+
+El control actual carece de un registro fijo; se realizan anotaciones ocasionales en un cuaderno, pero la gestión se maneja mayormente de forma mental. &
+(\NA{} y otros, Proceso de levantamiento de requerimientos, 2026)
+
+(\NA{} y otros, 2026) \\ \hline
+Actores involucrados &
+\textbf{Stakeholder:} \NS.
+
+\textbf{Usuarios:} \NS, los clientes y los canes.
+
+\textbf{Equipo y roles del proyecto:} \NP{} (Stakeholder/Scrum Master), \NP{} (Backend), \NP{} (Frontend), \NP{} (Frontend), \NP{} (Requerimientos) y \NP{} (Tester). &
+(\NA{} y otros, Proceso de levantamiento de requerimientos, 2026)
+
+(\NA{} y otros, 2026) \\ \hline
+Problema observado &
+Falta de organización general y problemas con la administración del tiempo.
+
+El stakeholder olvida las citas agendadas, lo que genera sobre-agendamientos con dos personas al mismo tiempo.
+
+Ausencia de un registro físico o digital estructurado, provocando la pérdida de contactos e información de los clientes.
+
+Olvido constante de las fechas de inicio y finalización de los hospedajes caninos, así como de las direcciones para ir a dejar a los canes.
+
+Dificultad para llevar las cuentas debido a los diferentes costos de los servicios (adiestramiento, hospedaje y guardería) cuando un cliente contrata más de uno a la vez. &
+(\NA{} y otros, Proceso de levantamiento de requerimientos, 2026)
+
+(\NA{} y otros, 2026) \\ \hline
+Consecuencias &
+Pérdida de clientes debido a errores con el tiempo y deficiencias en la gestión.
+
+Clientes molestos por la falta de atención o la baja disponibilidad del personal.
+
+Necesidad constante de cambiar horarios por la falta de organización previa. &
+(\NA{} y otros, Proceso de levantamiento de requerimientos, 2026)
+
+(\NA{} y otros, 2026) \\ \hline
+Soluciones actuales &
+Se utiliza un control manual basado en un registro informal, el cual consiste principalmente en la memoria (registro mental) y anotaciones esporádicas en un cuaderno. &
+(\NA{} y otros, Proceso de levantamiento de requerimientos, 2026)
+
+(\NA{} y otros, 2026) \\ \hline
+\end{longtable}
+
+Importante: diferenciar información conocida de suposiciones del equipo.
+
+%==============================================================
+\Sec{3. Objetivo de la elicitación}
+
+\Sub{3.1 Objetivo general}
+
+¿Qué información necesita obtener el equipo mediante la interacción con el stakeholder?
+
+Ejemplo:
+
+Comprender el proceso actual de gestión de solicitudes, identificar los principales problemas y necesidades de los actores involucrados y obtener información suficiente para definir posteriormente los requerimientos del sistema.
+
+Objetivo del equipo:
+
+Objetivo Gneral:
+
+Desarrollar una plataforma web integrando un ``Chatbot'' para agendar citas automáticamente para evaluar un can y para conocer las instalaciones antes de contratar el hospedaje canino llevando un registro digital de clientes y mascotas al igual que de citas en un centro de adiestramiento/hospedaje canino, orientado a la eficiencia en la gestión del tiempo y a la reducción de errores del registro actual
+
+\Sub{3.2 Objetivos específicos}
+
+La elicitación deberá permitir:
+\begin{enumerate}
+  \item Comprender cómo se realiza actualmente el proceso.
+  \item Identificar los actores involucrados.
+  \item Identificar problemas y dificultades.
+  \item Identificar necesidades.
+  \item Identificar reglas de negocio.
+  \item Identificar restricciones.
+  \item Identificar información utilizada durante el proceso.
+  \item Detectar excepciones y situaciones especiales.
+  \item Identificar información que todavía necesita ser aclarada.
+\end{enumerate}
+
+Objetivos específicos:
+\begin{enumerate}
+  \item Registrar la información de clientes y mascotas del establecimiento en formato digital, en lugar del registro manual.
+  \item Gestionar el agendamiento de citas y los horarios de los clientes mediante un calendario digital.
+  \item Implementar las funcionalidades de registro y agendamiento de citas definidas para cada ciclo de trabajo de la solución digital.
+\end{enumerate}
+
+%==============================================================
+\Sec{4. Alcance de la elicitación}
+
+\Sub{4.1 Temas que se investigarán}
+
+\begin{longtable}{|P{0.283}|P{0.717}|}
+\hline
+\textbf{Tema} & \textbf{¿Qué queremos conocer?} \\ \hline
+\endhead
+Proceso actual & ¿Cómo se realiza actualmente? \\ \hline
+Actores & ¿Quién participa? \\ \hline
+Información & ¿Qué datos se utilizan? \\ \hline
+Problemas & ¿Qué dificultades existen? \\ \hline
+Necesidades & ¿Qué debería mejorar? \\ \hline
+Reglas & ¿Qué condiciones deben cumplirse? \\ \hline
+Excepciones & ¿Qué ocurre cuando algo sale mal? \\ \hline
+Restricciones & ¿Qué limitaciones existen? \\ \hline
+\end{longtable}
+
+\Sub{4.2 Temas fuera del alcance inicial}
+
+Indicar qué aspectos no serán investigados en esta primera interacción.
+
+\begin{longtable}{|P{0.283}|P{0.717}|}
+\hline
+\textbf{Tema} & \textbf{Motivo} \\ \hline
+\endhead
+Costos & Fase muy temprana del proyecto. \\ \hline
+Políticas & Se requieren para una fase más avanzada del proyecto en el caso de que las políticas involucren recargos extra en los costos. \\ \hline
+\end{longtable}
+
+%==============================================================
+\Sec{5. Stakeholder}
+
+\Sub{5.1 Identificación}
+
+\begin{longtable}{|P{0.283}|P{0.717}|}
+\hline
+\textbf{Campo} & \textbf{Información} \\ \hline
+\endhead
+Nombre & \NS \\ \hline
+Rol & Stakeholder \\ \hline
+Organización & \NO \\ \hline
+Relación con el proceso & Brindar la información necesaria para el correcto desarrollo del proyecto \\ \hline
+Nivel de conocimiento & Medio \\ \hline
+\end{longtable}
+
+\Sub{5.2 Información que se espera obtener del stakeholder}
+
+El equipo considera que el stakeholder puede proporcionar información relacionada con:
+\begin{itemize}
+  \item Proceso actual.
+  \item Problemas.
+  \item Necesidades.
+  \item Actores.
+  \item Reglas de negocio.
+  \item Excepciones.
+  \item Restricciones.
+  \item Prioridades.
+  \item Expectativas.
+\end{itemize}
+
+%==============================================================
+\Sec{6. Técnica de elicitación}
+
+\Sub{6.1 Técnica seleccionada}
+
+Técnica principal: Entrevista
+
+Justificación:
+
+Es necesaria para poder identificar lo problemas y las necesidades del cliente. Se pueden realizar preguntas abiertas y cerradas para conocer las preferencias, problemas y requerimientos del cliente, ayudándonos al desarrollo adecuado del proyecto sin mayores complicaciones
+
+\Sub{6.2 Técnicas complementarias}
+
+Si corresponde:
+\begin{itemize}
+  \item Observación.
+  \item Cuestionario.
+  \item Análisis documental.
+  \item Brainstorming.
+  \item Workshop.
+  \item Prototipado.
+  \item Otra: [Especificar].
+\end{itemize}
+
+Justificación:
+
+Para esta entrevista se utilizaron las técnicas de: Observación (para identificar posibles incongruencias y/o respuestas ambiguas), Cuestionamiento (se realizaron preguntas extras para profundizar más en ciertos casos), Análisis Documental (se utilizó esto para la identificación y recopilación de diversos problema y necesidades basándonos en las respuestas dadas por el cliente) y Brainstorming (en base a los problemas identificados se realizó una lluvia de ideas entre los miembros para tener posibles soluciones).
+
+%==============================================================
+\Sec{7. Plan de la entrevista}
+
+\begin{longtable}{|P{0.327}|P{0.673}|}
+\hline
+\textbf{Elemento} & \textbf{Planificación} \\ \hline
+\endhead
+Fecha & \ND \\ \hline
+Hora & \NH \\ \hline
+Duración & 9 minutos y 35 segundos \\ \hline
+Modalidad & Llamada telefónica \\ \hline
+Entrevistado & \NP \\ \hline
+Entrevistadores & \NP, \NP \\ \hline
+Responsable de dirigir & \NP \\ \hline
+Responsable de registrar & \NP \\ \hline
+Responsable de controlar tiempo & \NP \\ \hline
+\end{longtable}
+
+%==============================================================
+\Sec{8. Roles durante la entrevista}
+
+Definir qué integrante será responsable de cada actividad.
+
+\begin{longtable}{|P{0.409}|P{0.591}|}
+\hline
+\textbf{Responsabilidad} & \textbf{Integrante} \\ \hline
+\endhead
+Dirigir la entrevista & \NP \\ \hline
+Realizar preguntas & \NP{} y \NP \\ \hline
+Tomar notas & \NP \\ \hline
+Controlar el tiempo & \NP \\ \hline
+Registrar información importante & \NP \\ \hline
+Observar y detectar temas pendientes & \NP \\ \hline
+\end{longtable}
+
+Nota: los roles pueden combinarse cuando sea necesario.
+
+%==============================================================
+\Sec{9. Estructura de la entrevista}
+
+La entrevista se organizará en las siguientes etapas:
+
+\Sub{9.1 Introducción}
+\begin{itemize}
+  \item Presentación del equipo.
+  \item Explicación del objetivo.
+  \item Explicación del propósito de la entrevista.
+  \item Confirmación del tiempo disponible.
+\end{itemize}
+
+\Sub{9.2 Comprensión del contexto}
+
+Investigar:
+\begin{itemize}
+  \item ¿Cuál es el proceso?
+  \item ¿Quién participa?
+  \item ¿Cómo se realiza actualmente?
+  \item ¿Qué información se utiliza?
+\end{itemize}
+
+\Sub{9.3 Identificación de problemas}
+
+Investigar:
+\begin{itemize}
+  \item ¿Qué dificultades existen?
+  \item ¿Con qué frecuencia ocurren?
+  \item ¿A quién afectan?
+  \item ¿Qué consecuencias generan?
+\end{itemize}
+
+\Sub{9.4 Identificación de necesidades}
+
+Investigar:
+\begin{itemize}
+  \item ¿Qué debería mejorar?
+  \item ¿Qué resultado se espera conseguir?
+  \item ¿Qué actividades son especialmente problemáticas?
+  \item ¿Qué información sería importante conocer?
+\end{itemize}
+
+\Sub{9.5 Excepciones y reglas}
+
+Investigar:
+\begin{itemize}
+  \item ¿Qué ocurre cuando algo sale mal?
+  \item ¿Qué situaciones especiales existen?
+  \item ¿Qué reglas deben cumplirse?
+  \item ¿Quién puede tomar determinadas decisiones?
+\end{itemize}
+
+\Sub{9.6 Cierre}
+\begin{itemize}
+  \item Resumir lo entendido.
+  \item Confirmar información importante.
+  \item Preguntar si existe algún aspecto relevante que no haya sido tratado.
+  \item Identificar temas que deberán investigarse posteriormente.
+\end{itemize}
+
+%==============================================================
+\Sec{10. Banco de preguntas}
+
+Las preguntas deben organizarse por temática.
+
+\Sub{10.1 Contexto}
+
+\begin{longtable}{|P{0.101}|P{0.566}|P{0.333}|}
+\hline
+\textbf{ID} & \textbf{Pregunta} & \textbf{Objetivo} \\ \hline
+\endhead
+P-01 & ¿Podría describirnos cómo se realiza actualmente este proceso? & Comprender el proceso \\ \hline
+P-02 & ¿Quiénes participan en el proceso? & Identificar actores \\ \hline
+P-03 & ¿Qué información se utiliza? & Identificar información \\ \hline
+\end{longtable}
+
+\Sub{10.2 Problemas}
+
+\begin{longtable}{|P{0.101}|P{0.566}|P{0.333}|}
+\hline
+\textbf{ID} & \textbf{Pregunta} & \textbf{Objetivo} \\ \hline
+\endhead
+P-04 & ¿Qué dificultades se presentan actualmente? & Identificar problemas \\ \hline
+P-05 & ¿Cuál de esas dificultades considera más importante? & Identificar impacto \\ \hline
+P-06 & ¿Con qué frecuencia ocurre? & Conocer frecuencia \\ \hline
+P-07 & ¿Qué consecuencias genera? & Conocer impacto \\ \hline
+\end{longtable}
+
+\Sub{10.3 Necesidades}
+
+\begin{longtable}{|P{0.101}|P{0.566}|P{0.333}|}
+\hline
+\textbf{ID} & \textbf{Pregunta} & \textbf{Objetivo} \\ \hline
+\endhead
+P-08 & ¿Qué considera que debería mejorar? & Identificar necesidades \\ \hline
+P-09 & ¿Qué resultado espera obtener? & Identificar objetivos \\ \hline
+P-10 & ¿Qué aspecto del proceso considera prioritario mejorar? & Identificar prioridades \\ \hline
+\end{longtable}
+
+\Sub{10.4 Proceso y comportamiento}
+
+\begin{longtable}{|P{0.101}|P{0.566}|P{0.333}|}
+\hline
+\textbf{ID} & \textbf{Pregunta} & \textbf{Objetivo} \\ \hline
+\endhead
+P-11 & ¿Qué ocurre después de realizar esta actividad? & Comprender flujo \\ \hline
+P-12 & ¿Quién recibe la información? & Identificar actores \\ \hline
+P-13 & ¿Qué sucede cuando la información está incompleta? & Identificar excepciones \\ \hline
+\end{longtable}
+
+\Sub{10.5 Reglas y restricciones}
+
+\begin{longtable}{|P{0.101}|P{0.566}|P{0.333}|}
+\hline
+\textbf{ID} & \textbf{Pregunta} & \textbf{Objetivo} \\ \hline
+\endhead
+P-14 & ¿Existen reglas que deban cumplirse obligatoriamente? & Identificar reglas \\ \hline
+P-15 & ¿Quién puede realizar esta actividad? & Identificar permisos \\ \hline
+P-16 & ¿Existen limitaciones que debamos considerar? & Identificar restricciones \\ \hline
+\end{longtable}
+
+\Sub{10.6 Preguntas de profundización}
+
+Estas preguntas deberán utilizarse cuando una respuesta necesite mayor detalle:
+\begin{itemize}
+  \item ¿Podría explicarlo con un ejemplo?
+  \item ¿Qué ocurre exactamente en ese caso?
+  \item ¿Quién realiza esa actividad?
+  \item ¿Qué sucede después?
+  \item ¿Qué ocurre si\ldots?
+  \item ¿Con qué frecuencia sucede?
+  \item ¿Por qué considera que ocurre?
+  \item ¿Qué consecuencias tiene?
+  \item ¿Cómo lo solucionan actualmente?
+  \item ¿Podría describirnos un caso reciente?
+\end{itemize}
+
+%==============================================================
+\Sec{11. Buenas prácticas consideradas}
+
+Antes de realizar la entrevista, el equipo debe identificar las buenas prácticas que aplicará.
+
+\begin{longtable}{|P{0.289}|P{0.711}|}
+\hline
+\textbf{Buena práctica} & \textbf{¿Cómo la aplicaremos?} \\ \hline
+\endhead
+Utilizar preguntas abiertas & Formulando preguntas que comiencen con ¿Cómo?, ¿Qué? o ¿Por qué? en lugar de preguntas cerradas de sí o no, esto permite que en la entrevista el cliente nos dé más información/contexto sobre su negocio. \\ \hline
+No asumir información & Evitamos dar por sentado que conocemos un procedimiento o regla dentro del negocio del cliente. \\ \hline
+Escuchar activamente & Se prestó total atención al discurso, tomando notas de los puntos clave y evitando interrumpir al entrevistado antes de que termine de responder cualquier pregunta. \\ \hline
+Solicitar ejemplos & Se pidieron ejemplos de escenarios reales o situaciones cotidianas para tener una mejor comprensión sobre como resuelven actualmente estas situaciones. \\ \hline
+Realizar preguntas de seguimiento & Aprovechando las respuestas del cliente para profundizar en aspectos específicos que requieran mayor claridad o detalle técnico. \\ \hline
+Investigar excepciones & Indagando sobre casos poco comunes, errores frecuentes, planes de contingencia o situaciones que ocurren fuera del flujo de trabajo habitual. \\ \hline
+Evitar imponer soluciones & Nos enfocamos en comprender los problemas y las necesidades del cliente en lugar de anticiparnos o proponer soluciones. \\ \hline
+Confirmar información & Tomando en cuenta las respuestas dadas por el cliente y realizando preguntas de profundización en el caso de que alguna pregunta principal lo requiera. \\ \hline
+Registrar información & Se realizo una grabación de voz de la entrevista con autorización previa \\ \hline
+Mantener neutralidad & Adoptando una postura objetiva y profesional, evitando emitir juicios, expresiones de aprobación o críticas ante los procesos actuales del cliente. \\ \hline
+\end{longtable}
+
+%==============================================================
+\Sec{12. Riesgos durante la elicitación}
+
+Identificar posibles dificultades.
+
+\begin{longtable}{|P{0.346}|P{0.308}|P{0.346}|}
+\hline
+\textbf{Riesgo} & \textbf{Consecuencia} & \textbf{Acción preventiva} \\ \hline
+\endhead
+El stakeholder proporciona información incompleta & Requerimientos ambiguos & Realizar preguntas de profundización \\ \hline
+El equipo asume una solución & Requerimientos sesgados & Separar problema y solución \\ \hline
+Falta de tiempo & Temas sin investigar & Priorizar preguntas \\ \hline
+Respuestas contradictorias & Requerimientos inconsistentes & Registrar y solicitar aclaración \\ \hline
+Se pierde información & Información no trazable & Asignar responsable de documentación \\ \hline
+\end{longtable}
+
+%==============================================================
+\Sec{13. Criterios para finalizar la entrevista}
+
+La entrevista no necesariamente termina cuando se acaban las preguntas.
+
+Antes de finalizar, el equipo deberá verificar:
+\begin{itemize}
+  \item Comprendemos el problema principal.
+  \item Identificamos los actores principales.
+  \item Comprendemos el proceso actual.
+  \item Identificamos las principales dificultades.
+  \item Identificamos necesidades.
+  \item Identificamos reglas de negocio relevantes.
+  \item Identificamos restricciones conocidas.
+  \item Investigamos situaciones excepcionales.
+  \item Registramos información que requiere aclaración.
+  \item Confirmamos con el stakeholder los puntos principales.
+\end{itemize}
+
+%==============================================================
+\Sec{14. Preparación para el análisis posterior}
+
+Después de la entrevista, la información será organizada en una nueva versión del documento.
+
+El equipo deberá transformar progresivamente:
+
+\begin{center}
+Información obtenida\\
+$\downarrow$\\
+Problemas identificados\\
+$\downarrow$\\
+Necesidades\\
+$\downarrow$\\
+Requerimientos\\
+$\downarrow$\\
+Validación\\
+$\downarrow$\\
+Priorización
+\end{center}
+
+%==============================================================
+\Sec{15. Preguntas pendientes antes de la entrevista}
+
+Registrar aspectos que el equipo considera importantes pero que todavía necesita investigar.
+
+\begin{longtable}{|P{0.103}|P{0.174}|P{0.387}|P{0.335}|}
+\hline
+\textbf{ID} & \textbf{Tema} & \textbf{Pregunta} & \textbf{Motivo} \\ \hline
+\endhead
+PND-01 & Atención al cliente & ¿Cuál es el protocolo para los clientes potenciales, cómo se organiza la primera cita y en qué tiempo se determina? & Conocer los pasos que siguen antes de asegurar algún cliente \\ \hline
+PND-02 & Sobre agenda & ¿Cuál es el protocolo cuando se genera una sobre agenda? & Necesitamos saber cómo maneja este tipo de problemas ya que en la primera entrevista al responder la 3ra pregunta menciona esto. \\ \hline
+PND-03 & Políticas del negocio & ¿Qué pasa cuando un cliente cancela o cambia su cita a último momento? ¿Tiene alguna política de cancelación? & Conocer las políticas del negocio que se siguen cuando los clientes incumplen alguna norma. \\ \hline
+PND-04 & Adquisición de servicios extra & ¿En promedio cuántos clientes tiene al mes de los distintos servicios? & Conocer cuantos clientes maneja normalmente nuestro cliente. \\ \hline
+PND-05 & & ¿Qué porcentaje de clientes vuelven a contratar el servicio de adiestramiento? & Saber la cantidad promedio de clientes recontratan el servicio de adiestramiento. \\ \hline
+PND-06 & Duración del servicio & ¿Cuál es el tiempo promedio que le toma a un perro completar el servicio de adiestramiento? & Conocer la duración promedio de cada nivel de adiestramiento. \\ \hline
+PND-07 & Costos de los distintos servicios & ¿Cuál es el costo de los servicios? ¿Ofrece descuentos? & Conocer los costos de cada servicio por separado y también que tipo de promociones tiene \\ \hline
+PND-08 & Administración & ¿Cuál es el protocolo para gestionar los pagos? ¿Se realiza un solo pago al final o inicio del servicio? & Saber cómo manejan los cobros por cada servicio \\ \hline
+PND-09 & Registro de la contabilidad & ¿Cómo se lleva el registro de la contabilidad? & Saber cómo manejan los cobros por cada servicio \\ \hline
+PND-10 & Comunicación interna & ¿Cómo se maneja la comunicación interna dentro del negocio? & Conocer como es la relación jefe-empleados \\ \hline
+PND-11 & Sugerencia para el proyecto & ¿Le gustaría que un sistema se encargue de enviar notificaciones respecto a compromisos de la agenda, al personal, a los clientes y a usted? & Posible sugerencia para el desarrollo del proyecto \\ \hline
+PND-12 & Información pública de los clientes & ¿Qué información de los clientes y las mascotas debe ser primordial compartirla con el personal? & Conocer las preferencias del cliente para el desarrollo del proyecto. \\ \hline
+\end{longtable}
+
+%==============================================================
+\Sec{16. Checklist final del documento v0.1}
+
+Antes de realizar la entrevista, comprobar:
+\begin{itemize}
+  \item El problema inicial está descrito.
+  \item El objetivo de la entrevista está definido.
+  \item El stakeholder está identificado.
+  \item Los temas que se investigarán están definidos.
+  \item La técnica de elicitación está justificada.
+  \item Los roles están asignados.
+  \item Existe un banco de preguntas.
+  \item Las preguntas están organizadas por temas.
+  \item Existen preguntas de profundización.
+  \item Se consideraron excepciones.
+  \item Se identificaron buenas prácticas.
+  \item Se identificaron posibles riesgos.
+  \item Se definieron preguntas pendientes.
+  \item El documento fue revisado por otro equipo.
+\end{itemize}
+
+%==============================================================
+\Sec{17. Estado del documento}
+
+Versión: 0.1
+
+Estado: Preparación de la elicitación.
+
+Importante:
+
+Este documento representa lo que el equipo planea investigar, no los requerimientos definitivos del sistema.
+
+Los problemas, necesidades y requerimientos deberán ser determinados y documentados después de analizar la información obtenida durante la interacción con el stakeholder.
+
+%==============================================================
+\newpage
+\textbf{Bibliografía:}
+
+\begin{description}[leftmargin=1.5cm,labelindent=0pt,style=unboxed,font=\normalfont]
+  \item \NA, \NI, \NA, \NI, \NA, \NI, \NA, \NI, \NA, \NI, \& \NA, \NI{} (2026). \textit{Project Charter V 1.0.} \NU.
+  \item \NA, \NI, \NA, \NI, \NA, \NI, \NA, \NI, \NA, \NI, \& \NA, \NI{} (2026). \textit{Proceso de levantamiento de requerimientos.} \NU.
+\end{description}
+
+\end{document}
