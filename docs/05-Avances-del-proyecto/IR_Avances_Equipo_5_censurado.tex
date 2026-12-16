@@ -1,0 +1,193 @@
+% DogCalendar: Avances del proyecto (versión censurada)
+% Compilar con: pdflatex IR_Avances_Equipo_5_censurado.tex
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{spanish.ldf}{\usepackage[spanish]{babel}}{}
+\usepackage{helvet}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{array}
+\usepackage{booktabs}
+
+\renewcommand{\familydefault}{\sfdefault}
+\addtobeamertemplate{frame begin}{\raggedright}{}
+
+% ---------- Colores ----------
+\definecolor{navy}{HTML}{17202C}
+\definecolor{cardnavy}{HTML}{1F2C3D}
+\definecolor{cardline}{HTML}{2E3E55}
+\definecolor{amber}{HTML}{E8A13C}
+\definecolor{cream}{HTML}{F3EEE6}
+\definecolor{paper}{HTML}{F9F7F3}
+\definecolor{paperline}{HTML}{DDD5C6}
+\definecolor{brown}{HTML}{8A5A00}
+
+% ---------- Tema ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=navy}
+\setbeamercolor{normal text}{fg=cream}
+\setbeamercolor{frametitle}{fg=cream}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamertemplate{frametitle}{%
+  \vspace{0.5em}\hspace{0.3em}\usebeamercolor[fg]{frametitle}\usebeamerfont{frametitle}\insertframetitle\par}
+
+% Tarjeta oscura (diapositivas 5 y 6)
+\newtcolorbox{darkcard}[1][]{enhanced, coltext=cream, colback=cardnavy, colframe=cardline,
+  boxrule=0.8pt, arc=3mm, left=3mm, right=3mm, top=3mm, bottom=3mm, before upper=\raggedright, #1}
+
+% Tarjeta clara (diapositiva 2)
+\newtcolorbox{lightcard}[1][]{enhanced, coltext=navy, colback=paper, colframe=paperline,
+  boxrule=0.8pt, arc=3mm, left=3mm, right=3mm, top=3mm, bottom=3mm, before upper=\raggedright, #1}
+
+% Icono circular ámbar
+\newcommand{\amberdot}[1]{\tikz[baseline=-0.6ex]\node[circle,fill=amber,text=navy,minimum size=7mm,font=\bfseries\normalsize]{#1};}
+
+\newcommand{\bignum}[1]{{\fontsize{30}{32}\selectfont\bfseries\color{amber}#1}}
+
+\begin{document}
+
+% ====================== 1. Portada ======================
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[circle,fill=amber,minimum size=3.6cm] (c) at ([xshift=-2.4cm,yshift=0.2cm]current page.east) {};
+    % huella simple
+    \fill[navy] ([yshift=-3mm]c.center) ellipse (7mm and 5.5mm);
+    \fill[navy] ([xshift=-11mm,yshift=4mm]c.center) ellipse (2.3mm and 3.2mm);
+    \fill[navy] ([xshift=-4mm,yshift=9mm]c.center) ellipse (2.3mm and 3.6mm);
+    \fill[navy] ([xshift=4mm,yshift=9mm]c.center) ellipse (2.3mm and 3.6mm);
+    \fill[navy] ([xshift=11mm,yshift=4mm]c.center) ellipse (2.3mm and 3.2mm);
+  \end{tikzpicture}
+  \vspace*{2.2cm}
+  \begin{flushleft}\hspace{0.6em}
+    \begin{minipage}{0.60\textwidth}\raggedright
+      {\fontsize{26}{30}\selectfont\bfseries\color{cream} DogCalendar: Avances del proyecto}\\[1.2em]
+      {\tiny\bfseries\color{amber}GRUPO 5:\\[2pt]
+      ******* *****-***** *****-****** ******-********* ****-****** ******-****** ******}
+    \end{minipage}
+  \end{flushleft}
+\end{frame}
+
+% ====================== 2. ¿Qué preguntas responde cada documento? ======================
+\begin{frame}
+  \frametitle{¿Qué preguntas responde cada documento?}
+  \vspace{0.6em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\textwidth}
+      \begin{lightcard}[height=5.9cm]
+        \centering{\scriptsize\bfseries\color{brown} DOCUMENTO DE ELICITACIÓN\\DE REQUERIMIENTOS}\\[0.8em]
+        \raggedright\color{navy}
+        {\large\bfseries Elicitación}\\[0.4em]
+        {\footnotesize de la entrevista con **** ****: preguntas, roles y riesgos. Todavía no hay requisitos.}
+      \end{lightcard}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{lightcard}[height=5.9cm]
+        \centering{\scriptsize\bfseries\color{brown} DOCUMENTO DE REQUISITOS}\\[1.6em]
+        \raggedright\color{navy}
+        {\large\bfseries Requisitos}\\[0.4em]
+        {\footnotesize ¿Qué debe hacer el sistema? Los problemas pasan a requisitos con su fuente. El stakeholder aceptó el aplicativo web.}
+      \end{lightcard}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{lightcard}[height=5.9cm]
+        \centering{\scriptsize\bfseries\color{brown} DOCUMENTO DE CASOS DE USO\\Y MODELADO DE PROCESOS v0.2}\\[0.8em]
+        \raggedright\color{navy}
+        {\large\bfseries Casos de uso}\\[0.4em]
+        {\footnotesize ¿Cómo se comportará el s? Los requisitos se vuelven actores, casos de uso y procesos AS-IS/TO-BE.}
+      \end{lightcard}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ====================== 3. Comparación ======================
+\begin{frame}
+  \frametitle{Comparación entre los tres documentos}
+  \vspace{0.8em}
+  \begin{center}
+  \renewcommand{\arraystretch}{1.5}
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright}p{1.6cm}>{\raggedright}p{3.7cm}>{\raggedright}p{4.1cm}>{\raggedright\arraybackslash}p{3.7cm}@{}}
+    & {\bfseries\color{amber}Elicitación} & {\bfseries\color{amber}Requisitos} & {\bfseries\color{amber}Casos de uso}\\
+    \hline
+    {\bfseries Etapa} & Planificar la elicitación & Documentar requisitos & Modelar comportamiento y procesos\\
+    \hline
+    {\bfseries Contenido} & 16 preguntas base, 12 pendientes y una entrevista & 28 RF, 13 RNF y 15 RN & 4 actores, 30 CU y 4 procesos\\
+    \hline
+    {\bfseries Estado} & Preparación de la elicitación & 26 de 28 RF validados (todos los requerimientos fueron validados) & Pendiente de validación (explicacion en el final de la exposicion)\\
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+% ====================== 4. De requisitos a comportamiento ======================
+\begin{frame}
+  \frametitle{De requisitos a comportamiento del sistema}
+  \vspace{1.5em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.23\textwidth}\bignum{28}\\[2pt]{\footnotesize Requisitos funcionales (v0.1)}\end{column}
+    \begin{column}{0.23\textwidth}\bignum{13}\\[2pt]{\footnotesize Requisitos no funcionales (v0.1)}\end{column}
+    \begin{column}{0.23\textwidth}\bignum{30}\\[2pt]{\footnotesize Casos de uso: 23 funcionales y 7 de RNF}\end{column}
+    \begin{column}{0.23\textwidth}\bignum{4}\\[2pt]{\footnotesize Procesos modelados AS-IS y TO-BE (v0.2)}\end{column}
+  \end{columns}
+\end{frame}
+
+% ====================== 5. Cambios entre documentos ======================
+\begin{frame}
+  \frametitle{¿Cuáles fueron los cambios entre documentos?}
+  \vspace{0.8em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\textwidth}
+      \begin{darkcard}[height=5.3cm]
+        \bignum{9}\\[2pt]{\normalsize\bfseries Reglas nuevas}\\[3pt]
+        {\footnotesize De RN-16 a RN-24: descuentos, sugerencias, concurrencia y respaldos.}
+      \end{darkcard}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{darkcard}[height=5.3cm]
+        \bignum{10}\\[2pt]{\normalsize\bfseries RF modificados}\\[3pt]
+        {\footnotesize El cliente ahora agenda por su cuenta y puede autorregistrarse.}
+      \end{darkcard}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{darkcard}[height=5.3cm]
+        \bignum{4}\\[2pt]{\normalsize\bfseries Actores}\\[3pt]
+        {\footnotesize Los 3 stakeholders pasan a 4, ya que se decidió dividir a los dos empleados en diferentes cartegorías.}
+      \end{darkcard}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ====================== 6. Pendiente ======================
+\begin{frame}
+  \frametitle{¿Qué sigue pendiente?}
+  \vspace{0.8em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\textwidth}
+      \begin{darkcard}[height=5.3cm]
+        \amberdot{\checkmark}\\[6pt]{\normalsize\bfseries Validación}\\[3pt]
+        {\footnotesize Los 30 casos de uso siguen en estado pendiente, igual que las reglas de negocio.}
+      \end{darkcard}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{darkcard}[height=5.3cm]
+        \amberdot{?}\\[6pt]{\normalsize\bfseries Dudas}\\[3pt]
+        {\footnotesize RF-10 y RF-13 por aclarar, más 6 preguntas abiertas (Q-01 a Q-06).}
+      \end{darkcard}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{darkcard}[height=5.3cm]
+        \amberdot{$\bullet$}\\[6pt]{\normalsize\bfseries Tiempo disponible}\\[3pt]
+        {\footnotesize El stakeholder no ha estado disponible para validar nuestros casos de uso y para responder nuestras preguntas pendientes.}
+      \end{darkcard}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ====================== 7. Cierre ======================
+\begin{frame}[plain]
+  \vspace*{3cm}
+  \hspace{0.6em}{\fontsize{24}{28}\selectfont\bfseries\color{cream} Muchas gracias por su\\[2pt]\hspace{0.6em}atención}
+\end{frame}
+
+\end{document}
