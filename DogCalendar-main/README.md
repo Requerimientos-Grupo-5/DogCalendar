@@ -1,2 +1,0 @@
-# DogCalendar
-Levantamientos de Requisitos
