@@ -1,0 +1,91 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Large \textbf{**** ****} \\ \textbf{******} \par}
+    \vspace{2cm}
+    {\Huge \textbf{Documento de elicitación} \par}
+    \vspace{3cm}
+    {\large \textbf{Integrantes:} \par}
+    \vspace{0.5cm}
+    ******* *****, ***** *****, ********* ****, \\
+    ****** ******, ****** ******, ****** ****** \par
+    \vspace{2cm}
+    {\large \textbf{Curso:} *-**-** \par}
+    \vfill
+\end{titlepage}
+
+\section{Problemas}
+\noindent\textbf{Tabla 1}\\
+\textit{Problemas (P) que revela la evidencia del stakeholder}
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{0.4\textwidth}|p{0.55\textwidth}|}
+\hline
+\textbf{Evidencia} \newline ¿Qué dijo el stakeholder? & \textbf{Problema} \newline ¿Qué dificultad revela? \\ \hline
+El principal problema es que mi registro es mental, como olvido las citas y también que suele pasar el problema de sobre-agendar citas, o sea con dos personas al mismo tiempo. También se me pierde la información de los clientes y se me dificulta un poco llevar las cuentas. &
+\textbf{P-01:} El stakeholder olvida las citas que había agendado. \newline
+\textbf{P-02:} Suele sobre-agendar citas por el mismo problema de olvidar. \newline
+\textbf{P-03:} El cliente cambia horarios muchas veces por la falta de organización. \newline
+\textbf{P-04:} El cliente no lleva un registro fijo como tal, a veces anota en un cuaderno, pero mayormente lleva un registro mental. \newline
+\textbf{P-05:} Pierde muchos contactos de clientes ya que no son considerados como ``fijos''. \newline
+\textbf{P-06:} El cliente olvida constantemente las fechas de inicio y finalización de los hospedajes. \newline
+\textbf{P-07:} Constantemente tiene problemas para llevar cuentas entre los clientes ya que los niveles de adiestramiento, el hospedaje y la guardería tienen diferentes costos, y varios clientes contratan más de un servicio a la vez. \\ \hline
+\end{tabular}
+\end{table}
+\noindent\textit{Nota. Tabla realizada en clase.}
+
+\section{Necesidades}
+\noindent\textbf{Tabla 2}\\
+\textit{Necesidad (N) identificada para cada problema}
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{0.18\textwidth}|p{0.77\textwidth}|}
+\hline
+\textbf{Problema} & \textbf{Necesidad} \\ \hline
+P-01 & \textbf{N-01:} Se necesita un sistema que envíe notificaciones diarias, sobre las citas diarias. \\ \hline
+P-02 & \textbf{N-02:} Se necesita llevar un registro digital para evitar las citas duplicadas. \\ \hline
+P-03 & \textbf{N-03:} Se requiere una mejora en la gestión del tiempo con relación a las citas previamente agendadas. \\ \hline
+P-04 & \textbf{N-04:} Llevar un registro fijo al cual consultar toda la información necesaria. \\ \hline
+P-05 & \textbf{N-05:} Llevar un mejor control sobre la información de los usuarios. \\ \hline
+P-06 & \textbf{N-06:} Mejorar el gestionamiento en el ámbito de las entregas de los canes. \\ \hline
+P-07 & \textbf{N-07:} Llevar un registro mixto en el cual estén incluidos los costos de cada servicio con la posibilidad de modificar los costos. \\ \hline
+\end{tabular}
+\end{table}
+\noindent\textit{Nota. Tabla realizada en clase.}
+
+\section{Requerimientos}
+\noindent\textbf{Tabla 3}\\
+\textit{Requerimiento funcional (RF) que se obtiene de cada necesidad}
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{0.18\textwidth}|p{0.77\textwidth}|}
+\hline
+\textbf{Necesidades} & \textbf{Requerimiento} \\ \hline
+N-01 & \textbf{RF-01:} Se requiere un sistema que envíe notificaciones diarias. \\ \hline
+N-02 & \textbf{RF-02:} Se requiere que el sistema incluya una función para evitar las citas duplicadas. \\ \hline
+N-03 & \textbf{RF-03:} El sistema debe incluir una función en la cual lleve un registro claro de las citas mensuales, semanales y diarias. \\ \hline
+N-04 & \textbf{RF-04:} El sistema debe tener una función con la que se pueden realizar consultas ya sea con palabras clave (nombre, cédula, etc.). \\ \hline
+N-05 & \textbf{RF-05:} Se necesita que la información de los usuarios se guarde de una manera distinta que no sea solo con los nombres o número de teléfono. \\ \hline
+N-06 & \textbf{RF-06:} El sistema debe guardar las direcciones enviadas por los clientes para evitar retrasos. \\ \hline
+N-07 & \textbf{RF-07:} El sistema debería incluir una calculadora de costos la cual se activará cuando el cliente contrate cualquiera de los servicios así sean más de uno. \\ \hline
+\end{tabular}
+\end{table}
+\noindent\textit{Nota. Tabla realizada en clase.}
+
+\end{document}
