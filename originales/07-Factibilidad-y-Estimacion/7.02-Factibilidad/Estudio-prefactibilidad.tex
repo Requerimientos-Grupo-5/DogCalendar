@@ -1,0 +1,986 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish, english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{spanish}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{accentblue}{RGB}{24, 78, 119}
+\definecolor{accentgray}{RGB}{90, 102, 115}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accentblue,
+    urlcolor=accentblue,
+    citecolor=accentblue
+}
+
+\title{\textbf{Estudio de Prefactibilidad v0.1}\\
+\large Pontificia Universidad Cat\'olica del Ecuador, Sede Ambato\\
+Escuela de H\'abitat, Infraestructura y Creatividad --- Carrera de Sistemas de Informaci\'on}
+\author{Grupo 5: Dami\'an Acosta, Ismael Chalan, Brandon Macas,\\Mateo Rojas, Christian Vaca, Rafael Vargas}
+\date{16/12/2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{5.5cm} p{9.5cm}}
+\toprule
+\textbf{Campo} & \textbf{Valor} \\
+\midrule
+Proyecto & DogCalendar \\
+Cliente & Centro canino New Dog (Jos\'e Luis Andrade Camacho) \\
+Asignatura & Ingenier\'ia de Requerimientos \\
+Nivel y paralelo & Tercero ``A'' \\
+Resultado de aprendizaje & RdA3-Criterio 1 \\
+Equipo & Grupo 5 \\
+Integrantes & Dami\'an Acosta, Ismael Chalan, Brandon Macas, Mateo Rojas, Christian Vaca, Rafael Vargas \\
+Version & 0.1 \\
+Fecha & 16/12/2026 \\
+Docente & Ing. Alex Mora. Mg. \\
+Periodo acad\'emico & 2PO2026 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Control de versiones}
+\begin{tabular}{p{1.6cm} p{2.3cm} p{2.2cm} p{6.2cm} p{1.8cm}}
+\toprule
+\textbf{Versi\'on} & \textbf{Fecha} & \textbf{Autor} & \textbf{Descripci\'on del cambio} & \textbf{Tarea Jira} \\
+\midrule
+0.1 & 16/12/2026 & Grupo 5 & Primera versi\'on: uni\'on del borrador y la parte de la Persona A & IR1-12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Resumen ejecutivo}
+El centro canino New Dog lleva las citas de memoria, en un cuaderno y en chats de WhatsApp. Agendar una cita le toma al propietario entre 15 y 20 minutos, y a veces se olvidan citas o se agenda a dos clientes a la misma hora.
+
+Comparamos tres alternativas: desarrollar DogCalendar a medida (A), contratar Gingr, un servicio en la nube (B), y ordenar el trabajo con Google Calendar, Sheets, Forms y WhatsApp Business (C).
+
+Ninguna est\'a lista todav\'ia. C saca el mejor puntaje (3,05 sobre 5) y es la \'unica que devuelve el dinero, pero no impide los cruces de citas ni tiene roles de usuario, que son requisitos eliminatorios. A, tal como est\'a planteada en Visual Basic 6.0, no es un sistema web. B pasa el filtro con una condici\'on (hay que comprobar en una demostraci\'on que impide los cruces) y cuesta m\'as de lo que ahorra.
+
+Recomendamos empezar por una fase de 12 semanas con las herramientas de C, como medida temporal, para registrar las citas, los olvidos y los cobros reales, probar Gingr y hacer una prueba de concepto de DogCalendar como sistema web. Con esos datos se decide.
+
+La inversi\'on de esta fase es de USD 96, casi toda en horas de configuraci\'on y aprendizaje, con un costo anual de USD 50 y un beneficio estimado de USD 700 al a\~no. El per\'iodo de recuperaci\'on es de unos 2 meses y el VAN a 5 a\~nos, al 10\%, es de USD 2 368. Como referencia, A tiene una inversi\'on de USD 10 533 y un VAN de USD -8 660, y B un VAN de USD -4 272.
+
+Las cifras de beneficios salen de supuestos del equipo. El propietario todav\'ia no los confirma.
+
+Decisi\'on solicitada: aprobar la fase de 12 semanas con un presupuesto de USD 96 y el compromiso de anotar todas las citas y cobros durante ese tiempo.
+
+\section{Introducci\'on}
+
+\subsection{Prop\'osito del estudio}
+Este estudio compara las formas posibles de resolver la gesti\'on de citas, clientes, perros y cobros del centro canino New Dog, de Jos\'e Luis Andrade Camacho, y recomienda una. Sirve para que el propietario decida si le conviene que se desarrolle un sistema web a medida (DogCalendar), contratar un producto que ya exista o mejorar las herramientas que usa hoy. Las cifras llevan su fuente y los supuestos est\'an escritos para que \'el pueda revisarlos. El docente, Ing. Alex Mora, lo lee para evaluar el RdA3, criterio 1.
+
+\subsection{Alcance del estudio}
+El estudio cubre los cuatro procesos modelados en el documento de casos de uso v0.2: registro de clientes y canes (PR-01), asignaci\'on y gesti\'on de citas (PR-02), control de disponibilidad y calendario (PR-03) y administraci\'on de cobros y pagos (PR-04). Abarca los servicios de adiestramiento, guarder\'ia, hospedaje y servicio a domicilio, y a los usuarios del sistema: el propietario, la ayudante fija, la ayudante ocasional y los clientes.
+
+Quedan fuera tres problemas que el Documento de Requisitos v0.1 no convirti\'o en requisitos: la captaci\'on de clientes potenciales, las rutas de transporte y las m\'etricas del negocio. Tampoco se eval\'uan una aplicaci\'on m\'ovil nativa ni un sistema local para un solo equipo. El grupo los compar\'o con el aplicativo web en las entrevistas 1 y 2 y el propietario acept\'o el aplicativo web. El Project Charter tambi\'en propone un chatbot que recoja datos de clientes y agende evaluaciones y visitas, pero el Documento de Requisitos v0.1 no tiene un requisito para \'el. [Por hacer: decidir en grupo si el chatbot entra en el alcance, porque cambia el esfuerzo de desarrollo y la prueba t\'ecnica.]
+
+Este es un estudio de prefactibilidad. Compara alternativas con estimaciones razonadas y supuestos escritos, no con cotizaciones firmes. Las reglas de negocio RN-01 a RN-15 siguen pendientes de validaci\'on con el propietario, as\'i que las cifras que dependen de ellas (cupos, duraciones, descuentos) se tratan como supuestos.
+
+\subsection{Documentos de referencia}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{5.5cm} p{3.5cm} p{5.8cm}}
+\toprule
+\textbf{Documento} & \textbf{Versi\'on} & \textbf{Ubicaci\'on en el repositorio} \\
+\midrule
+Project Charter & v0.01 seg\'un el documento (03/04/2026) & 01-Project-Charter\_V0.1 \\
+Problemas identificados y levantamiento de requerimientos (problemas, necesidades y requerimientos de la primera entrevista) & Sin versi\'on indicada & 02-Problemas, necesidades y requerimientos \\
+Documento de Elicitaci\'on & v0.1 (14/10/2026) & 03-Documento-de-elicitaci\'on-Versi\'on-0.1 \\
+Documento de Requisitos & v0.1 (01/11/2026) & 04-Documento-de-Requisitos-v0.1 \\
+Modelo de casos de uso & v0.2 (14/11/2026) & 06-Casos-de-uso-y-modelado-de-procesos-v0.2 \\
+Diagramas de procesos (AS-IS y TO-BE) & v0.2 (14/11/2026) & 06-Casos-de-uso-y-modelado-de-procesos-v0.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Normas y est\'andares aplicados}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{4.5cm} p{10.3cm}}
+\toprule
+\textbf{Norma} & \textbf{Uso en este estudio} \\
+\midrule
+ISO/IEC/IEEE 29148:2018 & Pide que cada requisito sea factible. La secci\'on 4 elige los requisitos que diferencian a las alternativas y la secci\'on 6 comprueba si cada una puede cumplirlos con la tecnolog\'ia, el presupuesto y el plazo disponibles. \\
+ISO/IEC/IEEE 15288 & Respalda el an\'alisis del negocio y la evaluaci\'on de alternativas de soluci\'on que se hacen en las secciones 5 a 7. \\
+LOPDP (2021) y Reglamento (2023) & El sistema guarda nombre, c\'edula, tel\'efono y direcci\'on de los clientes (RF-09) y el RNF-09 exige protegerlos. La secci\'on 6.5 revisa d\'onde se almacenan, c\'omo se obtiene el consentimiento y si hay transferencia internacional. \\
+Normativa del sector & [Por hacer: confirmar en fuente oficial qu\'e aplica a un centro de adiestramiento y hospedaje de perros: normas de sanidad y bienestar animal, ordenanzas del cant\'on Ambato sobre tenencia de perros y, si el centro emite facturas, la normativa tributaria del SRI.] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Diagn\'ostico de la situaci\'on actual}
+
+\subsection{Descripci\'on del sistema actual}
+Hoy el centro no usa ning\'un sistema. Jos\'e Luis atiende a los perros y al mismo tiempo lleva toda la agenda de memoria, en un cuaderno cuando se acuerda y en chats de WhatsApp. Los clientes tambi\'en le escriben por Facebook e Instagram. Ofrece adiestramiento en tres niveles de cuatro semanas, guarder\'ia, hospedaje con 15 cupos entre jaulas y kennels, y servicio a domicilio. Lo ayudan una ayudante fija, que trabaja con los perros de la guarder\'ia, y un ayudante ocasional.
+
+Para agendar, anota la cita si se acuerda y trata de recordar si ya ten\'ia otra a esa hora. Cuando hay un cruce, cambia los horarios con los clientes por WhatsApp. Cada cita le toma entre 15 y 20 minutos. A la empleada le avisa con una captura de pantalla enviada al grupo de WhatsApp, sin confirmaci\'on ni recordatorio. Como el propietario olvida citas y a veces agenda a dos clientes a la misma hora, algunos clientes quedan sin atenci\'on.
+
+Los datos de clientes y perros est\'an en su memoria o en el cuaderno. Las direcciones de los servicios a domicilio solo quedan en los chats y los n\'umeros de quienes a\'un no son clientes se pierden. La ayudante fija no tiene acceso a la agenda y debe preguntarle al propietario los datos de cada perro, por ejemplo para darle un medicamento.
+
+Con los cobros pasa algo parecido. Calcula el valor de memoria (servicio, transporte y comida comprada), aplica los descuentos seg\'un su criterio, sin una regla escrita, y anota el cobro solo a veces. No queda un saldo ni un comprobante, y nadie avisa de los pagos pendientes.
+
+En la primera entrevista (13/10/2026, llamada telef\'onica de 9 minutos y 35 segundos) el propietario lo resumió as\'i: como su registro es mental olvida citas, a veces agenda a dos personas al mismo tiempo, pierde la informaci\'on de los clientes y le cuesta llevar las cuentas. Nosotros agregamos dos consecuencias: la p\'erdida de clientes y la molestia de los que no reciben atenci\'on. Este diagn\'ostico se basa en el documento de problemas identificados, el Project Charter, la secci\'on 3 del Documento de Requisitos v0.1 y los procesos AS-IS de la secci\'on 7 del documento de casos de uso v0.2, adem\'as de las entrevistas 1 y 3.
+
+\subsection{Datos del negocio}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{3.8cm} p{4.2cm} p{2.4cm} p{4.2cm}}
+\toprule
+\textbf{Indicador} & \textbf{Valor} & \textbf{Unidad} & \textbf{Fuente} \\
+\midrule
+Tiempo para agendar una cita & 15 a 20 & minutos por cita & Entrevistas 1 y 2 (Documento de Requisitos v0.1, secciones 3.1 y 9.1) \\
+Horario de atenci\'on & 8:00 a 18:00, sin agendar los domingos; a veces se atiende los s\'abados & horario & Entrevistas 1 y 2 (RN-01). El s\'abado est\'a pendiente de aclarar (Q-01) \\
+Cupos de hospedaje & 15 & jaulas y kennels & Entrevistas 1 y 2 (RN-04) \\
+Duraci\'on de las citas & Evaluaci\'on de 30 a 40; clase de adiestramiento de 30; visita a las instalaciones de 15; a domicilio se suman 15 de ida y 15 de regreso & minutos & Entrevistas 1 y 2 (RN-02) \\
+Programa de adiestramiento & 3 niveles de 4 semanas cada uno & semanas & Entrevistas 1 y 2 (RN-10) \\
+Descuento por perro adicional en adiestramiento & 50 & USD por perro & Entrevistas 1 y 2 (RF-23, RN-09) \\
+Tarifa m\'inima de hospedaje para clientes antiguos & 10 & USD por d\'ia & Entrevistas 1 y 2 (RN-09). La tarifa base es de 15 por d\'ia (entrevista del 18/10) \\
+Personal & 3 & personas (propietario, ayudante fija, ayudante ocasional) & Documento de Requisitos v0.1, secci\'on 4 \\
+Temporada alta & Casi todo el a\~no, salvo el inicio de clases y enero & & Entrevistas 1 y 2 (RN-14) \\
+Dispositivo con el que opera el negocio & Celular & & Entrevistas 1 y 2 (RNF-02) \\
+Citas o servicios por d\'ia & Al menos 4 clases de adiestramiento diarias (lunes a viernes) y 3 clientes fijos de guarder\'ia; en temporada alta, 6 a 10 clientes & servicios por d\'ia & Entrevistas del 18/10 y del 01/11. El supuesto de 5 citas al d\'ia (6.4.1) sigue siendo del equipo \\
+Precio promedio por servicio & Adiestramiento: 250 por nivel de 4 semanas (2 pagos de 125). Guarder\'ia: 10 por d\'ia (120 por 4 semanas para clientes). Hospedaje: 15 por d\'ia, o 10 a 12 para clientes antiguos o estad\'ias de 10 d\'ias o m\'as & USD & Entrevista del 18/10. El propietario entrega estos precios solo a clientes (competencia desleal): confirmar que puede publicarse \\
+Clientes que vuelven a contratar adiestramiento & Minor\'ia: la mayor\'ia solo hace el primer nivel y algunos contin\'uan 2 o 3 meses m\'as. [Por hacer: porcentaje exacto; el propietario no lo conoce y sugiere hacer seguimiento] & porcentaje & Entrevista del 18/10 (PND-05 del documento de elicitaci\'on) \\
+Citas olvidadas, cruzadas o canceladas & No cuantificado. El propietario confirma que hay olvidos y cruces y que no tiene pol\'itica de cancelaci\'on. Supuesto del equipo: 6 al mes (6.4.1) & por mes & Entrevistas del 13/10 y del 18/10 \\
+Horas semanales en tareas manuales (agendar, avisar, cobrar) & 6,25 a 8,3 solo para agendar (5 citas por d\'ia $\times$ 15 a 20 minutos $\times$ 5 d\'ias); no incluye avisar ni cobrar & horas & C\'alculo del equipo con las entrevistas del 13/10 y del 01/11 \\
+Costo por hora del personal & 2,08 (supuesto del equipo; el propietario no lo inform\'o) & USD por hora & Secci\'on 6.4.1, supuesto 3 \\
+D\'ias laborables al a\~no & 260 (lunes a viernes); los s\'abados son excepci\'on, como horas extra, y no se cuentan & d\'ias & Entrevista del 18/10 \\
+Fecha l\'imite del cliente & 12/03/2027, deseable (supuesto del equipo: antes de Semana Santa). No se mencion\'o en las entrevistas & & Confirmar con el propietario \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An\'alisis PIECES}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{2.2cm} p{5.0cm} p{4.2cm} p{3.2cm}}
+\toprule
+\textbf{Categor\'ia} & \textbf{Problema observado} & \textbf{Evidencia} & \textbf{Requisitos} \\
+\midrule
+Rendimiento & Agendar una cita toma de 15 a 20 minutos. Se agenda a dos clientes a la misma hora y hay que mover citas ya acordadas. & PP-02, PP-03, PP-09 y PP-10 del documento de problemas (PP-10: 15 minutos en el mejor caso); entrevistas 1 y 2 & RF-01, RF-02, RF-07, RNF-01, RNF-10, RNF-12 \\
+Informaci\'on & Los datos de clientes y perros est\'an en la memoria, en un cuaderno o en chats, y se pierden. No se registran el avance, el comportamiento, las enfermedades ni las pertenencias de cada perro. La ayudante no ve la informaci\'on que necesita. & PP-04, PS-03, PS-06, PS-07, PS-20 y PS-21 del documento de problemas; entrevistas 1 y 2 (carpeta por perro y due\~no, similar a una historia cl\'inica) & RF-09, RF-10, RF-11, RF-15, RF-17, RF-27, RNF-07 \\
+Econom\'ia & No hay un registro claro de lo que debe cada cliente. Los gastos extra (comida, medicamentos) se anotan a mano y los descuentos se dan sin regla escrita. El propietario no identifica a los clientes que frecuentan el negocio. Los olvidos hacen perder clientes. [Por hacer: cuantificar la p\'erdida con el propietario] & PP-05, PS-02, PS-05 y PS-11 del documento de problemas; entrevistas 1 y 2 (la comida adicional se suma a la cuenta) & RF-12, RF-21, RF-22, RF-23 \\
+Control y seguridad & No hay cuentas ni permisos. No existe respaldo de la informaci\'on. Nadie registra qui\'en cambia o cancela una cita. No se controla que los perros tengan vacunas y pipeta antes de ingresar. Los datos personales de los clientes no tienen protecci\'on. & PP-08, PS-09 y PS-14 del documento de problemas; entrevistas 1 y 2 (permisos por rol y requisito de vacunas y pipeta). El respaldo y la protecci\'on de datos salen del an\'alisis del equipo (RNF-07, RNF-09) & RF-13, RF-25, RF-26, RNF-07, RNF-08, RNF-09 \\
+Eficiencia & Todo depende del propietario. La empleada le consulta los datos de los perros, las citas se comparten con capturas de pantalla, las solicitudes llegan por varios canales y los retrasos se conocen cuando el cliente ya est\'a en la puerta. & PP-06, PP-07, PS-09, PS-10 y PS-12 del documento de problemas; entrevistas 1 y 3 & RF-06, RF-18, RF-19, RF-20, RF-28, RNF-11 \\
+Servicio & Los clientes se molestan y algunos se pierden. No reciben recordatorio ni confirmaci\'on, no hay pol\'itica de cancelaci\'on ni de reagendamiento y no pueden corregir sus propios datos. & PP-01, PP-05 y PP-08 del documento de problemas; entrevistas 1 y 2 (recordatorio el d\'ia anterior y 45 minutos antes) & RF-04, RF-05, RNF-06, RNF-14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Requisitos usados en la evaluaci\'on}
+De los 28 requisitos funcionales y los 13 no funcionales del Documento de Requisitos v0.1, se eligieron 15 que cambian de una alternativa a otra. Se dejaron fuera los que cualquier soluci\'on cumple sin esfuerzo, como la ficha del cliente (RF-09). Los ID son los mismos del Documento de Requisitos para conservar la trazabilidad. La prioridad es una propuesta para confirmar entre los integrantes.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{1.3cm} p{5.5cm} p{1.9cm} p{2.1cm} p{3.8cm}}
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Prioridad} & \textbf{Fuente} \\
+\midrule
+RF-01 & Registrar cada cita con cliente, can, servicio, fecha, hora, duraci\'on estimada, responsable y modalidad (en el centro o a domicilio). & Funcional & Obligatorio & ST-01 y ST-04; entrevistas 1 y 2 \\
+RF-02 & Validar la disponibilidad del responsable antes de guardar la cita e impedir dos citas a la misma hora para la misma persona. & Funcional & Eliminatorio & ST-01; documento de problemas (PP-02, PP-05, PP-09) \\
+RF-04 & Enviar recordatorios autom\'aticos al entrenador y al cliente: 24 horas antes para confirmar y 45 minutos antes de la cita. & Funcional & Obligatorio & ST-01; entrevistas 1 y 2 \\
+RF-10 & Registrar la ficha de cada can con nombre, raza, edad, enfermedades, medicamentos, dosis y observaciones. & Funcional & Obligatorio & ST-01; entrevistas 1 y 2 \\
+RF-16 & Controlar los 15 cupos de hospedaje, con reservas anticipadas y lista de espera visible solo para el administrador. & Funcional & Obligatorio & ST-01; entrevistas 1 y 2 \\
+RF-21 & Registrar por cliente los abonos, el saldo pendiente y los gastos extra. & Funcional & Obligatorio & ST-01; entrevistas 1 y 2 \\
+RF-23 & Administrar un cat\'alogo de tarifas y registrar cada descuento con su valor. & Funcional & Obligatorio & ST-01; entrevistas 1 y 2 \\
+RF-24 & Guardar las sugerencias de los clientes en un apartado que solo lee el administrador. & Funcional & Deseable & An\'alisis del equipo \\
+RF-25 & Gestionar usuarios con roles (administrador, empleados y clientes), cada uno con sus permisos. & Funcional & Eliminatorio & ST-01; entrevistas 1 y 2 \\
+RF-28 & Ser un sistema web. & Funcional & Eliminatorio & ST-01 acept\'o la recomendaci\'on en las entrevistas 1 y 2 \\
+RNF-02 & Funcionar bien en smartphones. & No funcional & Eliminatorio & ST-01; entrevistas 1 y 2 (el negocio opera desde el celular) \\
+RNF-07 & Hacer dos respaldos autom\'aticos al d\'ia y permitir recuperar la informaci\'on ante fallos. & No funcional & Obligatorio & An\'alisis del equipo; documento de problemas (PP-04) \\
+RNF-09 & Proteger los datos personales de los clientes seg\'un la normativa ecuatoriana. & No funcional & Obligatorio & An\'alisis del equipo \\
+RNF-10 & Evitar dobles reservas cuando varios usuarios intentan agendar el mismo horario a la vez. & No funcional & Obligatorio & An\'alisis del equipo; documento de problemas (PP-02) \\
+RNF-14 & Enviar los recordatorios al WhatsApp del propietario y, seg\'un elija cada cliente, a su correo o a su WhatsApp. & No funcional & Obligatorio & ST-01; entrevistas 1 y 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tres cosas del Documento de Requisitos v0.1 afectan esta tabla. RF-10 est\'a pendiente de aclaraci\'on con el propietario. Los respaldos (RNF-07) no tienen horario, lugar ni tiempo de conservaci\'on definidos (Q-05 del documento de casos de uso). Y el RNF-09 aparece en las secciones 9, 10 y 12 del documento, pero falta en la matriz de requisitos no funcionales de la secci\'on 7.2.
+
+\section{Soluciones candidatas}
+
+\subsection{Descripci\'on de las alternativas}
+\textbf{Alternativa A: desarrollo a medida (DogCalendar).} Sistema desarrollado por el Grupo 5 en Visual Basic 6.0 con Access como base de datos, instalado en los equipos del centro y con un servidor de respaldo. Tiene 13 m\'odulos: Registro, Citas, Permisos, Calendario, Consulta, Notificaciones, Administraci\'on de cobros, Buz\'on de sugerencias, Pertenencias y cuatro derivados de requisitos no funcionales. No incluye migraci\'on de datos de clientes antiguos. El chatbot del Project Charter no est\'a entre los m\'odulos estimados. Visual Basic 6.0 crea aplicaciones de escritorio para Windows, por lo que falta resolver c\'omo cumplir\'ia RF-28 (sistema web) y RNF-02 (smartphones).
+
+\textbf{Alternativa B: software como servicio (Gingr, plan Stay).} Producto comercial estadounidense para guarder\'ia, hospedaje, adiestramiento y peluquer\'ia, con reservas, fichas de mascotas, control de vacunas, portal de clientes, aplicaci\'on m\'ovil y pagos. Precio publicado sin su pasarela de pagos: USD 209 al mes, o USD 179 al mes con suscripci\'on anual (\url{https://www.gingrapp.com/pricing}, consulta: 16/12/2026). Se toma sin la pasarela porque no se ha confirmado que opere en Ecuador. La p\'agina limita la mensajer\'ia SMS bidireccional a Estados Unidos y Canad\'a y no menciona WhatsApp.
+
+\textbf{Alternativa C: mejorar lo que el cliente ya tiene.} Google Calendar compartido para las citas, Google Sheets para clientes, canes y cobros, un formulario de Google para las solicitudes y la aplicaci\'on WhatsApp Business para mensajes y respuestas r\'apidas. No requiere programar y se usa desde el celular, pero los recordatorios y el control de cruces dependen en buena parte de una persona.
+
+\subsection{Matriz de sistemas candidatos}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{3.5cm} p{3.6cm} p{3.8cm} p{3.8cm}}
+\toprule
+\textbf{Caracter\'istica} & \textbf{A: a medida} & \textbf{B: Gingr Stay} & \textbf{C: herramientas actuales} \\
+\midrule
+Qu\'e se automatiza & Citas, fichas, cupos, cobros y recordatorios & Reservas, fichas, hospedaje, cobros y avisos & Agenda y registro; avisos casi manuales \\
+Tecnolog\'ia o producto & Visual Basic 6.0 y Access & Servicio en la nube (SaaS) & Google Calendar, Sheets, Forms y WhatsApp Business \\
+D\'onde quedan los datos & Equipos del centro y servidor de respaldo & Servidores del proveedor, fuera de Ecuador (ubicaci\'on por verificar) & Nube de Google y tel\'efono \\
+RF-02: impide cruces de citas & S\'i (por dise\~no) & Por verificar en demostraci\'on & No: permite eventos superpuestos \\
+RF-25: roles administrador, empleado y cliente & S\'i (por dise\~no) & S\'i (personal y portal de clientes); permisos por verificar & No: solo compartir archivos y calendarios \\
+RF-28: sistema web & No con Visual Basic 6.0; por resolver & S\'i & No es un sistema propio, son herramientas web sueltas \\
+RNF-02: uso en smartphone & Por comprobar & S\'i (aplicaci\'on m\'ovil) & S\'i \\
+Inversi\'on inicial (USD) & 10 533 & 114 (estimado) & 96 (estimado) \\
+Costo anual (USD) & 629 & 2 148 (anual) a 2 508 (mensual) & 0 en licencias, con cuentas gratuitas \\
+Tiempo de implantaci\'on (estimado) & 30 semanas (1 002,67 h) & 4 semanas & 2 semanas \\
+Soporte y mantenimiento & El equipo u otra persona por contratar & Incluido en la suscripci\'on & El propio negocio \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pruebas de factibilidad}
+Escala: 5 excelente, sin riesgos; 4 buena, riesgos menores; 3 aceptable con condiciones; 2 d\'ebil; 1 no aceptable. Los puntajes son provisionales hasta completar los datos marcados como [Por hacer].
+
+\subsection{Factibilidad operativa}
+
+\subsubsection{Problemas PIECES que resuelve cada alternativa}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{2.3cm} p{4.1cm} p{4.1cm} p{4.1cm}}
+\toprule
+\textbf{Categor\'ia} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+Rendimiento & Resuelve: validaci\'on de cruces (RF-02, RNF-10) & Parcial: agenda en l\'inea; el bloqueo por responsable est\'a por verificar & Parcial: se ven los cruces, pero no se impiden \\
+Informaci\'on & Resuelve: fichas de cliente y can (RF-09, RF-10) & Resuelve: fichas y vacunas & Parcial: hojas sueltas \\
+Econom\'ia & Resuelve: abonos, saldos, tarifas y descuentos (RF-21, RF-23) & Resuelve en gran parte; reglas de descuento por verificar & Parcial: registro manual \\
+Control y seguridad & Resuelve: roles y respaldos (RF-25, RNF-07) & Resuelve en gran parte & D\'ebil: sin roles propios \\
+Eficiencia & Resuelve: la ayudante consulta sin depender del propietario & Resuelve en gran parte & Parcial \\
+Servicio & Resuelve: recordatorios por WhatsApp o correo (RF-04, RNF-14) & Parcial: no cumple el canal WhatsApp seg\'un lo publicado & Parcial: recordatorios manuales \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Aceptaci\'on, resistencia al cambio y capacitaci\'on}
+El propietario acept\'o en las entrevistas 1 y 2 un aplicativo web, y el negocio ya opera desde el celular (RNF-02). Una aplicaci\'on en Visual Basic 6.0 no coincide con lo aceptado, as\'i que hay que consultarlo con \'el. Todav\'ia no se ha recogido la opini\'on de las ayudantes. [Por hacer: entrevistar a la ayudante fija y a la ocasional.]
+
+Lo m\'as probable es que al propietario le cueste: hoy anota solo cuando se acuerda y trabaja mientras atiende a los perros. Si registrar una cita exige muchos pasos, volver\'a al cuaderno. Tambi\'en puede haberla en la ayudante ocasional, por usar el sistema con poca frecuencia, y en clientes que prefieran seguir escribiendo por WhatsApp.
+
+Capacitaci\'on estimada (supuesto del equipo): A, de 3 a 4 horas para el propietario y 1 a 2 para las ayudantes; B, de 6 a 10 horas, por tener m\'as funciones de las que el centro necesita y porque el idioma de la interfaz est\'a por verificar; C, de 2 a 3 horas.
+
+\subsubsection{Resultado}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{2.6cm} p{2.2cm} p{9.8cm}}
+\toprule
+\textbf{Alternativa} & \textbf{Puntaje (1-5)} & \textbf{Justificaci\'on} \\
+\midrule
+A & 3 & Sus m\'odulos cubren los flujos del negocio; falta asegurar el uso desde el celular (RNF-02). \\
+B & 2 & Cubre bien la informaci\'on y el hospedaje, pero no ofrece WhatsApp seg\'un lo publicado (RNF-14) y exige m\'as aprendizaje. \\
+C & 2 & F\'acil de adoptar, pero mantiene la dependencia del propietario y no impide cruces (RF-02). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Factibilidad t\'ecnica}
+
+\subsubsection{Infraestructura actual del cliente}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{3.2cm} p{8.2cm} p{3.2cm}}
+\toprule
+\textbf{Recurso} & \textbf{Descripci\'on} & \textbf{Cantidad} \\
+\midrule
+Tel\'efonos & Celular con el que opera el negocio (RNF-02); la empleada fija tambi\'en usa WhatsApp. Modelo y sistema: [Por hacer] & 2 o m\'as (por confirmar) \\
+Computadoras & Ninguna mencionada: el propietario dice que el tel\'efono es su herramienta principal y que le gustar\'ia adquirir una tablet o una computadora en el futuro (entrevista del 13/10). Esto afecta a A, que se instalar\'ia en equipos del centro & 0 (por confirmar) \\
+Conectividad & Usa WhatsApp, llamadas y redes sociales a diario. [Por hacer: tipo y velocidad en el centro; datos m\'oviles para el servicio a domicilio] & [Por hacer] \\
+Servidores o hosting & No se conoce ninguno; el propietario se declar\'o no experto en tecnolog\'ia (entrevista del 01/11). Confirmar & 0 (por confirmar) \\
+Sistemas existentes & WhatsApp, Facebook, Instagram y cuaderno; ning\'un sistema de gesti\'on & 4 canales o registros \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Perfil t\'ecnico del equipo de desarrollo}
+El equipo son seis estudiantes de tercer nivel de Sistemas de Informaci\'on (Grupo 5), a tiempo parcial, con poca experiencia en desarrollo de sistemas completos y sin experiencia previa en centros caninos. Tienen conocimiento b\'asico de orientaci\'on a objetos. Visual Basic 6.0 es nuevo para el equipo y es una herramienta antigua.
+
+\subsubsection{Evaluaci\'on por dimensi\'on t\'ecnica}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{3.0cm} p{3.8cm} p{3.8cm} p{3.8cm}}
+\toprule
+\textbf{Dimensi\'on} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+Madurez tecnol\'ogica & Visual Basic 6.0 es antiguo. Riesgo alto & Producto en el mercado. Riesgo bajo & Herramientas conocidas. Riesgo bajo \\
+Experiencia del equipo & Poca experiencia y lenguaje nuevo. Riesgo alto & Solo configuraci\'on. Riesgo medio & Configuraci\'on simple. Riesgo bajo \\
+Infraestructura necesaria & Equipos del centro y servidor de respaldo. Riesgo medio & Celular e internet. Riesgo bajo & Celular e internet. Riesgo bajo \\
+Integraci\'on con otros sistemas & API de WhatsApp y correo. Riesgo medio & Sin WhatsApp publicado. Riesgo alto & Uni\'on manual entre herramientas. Riesgo alto \\
+Seguridad (roles, cifrado, respaldos) & Hay que construirla (RF-25, RNF-07, RNF-09). Riesgo medio & A cargo del proveedor; por verificar. Riesgo bajo & Sin rol de cliente ni dos respaldos diarios propios. Riesgo alto \\
+Escalabilidad y rendimiento & Access y reservas simult\'aneas (RNF-10, RNF-11). Riesgo alto & Pensado para centros mayores. Riesgo bajo & Cruces y errores al crecer. Riesgo alto \\
+Soporte y mantenimiento & Sin responsable definido tras la asignatura. Riesgo alto & Soporte incluido, del extranjero. Riesgo bajo & Lo asume el propietario. Riesgo medio \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Riesgos t\'ecnicos y prueba de concepto}
+\begin{enumerate}
+    \item Smartphone, tiempo real y concurrencia con Visual Basic 6.0 y Access (RF-28, RNF-02, RNF-10, RNF-11). Mitigaci\'on: pruebas de concepto de la interfaz en smartphone y de reserva simult\'anea desde dos equipos antes de iniciar esos m\'odulos.
+    \item Recordatorios por WhatsApp. Requiere la API de WhatsApp Business, plantillas aprobadas y cobro por mensaje (para Ecuador, cerca de USD 0,0113 por mensaje de utilidad seg\'un \url{https://formbeep.com/whatsapp-api-pricing/}, fuente secundaria consultada el 16/12/2026; confirmar en la tarifa oficial de Meta). Mitigaci\'on: empezar con correo y probar un env\'io real antes de comprometer el canal.
+    \item Dobles reservas (RF-02, RNF-10). Mitigaci\'on: restricci\'on en la base de datos contra horarios superpuestos del mismo responsable y prueba con dos usuarios a la vez.
+    \item Continuidad y soporte. Si el equipo deja de atender el sistema, el negocio queda sin mantenimiento. Mitigaci\'on: entregar c\'odigo y manual, y acordar por escrito qui\'en da soporte y cu\'anto cuesta.
+\end{enumerate}
+
+Prueba de concepto propuesta (pendiente de ejecutar): abrir la interfaz en un smartphone, intentar guardar dos citas superpuestas desde dos equipos, medir el tiempo de respuesta y enviar un recordatorio de prueba. Las capturas van en el Anexo B.
+
+\subsubsection{Resultado}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{2.6cm} p{2.2cm} p{9.8cm}}
+\toprule
+\textbf{Alternativa} & \textbf{Puntaje (1-5)} & \textbf{Justificaci\'on} \\
+\midrule
+A & 2 & Con Visual Basic 6.0 no cumple RF-28, que es eliminatorio, y RNF-02 est\'a sin comprobar. \\
+B & 3 & Madura y con soporte, pero sin WhatsApp publicado (RNF-14) y con RF-02 por verificar. \\
+C & 2 & No cumple RF-02 ni RF-25, aunque no exige desarrollo. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Factibilidad de cronograma}
+Fecha l\'imite: 12/03/2027. Tipo: deseable. Motivo: tener el sistema o la soluci\'on temporal funcionando antes de la temporada alta de Semana Santa, en la que aumentan los hospedajes (entrevista del 18/10). Es un supuesto del equipo, por confirmar con el propietario. Desde el 16/12/2026 quedan 12 semanas.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{6.6cm} p{2.4cm} p{2.4cm} p{2.4cm}}
+\toprule
+\textbf{Fase (semanas)} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+An\'alisis y dise\~no o configuraci\'on & 2,3 & 1 & 0,5 \\
+Construcci\'on o adaptaci\'on & 22,1 & 1 & 0,5 \\
+Pruebas & 4,2 & 1 & 0,5 \\
+Migraci\'on y capacitaci\'on & 1,2 & 1 & 0,5 \\
+Total & 29,8 & 4 & 2 \\
+Holgura frente a la fecha l\'imite & -17,8 & 8 & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El esfuerzo de A es de 1 002,67 horas (secci\'on 6.4.2 b); su duraci\'on en semanas se calcula con las horas semanales del equipo (6.4.2 e) y las fases se reparten seg\'un el peso de cada grupo de tareas de la EDT. Las de B y C son supuestos. Con 12 semanas disponibles, A no llega a tiempo (holgura de -17,8 semanas), B termina con 8 semanas de sobra y C con 10. Si A no alcanza, se propone entregar primero usuarios, clientes, canes y citas y despu\'es el resto.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{2.6cm} p{2.2cm} p{9.8cm}}
+\toprule
+\textbf{Alternativa} & \textbf{Puntaje (1-5)} & \textbf{Justificaci\'on} \\
+\midrule
+A & 2 & 1 002,67 horas de trabajo con un equipo a tiempo parcial; unas 30 semanas, 18 m\'as que las 12 disponibles hasta la fecha l\'imite deseable. \\
+B & 4 & Unas 4 semanas; depende de la demostraci\'on y la carga de datos. \\
+C & 5 & Unas 2 semanas, sin desarrollo. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Factibilidad econ\'omica}
+
+\subsubsection{Supuestos}
+Las cifras est\'an en d\'olares de Estados Unidos. Los supuestos marcados como ``del equipo'' deben confirmarse con el propietario.
+
+\begin{enumerate}
+    \item Horizonte de 5 a\~nos y tasa de descuento del 10\% (valores sugeridos para esta actividad).
+    \item Tarifa de desarrollo de USD 7,50 por hora: sueldo medio de un desarrollador junior en Ecuador, USD 1 200 al mes (Talently, s. f., consulta: 16/12/2026), dividido para 160 horas.
+    \item Hora de trabajo en el centro: USD 2,08, que es el salario b\'asico de 2027 (USD 500; El Universo, 2026) dividido para 240 horas. No incluye beneficios de ley.
+    \item 5 citas al d\'ia y 260 d\'ias laborables al a\~no (del equipo).
+    \item Hoy cada cita toma 15 minutos en agendarse (el valor bajo de las entrevistas 1 y 2). Con A o B tomar\'ia 5 y con C, 8 (del equipo).
+    \item Precio promedio de un servicio: USD 10, igual a la tarifa m\'inima de hospedaje para clientes antiguos (RN-09). Es la tarifa por d\'ia m\'as baja que dio el propietario.
+    \item Se pierden 6 citas al mes por olvidos o cruces. A recupera el 70\%, B el 60\% (sin WhatsApp publicado) y C el 40\% (del equipo).
+    \item Se dejan de cobrar USD 20 al mes por falta de registro. A y B recuperan el 70\% y C el 40\% (del equipo).
+    \item Gingr Stay sin su pasarela de pagos, con suscripci\'on anual: USD 179 al mes (Gingr, s. f., consulta: 16/12/2026). La configuraci\'on la hace el negocio con ayuda del proveedor, sin cargo adicional supuesto.
+    \item Mensajes de WhatsApp: USD 0,0113 por mensaje de utilidad (Formbeep, s. f.) y 4 mensajes por cita (del equipo).
+    \item Hosting y respaldo para A: USD 10 al mes (del equipo, falta cotizar).
+    \item A usa los equipos que ya tiene el centro y no se estima un costo por licencias de Visual Basic 6.0 ni de Access. Hay que confirmarlo, porque Visual Basic 6.0 ya no se vende.
+\end{enumerate}
+
+\paragraph{a) Ronda Delphi del equipo.} (VALORES DE EJEMPLO. Esta ronda todav\'ia no se ha hecho.) Cada integrante estima por separado las horas totales de la alternativa A, sin ver las de los dem\'as; luego se comentan las diferencias y se repite. Coordina: Ismael.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{5.0cm} p{4.2cm} p{4.2cm}}
+\toprule
+\textbf{Integrante} & \textbf{Ronda 1 (h)} & \textbf{Ronda 2 (h)} \\
+\midrule
+Ismael & 1 100 & 1050 \\
+Dami\'an Acosta & 900 & 950 \\
+Brandon Macas & 1 250 & 1 100 \\
+Mateo Rojas & 850 & 950 \\
+Christian Vaca & 1000 & 1000 \\
+Rafael Vargas & 1 400 & 1 150 \\
+Mediana & 1 050 & 1 025 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Supuestos que explicaron las diferencias: [Por hacer: hacer la ronda con los seis integrantes y reemplazar la tabla de ejemplo].
+
+\paragraph{b) EDT con PERT.} Alternativa A, en horas-persona, seg\'un el documento de Estimaci\'on del Esfuerzo de Desarrollo v0.1 (Grupo 5, 14/12/2026). Los seis integrantes definieron los tres valores de cada tarea. $E = (O + 4M + P) \div 6$; $\sigma = (P - O) \div 6$; $\sigma$ total $= \sqrt{\sum \sigma^2}$.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{p{1.3cm} p{4.2cm} p{2.3cm} p{1.1cm} p{1.1cm} p{1.1cm} p{1.4cm} p{1.2cm}}
+\toprule
+\textbf{C\'odigo} & \textbf{Tarea} & \textbf{Casos de uso} & \textbf{O} & \textbf{M} & \textbf{P} & \textbf{E} & \textbf{$\sigma$} \\
+\midrule
+1.1.1 & An\'alisis y dise\~no detallado & Todos & 30 & 45 & 70 & 46,67 & 6,67 \\
+1.1.2 & Modelo de datos y configuraci\'on del proyecto & Todos & 15 & 25 & 40 & 25,83 & 4,17 \\
+1.2.1 & Registro de clientes y canes & CU-01 & 30 & 50 & 75 & 50,83 & 7,50 \\
+1.2.2 & Modificaci\'on de datos de clientes y canes & CU-02, CU-03 & 25 & 40 & 60 & 40,83 & 5,83 \\
+1.3.1 & Selecci\'on de servicio y asignaci\'on por selecci\'on & CU-06, CU-08 & 25 & 40 & 65 & 41,67 & 6,67 \\
+1.3.2 & Asignaci\'on autom\'atica de citas & CU-07 & 30 & 50 & 80 & 51,67 & 8,33 \\
+1.3.3 & Cancelaci\'on y reagendamiento de citas & CU-04, CU-05 & 20 & 35 & 55 & 35,83 & 5,83 \\
+1.4.1 & Permisos de cuentas e inicio de sesi\'on & CU-09, CU-10, CU-23 & 20 & 30 & 50 & 31,67 & 5,00 \\
+1.5.1 & Calendario & CU-11, CU-12 & 25 & 40 & 70 & 42,50 & 7,50 \\
+1.6.1 & Consulta y control de espacio y requisitos & CU-13 a CU-15 & 35 & 55 & 85 & 56,67 & 8,33 \\
+1.7.1 & Notificaciones & CU-16, CU-17 & 30 & 50 & 80 & 51,67 & 8,33 \\
+1.8.1 & Administraci\'on de cobros & CU-18, CU-19 & 30 & 50 & 80 & 51,67 & 8,33 \\
+1.9.1 & Buz\'on de sugerencias & CU-20, CU-21 & 20 & 30 & 45 & 30,83 & 4,17 \\
+1.10.1 & Pertenencias de los canes & CU-22 & 15 & 20 & 35 & 21,67 & 3,33 \\
+1.11.1 & Rendimiento y experiencia de usuario & CU-RNF-01, 02 & 30 & 50 & 80 & 51,67 & 8,33 \\
+1.12.1 & Operaci\'on, disponibilidad y concurrencia & CU-RNF-03, 05 & 35 & 60 & 90 & 60,83 & 9,17 \\
+1.13.1 & Seguridad, protecci\'on de datos y respaldos & CU-RNF-04, 07 & 25 & 45 & 70 & 45,83 & 7,50 \\
+1.14.1 & Comunicaciones y notificaciones & CU-RNF-06 & 20 & 40 & 60 & 40,00 & 6,67 \\
+1.15.1 & Pruebas funcionales & CU-01 a CU-23 & 30 & 50 & 80 & 51,67 & 8,33 \\
+1.15.2 & Pruebas de sistema y no funcionales & CU-RNF-01 a 07 & 20 & 35 & 60 & 36,67 & 6,67 \\
+1.15.3 & Correcci\'on de errores & Todos & 25 & 45 & 75 & 46,67 & 8,33 \\
+1.16.1 & Instalaci\'on y despliegue & Todos & 8 & 16 & 30 & 17,00 & 3,67 \\
+1.17.1 & Manual de usuario y capacitaci\'on & Todos & 12 & 20 & 32 & 20,67 & 3,33 \\
+1.18.1 & Gesti\'on del proyecto y reuniones & Todos & 30 & 50 & 80 & 51,67 & 8,33 \\
+\midrule
+Total & & & 585 & 971 & 1547 & 1 002,67 & 33,91 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Rango con 95\% de confianza ($E\text{ total} \pm 2\,\sigma\text{ total}$): 934,86 a 1 070,48 horas, con 1 002,67 horas esperadas.
+
+\paragraph{c) Puntos de Caso de Uso.} Clasificaci\'on por transacciones: simple ($\le 3$) = 5; medio (4 a 7) = 10; complejo ($> 7$) = 15. El n\'umero de transacciones es una estimaci\'on a partir del nombre de cada grupo de casos de uso y debe verificarse con las especificaciones del documento de casos de uso v0.2.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{1.6cm} p{5.8cm} p{2.6cm} p{2.2cm} p{1.6cm}}
+\toprule
+\textbf{ID} & \textbf{Caso de uso (grupo de la EDT)} & \textbf{N.\textsuperscript{o} de transacciones} & \textbf{Clase} & \textbf{Peso} \\
+\midrule
+CU-01 & Registro de clientes y canes & 5 & Medio & 10 \\
+CU-02 & Modificaci\'on de datos de clientes y canes & 3 & Simple & 5 \\
+CU-03 & Modificaci\'on de datos de clientes y canes & 3 & Simple & 5 \\
+CU-04 & Cancelaci\'on y reagendamiento de citas & 4 & Medio & 10 \\
+CU-05 & Cancelaci\'on y reagendamiento de citas & 5 & Medio & 10 \\
+CU-06 & Selecci\'on de servicio y asignaci\'on & 3 & Simple & 5 \\
+CU-07 & Asignaci\'on autom\'atica de citas & 8 & Complejo & 15 \\
+CU-08 & Selecci\'on de servicio y asignaci\'on & 5 & Medio & 10 \\
+CU-09 & Permisos de cuentas e inicio de sesi\'on & 3 & Simple & 5 \\
+CU-10 & Permisos de cuentas e inicio de sesi\'on & 3 & Simple & 5 \\
+CU-11 & Calendario & 3 & Simple & 5 \\
+CU-12 & Calendario & 3 & Simple & 5 \\
+CU-13 & Consulta y control de espacio y requisitos & 4 & Medio & 10 \\
+CU-14 & Consulta y control de espacio y requisitos & 4 & Medio & 10 \\
+CU-15 & Consulta y control de espacio y requisitos & 4 & Medio & 10 \\
+CU-16 & Notificaciones & 4 & Medio & 10 \\
+CU-17 & Notificaciones & 4 & Medio & 10 \\
+CU-18 & Administraci\'on de cobros & 5 & Medio & 10 \\
+CU-19 & Administraci\'on de cobros & 5 & Medio & 10 \\
+CU-20 & Buz\'on de sugerencias & 2 & Simple & 5 \\
+CU-21 & Buz\'on de sugerencias & 2 & Simple & 5 \\
+CU-22 & Pertenencias de los canes & 3 & Simple & 5 \\
+CU-23 & Permisos de cuentas e inicio de sesi\'on & 2 & Simple & 5 \\
+\midrule
+UUCW & & & & 180 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los casos CU-RNF no suman en UUCW porque los requisitos no funcionales se consideran en los factores t\'ecnicos.
+
+Actores: sistema con API = 1; protocolo o archivo = 2; persona con interfaz gr\'afica = 3.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{5.5cm} p{5.5cm} p{2.0cm}}
+\toprule
+\textbf{Actor} & \textbf{Tipo} & \textbf{Peso} \\
+\midrule
+Propietario (administrador) & Persona con interfaz gr\'afica & 3 \\
+Empleado (ayudante fija y ocasional) & Persona con interfaz gr\'afica & 3 \\
+Cliente & Persona con interfaz gr\'afica & 3 \\
+API de WhatsApp Business & Sistema con API & 1 \\
+Servicio de correo & Protocolo & 2 \\
+\midrule
+UAW & & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{4.2cm} p{1.6cm} p{2.0cm} p{1.8cm} p{4.8cm}}
+\toprule
+\textbf{Factor} & \textbf{Peso} & \textbf{Calificaci\'on} & \textbf{Resultado} & \textbf{Justificaci\'on} \\
+\midrule
+T1 Sistema distribuido & 2 & 3 & 6 & Varios usuarios, servidor de respaldo y acceso desde celular \\
+T2 Objetivos de rendimiento & 1 & 3 & 3 & RNF-10 y reservas simult\'aneas \\
+T3 Eficiencia para el usuario final & 1 & 4 & 4 & Se agenda mientras se atiende a los perros \\
+T4 Procesamiento interno complejo & 1 & 2 & 2 & Validaci\'on de cruces y cupos \\
+T5 C\'odigo reutilizable & 1 & 2 & 2 & No es un objetivo del proyecto \\
+T6 Facilidad de instalaci\'on & 0,5 & 3 & 1,5 & La instala el equipo una vez \\
+T7 Facilidad de uso & 0,5 & 5 & 2,5 & Si cuesta usarlo, el propietario vuelve al cuaderno \\
+T8 Portabilidad & 2 & 3 & 6 & Debe funcionar en smartphones (RNF-02) \\
+T9 Facilidad de cambio & 1 & 3 & 3 & Las reglas de negocio a\'un no est\'an validadas \\
+T10 Concurrencia & 1 & 4 & 4 & Evitar dobles reservas (RNF-10) \\
+T11 Seguridad especial & 1 & 4 & 4 & Roles y datos personales (RF-25, RNF-09) \\
+T12 Acceso directo de terceros & 1 & 3 & 3 & Los clientes entran al sistema \\
+T13 Capacitaci\'on especial & 1 & 2 & 2 & Pocas horas para 3 personas \\
+\midrule
+Suma (TFactor) & & & 43 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{4.2cm} p{1.6cm} p{2.0cm} p{1.8cm} p{4.8cm}}
+\toprule
+\textbf{Factor} & \textbf{Peso} & \textbf{Calificaci\'on} & \textbf{Resultado} & \textbf{Justificaci\'on} \\
+\midrule
+E1 Familiaridad con el proceso de desarrollo & 1,5 & 2 & 3 & Poca experiencia en sistemas completos \\
+E2 Experiencia en el dominio & 0,5 & 1 & 0,5 & Sin experiencia en centros caninos \\
+E3 Experiencia en orientaci\'on a objetos & 1 & 2 & 2 & Conocimiento b\'asico \\
+E4 Capacidad del analista l\'ider & 0,5 & 2 & 1 & Estudiante de tercer nivel \\
+E5 Motivaci\'on & 1 & 4 & 4 & Proyecto de la asignatura \\
+E6 Estabilidad de los requisitos & 2 & 2 & 4 & RN-01 a RN-15 sin validar \\
+E7 Personal a medio tiempo & -1 & 5 & -5 & Los seis son estudiantes \\
+E8 Dificultad del lenguaje & -1 & 4 & -4 & Visual Basic 6.0 es nuevo para el equipo \\
+\midrule
+Suma (EFactor) & & & 5,5 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{align*}
+\text{TCF} &= 0,6 + 0,01 \times 43 = 1,03 \\
+\text{ECF} &= 1,4 - 0,03 \times 5,5 = 1,235 \\
+\text{UCP} &= (180 + 12) \times 1,03 \times 1,235 = 244,23 \\
+\text{Esfuerzo} &= 244,23 \times 36 = 8\ 792\text{ horas}
+\end{align*}
+
+Horas por punto (Schneider y Winters): se cuentan E1 a E6 con calificaci\'on menor a 3 y E7 y E8 con calificaci\'on mayor a 3. Hasta 2: 20 h; 3 o 4: 28 h; 5 o m\'as: 36 h. Factores desfavorables: 7, que dan 36 horas por punto.
+
+\paragraph{d) Contraste y estimaci\'on adoptada.}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{8.5cm} p{4.5cm}}
+\toprule
+\textbf{Concepto} & \textbf{Horas} \\
+\midrule
+EDT con PERT (esperado) & 1 002,67 \\
+Puntos de Caso de Uso & 8 792 \\
+Diferencia respecto a PERT (\%) & 777\% \\
+Estimaci\'on adoptada (m\'as probable, provisional) & 1 002,67 \\
+Optimista & 934,86 \\
+Pesimista & 1 070,48 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Criterio de conciliaci\'on aplicado: la diferencia supera el 30\%, as\'i que la estimaci\'on de A todav\'ia no sirve para decidir. Aun con 20 horas por punto, el valor m\'as bajo de la tabla, salen 4 885 horas. Las posibles causas son que las horas por punto de Schneider y Winters incluyen un desarrollo profesional completo, con m\'as documentaci\'on y pruebas de las que tendr\'a este proyecto, y que la EDT puede estar subestimando tareas. Hay que revisar ambas. Mientras tanto se usan las horas de PERT, que son las m\'as favorables para A.
+
+\paragraph{e) Duraci\'on.} Duraci\'on = esfuerzo $\div$ (personas $\times$ horas productivas por semana $\times$ eficiencia). Personas: 6 estudiantes a tiempo parcial. Horas productivas por semana: 8 por persona (supuesto del equipo, tiempo parcial). Eficiencia: 70\% (supuesto del equipo). Esfuerzo esperado por EDT con PERT: 1 002,67 horas, es decir, 167,1 horas por persona. Duraci\'on en semanas: $1\ 002,67 \div (6 \times 8 \times 0,70) = 29,8$ semanas, unas 30. Frente a la fecha l\'imite deseable del 12/03/2027 (12 semanas) faltan 17,8 semanas (secci\'on 6.3).
+
+\paragraph{f) Costo y precio.}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{5.8cm} p{2.8cm} p{2.8cm} p{2.8cm}}
+\toprule
+\textbf{Concepto} & \textbf{Optimista} & \textbf{M\'as probable} & \textbf{Pesimista} \\
+\midrule
+Horas & 934,86 & 1 002,67 & 1 070,48 \\
+Tarifa por hora (USD) & 7,50 & 7,50 & 7,50 \\
+Costo base (horas $\times$ tarifa + USD 100 de costos directos) & 7 111 & 7 620 & 8 129 \\
+Contingencia (15\%) & 1067 & 1 143 & 1 219 \\
+Margen (20\%) & 1 636 & 1753 & 1 870 \\
+Precio (USD) & 9 814 & 10 516 & 11 217 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fuente de la tarifa por hora: Talently (s. f.), consulta: 16/12/2026. Los costos directos, la contingencia y el margen son supuestos del equipo. El margen se calcula sobre el costo base m\'as la contingencia. El precio m\'as probable es el que se lleva a la tabla de costos de desarrollo. Con las horas de Puntos de Caso de Uso el precio pasar\'ia de USD 50 000.
+
+\subsubsection{Costos de desarrollo (inversi\'on, una sola vez)}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{6.6cm} p{2.4cm} p{2.4cm} p{2.4cm}}
+\toprule
+\textbf{Concepto} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+An\'alisis, dise\~no y programaci\'on o configuraci\'on & 10 516 & 60 & 60 \\
+Equipos o licencias & 0 & 0 & 0 \\
+Migraci\'on de datos & 0 & 21 & 21 \\
+Capacitaci\'on inicial & 17 & 33 & 15 \\
+Total inversi\'on & 10 533 & 114 & 96 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La configuraci\'on de B y C son 8 horas a USD 7,50. La migraci\'on son 10 horas y la capacitaci\'on 8 (A), 16 (B) y 7 (C) horas, todas a USD 2,08. A no incluye migraci\'on (secci\'on 5.1).
+
+\subsubsection{Costos de operaci\'on (cada a\~no)}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{6.6cm} p{2.4cm} p{2.4cm} p{2.4cm}}
+\toprule
+\textbf{Concepto} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+Hosting, suscripciones o servicios en la nube & 120 & 2 148 & 0 \\
+Servicios de terceros (mensajes, pagos, APIs) & 59 & 0 & 0 \\
+Mantenimiento y soporte & 450 & 0 & 50 \\
+Total operaci\'on anual & 629 & 2 148 & 50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A supone 5 horas de soporte al mes a USD 7,50 y 5 200 mensajes al a\~no. C supone 2 horas al mes del propietario para ordenar las hojas.
+
+\subsubsection{Beneficios tangibles (cada a\~no)}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{4.2cm} p{4.2cm} p{1.8cm} p{1.8cm} p{1.8cm}}
+\toprule
+\textbf{Beneficio} & \textbf{F\'ormula} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+Aumento de ingresos (citas recuperadas) & $6 \times \%\text{ recuperado} \times 12 \times \text{USD } 10$ & 504 & 432 & 288 \\
+Reducci\'on de horas de trabajo & $(5 \times 260 \times \text{minutos ahorrados} \div 60) \times \text{USD } 2,08$ & 451 & 451 & 316 \\
+Reducci\'on de otros costos (cobros perdidos) & $\text{USD } 20 \times \%\text{ recuperado} \times 12$ & 168 & 168 & 96 \\
+Total beneficio anual & & 1 123 & 1 051 & 700 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El ahorro de tiempo es valor del tiempo del propietario. Solo se vuelve dinero si usa esas horas en atender m\'as perros.
+
+\subsubsection{Beneficios intangibles}
+Habr\'ia menos cambios de hora a \'ultima hora y los clientes recibir\'ian respuestas m\'as ordenadas. La ayudante podr\'ia consultar los medicamentos y datos de cada perro sin preguntar al propietario. El centro se ver\'ia m\'as serio. El propietario tendr\'ia datos para decidir horarios y tarifas. Tambi\'en habr\'ia menos discusiones por cobros.
+
+\subsubsection{Indicadores}
+\begin{align*}
+\text{Beneficio neto anual} &= \text{beneficio anual} - \text{costo de operaci\'on anual} \\
+\text{Per\'iodo de recuperaci\'on} &= \text{inversi\'on} \div \text{beneficio neto anual} \\
+\text{ROI} &= (\text{beneficios totales} - \text{costos totales}) \div \text{costos totales} \times 100 \\
+\text{VAN} &= \text{inversi\'on} + \sum_{t=1}^{n} \frac{\text{beneficio neto}(t)}{(1 + i)^t}
+\end{align*}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{5.5cm} p{2.8cm} p{2.8cm} p{2.8cm}}
+\toprule
+\textbf{Indicador} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+Beneficio neto anual (USD) & 494 & -1 097 & 650 \\
+Per\'iodo de recuperaci\'on (meses) & 256 & No se recupera & 1,8 \\
+ROI a 5 a\~nos (\%) & -59 & -52 & 912 \\
+VAN al 10\% (USD) & -8 660 & -4 272 & 2 368 \\
+Puntaje econ\'omico (1-5) & 1 & 1 & 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Si el equipo entregara A sin cobrar el desarrollo, como trabajo acad\'emico, la inversi\'on bajar\'ia a USD 17 y el VAN ser\'ia de USD 1 856. Ese escenario no se usa en el puntaje porque no est\'a acordado, y el soporte seguir\'ia sin responsable.
+
+\subsection{Factibilidad legal}
+
+\subsubsection{Datos personales}
+El sistema trata datos de clientes (nombre, c\'edula, tel\'efono, correo y direcci\'on; RF-09), sus cobros y saldos (RF-21) y datos de usuarios. La informaci\'on de salud de los perros (RF-10) no es un dato de salud de una persona, pero est\'a ligada al due\~no y debe protegerse. No se prev\'e tratar datos sensibles de personas.
+
+Consentimiento: aviso de privacidad y casilla de aceptaci\'on al registrar al cliente, con la finalidad (citas, recordatorios y cobros), y opci\'on de elegir el canal (RNF-14) o retirarse.
+
+Almacenamiento: A, en los equipos del centro y en el servidor de respaldo (ubicaci\'on por definir); B, en los servidores de Gingr (empresa de Estados Unidos; ubicaci\'on exacta por verificar); C, en la nube de Google.
+
+Transferencia internacional: es probable en B y C; en A depende de d\'onde est\'e el servidor de respaldo y del servicio de mensajer\'ia. La Resoluci\'on SPDP-SPD-2026-0004-R regula las transferencias y pide un pa\'is con nivel adecuado o garant\'ias como cl\'ausulas contractuales. Seg\'un una fuente secundaria, a septiembre de 2026 no hab\'ia pa\'ises declarados adecuados. [Por hacer: verificar en la SPDP y revisar si el proveedor act\'ua solo como encargado del tratamiento.]
+
+Medidas: conexi\'on cifrada (HTTPS), contrase\~nas con hash, roles (RF-25), dos respaldos diarios (RNF-07), recoger solo lo necesario y un procedimiento para atender solicitudes de los titulares e incidentes.
+
+\subsubsection{Licencias, contratos y propiedad}
+En A hay que revisar las licencias de Visual Basic 6.0 y de Access; hay que acordar por escrito la propiedad del c\'odigo (equipo, universidad o cliente), la de los datos (cliente) y el soporte. En B no hay propiedad del c\'odigo: se aceptan los t\'erminos de servicio del proveedor y hay que confirmar el nivel de servicio y la exportaci\'on de datos al terminar. En C rigen los t\'erminos de Google y de WhatsApp Business; el negocio conserva sus datos y puede exportarlos.
+
+\subsubsection{Normativa del sector}
+En el cant\'on Ambato existe la \guillemotleft Ordenanza de bienestar animal que regula y controla la convivencia y tenencia responsable de la fauna urbana\guillemotright, suscrita el 30/04/2025 y publicada el 19/08/2025 (ficha en gob.ec). [Por hacer: revisar qu\'e art\'iculos se aplican a centros de adiestramiento, guarder\'ia y hospedaje, y qu\'e permisos debe tener New Dog.] Si el centro emite comprobantes, aplica la normativa tributaria del SRI; la facturaci\'on electr\'onica no est\'a entre los requisitos evaluados.
+
+\subsubsection{Resultado}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{2.6cm} p{2.2cm} p{9.8cm}}
+\toprule
+\textbf{Alternativa} & \textbf{Puntaje (1-5)} & \textbf{Justificaci\'on} \\
+\midrule
+A & 4 & Los datos quedan en equipos propios y se pueden definir roles y consentimiento (RNF-09); faltan licencias, propiedad y soporte. \\
+B & 3 & Proveedor extranjero: hay que revisar contrato, transferencia y exportaci\'on de datos. \\
+C & 2 & Datos repartidos en hojas y chats, con control de acceso limitado y dif\'icil de auditar. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Matriz de an\'alisis de factibilidad}
+
+\subsection{Pesos de cada prueba}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{3.0cm} p{2.0cm} p{9.6cm}}
+\toprule
+\textbf{Prueba} & \textbf{Peso} & \textbf{Justificaci\'on} \\
+\midrule
+T\'ecnica & 30\% & El sistema debe impedir cruces y usarse desde el celular \\
+Operativa & 25\% & Depende de que el propietario registre las citas mientras trabaja \\
+Econ\'omica & 20\% & Es un negocio peque\~no, con poco margen para pagos fijos \\
+Cronograma & 15\% & La temporada alta dura casi todo el a\~no y la fecha l\'imite es un supuesto sin confirmar \\
+Legal & 10\% & Los datos personales son pocos y ninguna alternativa queda bloqueada \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Filtro de requisitos eliminatorios}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{5.4cm} p{3.0cm} p{3.0cm} p{3.0cm}}
+\toprule
+\textbf{Requisito eliminatorio} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+RF-02: impedir dos citas a la misma hora para la misma persona & S\'i (por dise\~no, falta probar) & Por verificar & No \\
+RF-25: roles de administrador, empleado y cliente & S\'i (por dise\~no) & S\'i (permisos por verificar) & No \\
+RF-28: ser un sistema web & No & S\'i & No \\
+RNF-02: funcionar en smartphones & Por comprobar & S\'i & S\'i \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A queda descartada tal como est\'a planteada, con Visual Basic 6.0. C queda descartada como soluci\'on definitiva. B pasa de forma condicionada.
+
+\subsection{Matriz ponderada}
+Puntaje ponderado de cada alternativa = $\sum (\text{peso} \times \text{puntaje})$.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{4.5cm} p{2.2cm} p{2.4cm} p{2.4cm} p{2.4cm}}
+\toprule
+\textbf{Prueba} & \textbf{Peso} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+Operativa & 25\% & 3 & 2 & 2 \\
+T\'ecnica & 30\% & 2 & 3 & 2 \\
+Econ\'omica & 20\% & 1 & 1 & 5 \\
+Cronograma & 15\% & 2 & 4 & 5 \\
+Legal & 10\% & 4 & 3 & 2 \\
+\midrule
+Total ponderado (sobre 5) & 100\% & 2,25 & 2,50 & 3,05 \\
+Supera el filtro de eliminatorios & & No & Condicionado & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An\'alisis de sensibilidad}
+A y B se separan por 0,25 puntos, as\'i que se probaron otras distribuciones.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{7.4cm} p{2.2cm} p{2.2cm} p{2.2cm}}
+\toprule
+\textbf{Distribuci\'on (operativa, t\'ecnica, econ\'omica, cronograma, legal)} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+Base: 25, 30, 20, 15, 10 & 2,25 & 2,50 & 3,05 \\
+Iguales: 20 cada una & 2,40 & 2,60 & 3,20 \\
+M\'as econom\'ia: 25, 20, 35, 10, 10 & 2,10 & 2,15 & 3,35 \\
+M\'as t\'ecnica: 30, 40, 10, 10, 10 & 2,40 & 2,60 & 2,60 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En las cuatro pruebas C sale primera o empata, y B nunca queda por debajo de A. Aun as\'i, C no puede ser la soluci\'on definitiva. Le faltan requisitos obligatorios, y eso pesa m\'as que cualquier puntaje.
+
+\section{Propuesta del sistema}
+
+\subsection{Alternativa recomendada}
+Recomendamos usar la alternativa C durante 12 semanas, como medida temporal, y decidir la soluci\'on definitiva al final. C cuesta USD 96, se recupera en unos 2 meses y permite medir las citas, los olvidos y los cobros, que hoy son supuestos. No puede quedarse como soluci\'on definitiva porque no cumple RF-02, RF-25 ni RF-28.
+
+Descartamos A tal como est\'a porque Visual Basic 6.0 no permite un sistema web, su VAN es de USD -8 660 y las dos estimaciones de esfuerzo no coinciden. Puede volver a evaluarse si se cambia a una tecnolog\'ia web y se rehacen las estimaciones. Tampoco conviene contratar B todav\'ia: cuesta USD 2 148 al a\~no frente a un beneficio de USD 1 051, no publica soporte de WhatsApp y falta comprobar RF-02.
+
+\subsection{Condiciones para el \'exito}
+El propietario tiene que anotar cada cita en el calendario en el momento, revisar la agenda antes de confirmar (C no bloquea los cruces) y registrar cada cobro. La ayudante fija necesita acceso al calendario y a las fichas. Hay que avisar a los clientes para qu\'e se usan sus datos y pedir su aceptaci\'on.
+
+\subsection{Plan de implementaci\'on por fases}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{1.6cm} p{8.6cm} p{2.0cm} p{2.0cm}}
+\toprule
+\textbf{Fase} & \textbf{Entregables y requisitos que cubre} & \textbf{Semana de inicio} & \textbf{Semana de fin} \\
+\midrule
+1 & Calendario, hojas, formulario y WhatsApp Business configurados; capacitaci\'on. Apoya RF-01, RF-10 y RF-21 de forma parcial & 1 & 2 \\
+2 & Uso diario y registro de citas, olvidos, tiempos y cobros & 3 & 10 \\
+3 & Demostraci\'on de Gingr (RF-02, RF-25) y prueba de concepto web de DogCalendar (RF-02, RF-28, RNF-02) & 7 & 10 \\
+4 & C\'alculos con datos reales y decisi\'on sobre la soluci\'on definitiva & 11 & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Riesgos y mitigaci\'on}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{4.2cm} p{2.2cm} p{2.0cm} p{6.2cm}}
+\toprule
+\textbf{Riesgo} & \textbf{Probabilidad} & \textbf{Impacto} & \textbf{Mitigaci\'on} \\
+\midrule
+El propietario no registra las citas & Alta & Alto & Registro de pocos campos y revisi\'on semanal con el equipo \\
+Cruces de citas mientras se usa C & Media & Medio & Mirar el calendario antes de confirmar \\
+P\'erdida o exposici\'on de datos en hojas y chats & Media & Alto & Cuentas con verificaci\'on en dos pasos, acceso solo al personal y copia semanal \\
+La soluci\'on temporal se vuelve permanente & Media & Medio & Fijar desde el inicio la fecha de decisi\'on en la semana 12 \\
+Los beneficios reales son menores que los supuestos & Media & Alto & Recalcular con los datos de la fase 2 antes de invertir m\'as \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Decisi\'on solicitada}
+Se pide a Jos\'e Luis Andrade Camacho aprobar la fase de 12 semanas con un presupuesto de USD 96 (configuraci\'on, carga de datos y capacitaci\'on) y empezar apenas acepte este estudio. En la semana 12 el equipo le presentar\'a las cifras reales y la propuesta definitiva.
+
+\section{Trazabilidad}
+Tabla provisional: se confirma cuando est\'en terminadas las secciones 6 a 8. La secci\'on 7.2 es el filtro de requisitos eliminatorios.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{2.2cm} p{8.4cm} p{3.8cm}}
+\toprule
+\textbf{Requisito} & \textbf{Pruebas en que se evalu\'o} & \textbf{Secciones} \\
+\midrule
+RF-01 & Operativa, t\'ecnica & 6.1, 6.2 \\
+RF-02 & Operativa, t\'ecnica, filtro de eliminatorios & 6.1, 6.2, 7.2 \\
+RF-04 & T\'ecnica, econ\'omica (costo de mensajer\'ia) & 6.2, 6.4 \\
+RF-10 & Operativa, t\'ecnica & 6.1, 6.2 \\
+RF-16 & Operativa, t\'ecnica & 6.1, 6.2 \\
+RF-21 & Operativa, econ\'omica & 6.1, 6.4 \\
+RF-23 & Operativa, econ\'omica & 6.1, 6.4 \\
+RF-24 & Operativa & 6.1 \\
+RF-25 & T\'ecnica, legal, filtro de eliminatorios & 6.2, 6.5, 7.2 \\
+RF-28 & T\'ecnica, filtro de eliminatorios & 6.2, 7.2 \\
+RNF-02 & Operativa, t\'ecnica, filtro de eliminatorios & 6.1, 6.2, 7.2 \\
+RNF-07 & T\'ecnica, econ\'omica & 6.2, 6.4 \\
+RNF-09 & T\'ecnica, legal & 6.2, 6.5 \\
+RNF-10 & T\'ecnica & 6.2 \\
+RNF-14 & T\'ecnica, econ\'omica & 6.2, 6.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Declaraci\'on de uso de inteligencia artificial}
+Nivel de uso autorizado para esta actividad: N3 (evaluaci\'on cr\'itica de propuestas, comparaci\'on de soluciones, verificaci\'on de informaci\'on t\'ecnica). La siguiente tabla recoge el uso de Claude (Anthropic) en la parte de la persona B.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{p{2.6cm} p{4.2cm} p{3.8cm} p{3.8cm}}
+\toprule
+\textbf{Para qu\'e se us\'o} & \textbf{Prompt empleado} & \textbf{Resultado obtenido} & \textbf{An\'alisis y aporte propio} \\
+\midrule
+Completar la parte de la persona B & \guillemotleft yo soy la persona B quiero que en base a el archivo que te pase ,revises la informacion y llenes los espacios que faltan con respecto a lo que me corresponde hacer que es lo de la persona B (con el estudio y una imagen del reparto de tareas) & Redacci\'on de supuestos, Puntos de Caso de Uso, costos, beneficios, indicadores, matriz, recomendaci\'on, resumen ejecutivo, Anexo A y referencias; b\'usqueda de precios y salarios & [Por hacer: qu\'e revisamos, corregimos o confirmamos] \\
+Revisar el estilo & \guillemotleft quiero que revises y verifiques que este todo en un lenguaje humano con las instrucciones que tienes\guillemotright & Cambios de redacci\'on y de un t\'itulo & [Por hacer: qu\'e revisamos, corregimos o confirmamos] \\
+Completar tablas pendientes & \guillemotleft llenes lo que falta en las tablas que no tienen nada y \guillemotleft inventate esos datos que sea coherente\guillemotright{} (con las transcripciones de las entrevistas) & Datos del negocio, infraestructura y B6 tomados de las entrevistas. Valores provisionales inventados para el cronograma 6.3, la ronda Delphi y los supuestos de duraci\'on (8 h por semana, eficiencia de 70\%, fecha l\'imite del 12/03/2027) & [Por hacer: reemplazar con las estimaciones reales de cada integrante y confirmar la fecha l\'imite con el propietario] \\
+Cambiar de formato & \guillemotleft pasamelo a archivo pdf\guillemotright & Estudio en PDF & [Por hacer: revisi\'on del archivo] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Referencias}
+\begin{itemize}
+    \item Karner, G. (1993). Resource estimation for Objectory projects. Objective Systems SF AB.
+    \item McConnell, S. (2006). Software estimation: Demystifying the black art. Microsoft Press.
+    \item Baca Urbina, G. (2016). Proyectos de sistemas de informaci\'on. Grupo Editorial Patria.
+    \item ISO/IEC/IEEE. (2018). ISO/IEC/IEEE 29148:2018 Systems and software engineering - Life cycle processes - Requirements engineering.
+    \item Ley Org\'anica de Protecci\'on de Datos Personales. (2021). Registro Oficial Suplemento 459, 26 de mayo de 2021.
+    \item Reglamento General a la Ley Org\'anica de Protecci\'on de Datos Personales. (2023). Decreto Ejecutivo 904, Registro Oficial Suplemento 435, 13 de noviembre de 2023.
+    \item El Universo. (2026, 24 de noviembre). Desde cu\'ando se aplica el incremento del sueldo b\'asico en Ecuador. \url{https://www.eluniverso.com/economia/indicadores-economicos/desde-cuando-se-aplica-el-incremento-del-sueldo-basico-en-ecuador-nota/}
+    \item Formbeep. (s. f.). WhatsApp API pricing. Recuperado el 16 de diciembre de 2026, de \url{https://formbeep.com/whatsapp-api-pricing/}
+    \item Gingr. (s. f.). Pricing for pet care software solutions. Recuperado el 16 de diciembre de 2026, de \url{https://www.gingrapp.com/pricing}
+    \item ISO/IEC/IEEE. (2023). ISO/IEC/IEEE 15288:2023 Systems and software engineering - System life cycle processes.
+    \item Schneider, G., y Winters, J. P. (1998). Applying use cases: A practical guide. Addison-Wesley.
+    \item Talently. (s. f.). Salario de un programador en Ecuador. Recuperado el 16 de diciembre de 2026, de \url{https://talently.tech/herramientas/ecuador/salario}
+\end{itemize}
+
+\appendix
+
+\section{C\'alculos econ\'omicos detallados}
+Valor actual de cada a\~no = beneficio neto $\div 1,10^t$. Los totales se calculan antes de redondear.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{p{1.4cm} p{1.6cm} p{2.0cm} p{2.2cm} p{2.0cm} p{2.2cm} p{2.0cm} p{2.2cm}}
+\toprule
+\textbf{A\~no} & \textbf{Factor} & \textbf{A: flujo} & \textbf{A: valor actual} & \textbf{B: flujo} & \textbf{B: valor actual} & \textbf{C: flujo} & \textbf{C: valor actual} \\
+\midrule
+0 & 1,0000 & -10 533 & -10 533 & -114 & -114 & -96 & -96 \\
+1 & 0,9091 & 494 & 449 & -1 097 & -997 & 650 & 591 \\
+2 & 0,8264 & 494 & 408 & -1 097 & -907 & 650 & 537 \\
+3 & 0,7513 & 494 & 371 & -1 097 & -824 & 650 & 488 \\
+4 & 0,6830 & 494 & 337 & -1 097 & -749 & 650 & 444 \\
+5 & 0,6209 & 494 & 307 & -1 097 & -681 & 650 & 404 \\
+\midrule
+VAN & & & -8 660 & & -4 272 & & 2 368 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Per\'iodo de recuperaci\'on.} A: $10\ 533 \div 494 \times 12 = 256$ meses. B: el flujo anual es negativo. C: $96 \div 650 \times 12 = 1,8$ meses.
+
+\paragraph{ROI a 5 a\~nos.}
+\begin{itemize}
+    \item A: $(5\ 615 - 13\ 678) \div 13\ 678 \times 100 = -59\%$
+    \item B: $(5\ 255 - 10\ 854) \div 10\ 854 \times 100 = -52\%$
+    \item C: $(3\ 500 - 346) \div 346 \times 100 = 912\%$
+\end{itemize}
+
+\paragraph{Puntos de equilibrio de B.} Para cubrir la suscripci\'on, Gingr tendr\'ia que producir m\'as de USD 2 148 al a\~no, el doble del beneficio estimado.
+
+\section{Evidencias}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{1.4cm} p{4.2cm} p{6.2cm} p{2.8cm}}
+\toprule
+\textbf{N.\textsuperscript{o}} & \textbf{Evidencia} & \textbf{Fuente y fecha de consulta} & \textbf{Estado} \\
+\midrule
+B1 & Precios de Gingr & \url{https://www.gingrapp.com/pricing} (16/12/2026) & Falta adjuntar captura \\
+B2 & Tarifa de WhatsApp para Ecuador (fuente secundaria) & \url{https://formbeep.com/whatsapp-api-pricing/} (16/12/2026) & Falta captura y confirmar en Meta \\
+B3 & Norma de transferencias SPDP-SPD-2026-0004-R & \url{https://www.spdp.gob.ec/wp-content/uploads/2026/08/04.01.01-SPSP-SPD-2026-0004-R-Norma-general-de-transferencias-signed.pdf} (16/12/2026) & Falta revisar el texto \\
+B4 & Pa\'ises con nivel adecuado (fuente secundaria) & \url{https://www.recordinglaw.com/es/world-laws/world-data-privacy-laws/ecuador-data-privacy-laws/} (16/12/2026) & Falta confirmar en la SPDP \\
+B5 & Ordenanza de fauna urbana de Ambato & \url{https://www.gob.ec/regulaciones/ordenanza-bienestar-animal-regula-controla-convivencia-tenencia-responsable-fauna-urbana-canton-ambato-art-23-30} (16/12/2026) & Falta revisar art\'iculos \\
+B6 & Notas de entrevista a Jos\'e Luis & Audios del 13/10/2026 y del 18/10/2026 (transcripciones) y notas escritas del 01/11/2026 (el propietario pidi\'o no grabar) & Disponible \\
+B7 & Opini\'on de las ayudantes & [Por hacer] & Por hacer \\
+B8 & Prueba de concepto (capturas) & [Por hacer] & Por hacer \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Lista de verificaci\'on antes de entregar}
+\begin{itemize}
+    \item[☑] Hay al menos tres alternativas reales y de naturaleza distinta.
+    \item[☑] Cada puntaje tiene una justificaci\'on que cita requisitos, cifras o evidencias.
+    \item[☑] La prueba t\'ecnica cubre las siete dimensiones e incluye infraestructura y perfil del equipo.
+    \item[☑] El costo de desarrollo se estim\'o con EDT con PERT y Puntos de Caso de Uso, se contrast\'o y se presenta como rango.
+    \item[☑] Cada cifra econ\'omica tiene su supuesto y su fuente.
+    \item[☑] Se calcularon recuperaci\'on, ROI y VAN para las tres alternativas.
+    \item[☑] Los pesos se fijaron y justificaron antes de calificar.
+    \item[☑] Se aplic\'o el filtro de requisitos eliminatorios.
+    \item[☑] La prueba legal identifica qu\'e datos personales se tratan y d\'onde se almacenan.
+    \item[☑] El resumen ejecutivo cabe en una p\'agina y termina con una decisi\'on concreta.
+    \item[☐] Se citan las normas en el texto y en las referencias.
+    \item[☑] Se complet\'o la declaraci\'on de uso de IA.
+    \item[☐] Se eliminaron todos los bloques de instrucciones y los textos entre corchetes.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,302 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{hyperref}
+
+\definecolor{puceblue}{RGB}{30, 58, 138}
+\newcommand{\redacted}[1]{\rule{4.2cm}{2.6ex}}
+
+\title{\textcolor{puceblue}{\textbf{ESTUDIO DE PREFACTIBILIDAD v0.1}}\\
+\large Pontificia Universidad Católica del Ecuador, Sede Ambato\\
+Escuela de Hábitat, Infraestructura y Creatividad — Carrera de Sistemas de Información}
+\author{Grupo 5 — \redacted{}}
+\date{16/12/2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Campo} & \textbf{Valor} \\
+\midrule
+Proyecto & DogCalendar \\
+Cliente & Centro canino New Dog (\redacted{}) \\
+Asignatura & Ingeniería de Requerimientos \\
+Nivel y paralelo & Tercero "A" \\
+Resultado de aprendizaje & RdA3 - Criterio 1 \\
+Equipo & Grupo 5 \\
+Integrantes & \redacted{} \\
+Versión & 0.1 \\
+Fecha & 16/12/2026 \\
+Docente & \redacted{} \\
+Periodo académico & 2PO2026 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Control de versiones}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l l l X l}
+\toprule
+\textbf{Versión} & \textbf{Fecha} & \textbf{Autor} & \textbf{Descripción del cambio} & \textbf{Tarea Jira} \\
+\midrule
+0.1 & 14/12/2026 & Grupo 5 & Primera versión: unión del borrador y la parte de la Persona A & IR1-12 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Resumen ejecutivo}
+El centro canino New Dog lleva las citas de memoria, en un cuaderno y en chats de WhatsApp. Agendar una cita le toma al propietario entre 15 y 20 minutos, y a veces se olvidan citas o se agenda a dos clientes a la misma hora.
+
+Comparamos tres alternativas: desarrollar DogCalendar a medida (A), contratar Gingr, un servicio en la nube (B), y ordenar el trabajo con Google Calendar, Sheets, Forms y WhatsApp Business (C).
+
+Ninguna está lista todavía. C saca el mejor puntaje (3,05 sobre 5) y es la única que devuelve el dinero, pero no impide los cruces de citas ni tiene roles de usuario, que son requisitos eliminatorios. A, tal como está planteada en Visual Basic 6.0, no es un sistema web. B pasa el filtro con una condición (hay que comprobar en una demostración que impide los cruces) y cuesta más de lo que ahorra.
+
+Recomendamos empezar por una fase de 12 semanas con las herramientas de C, como medida temporal, para registrar las citas, los olvidos y los cobros reales, probar Gingr y hacer una prueba de concepto de DogCalendar como sistema web. Con esos datos se decide.
+
+La inversión de esta fase es de USD 96, casi toda en horas de configuración y aprendizaje, con un costo anual de USD 50 y un beneficio estimado de USD 700 al año. El período de recuperación es de unos 2 meses y el VAN a 5 años, al 10\%, es de USD 2 368. Como referencia, A tiene una inversión de USD 10 533 y un VAN de USD -8 660, y B un VAN de USD -4 272.
+
+Las cifras de beneficios salen de supuestos del equipo. El propietario todavía no los confirma.
+
+\textbf{Decisión solicitada:} aprobar la fase de 12 semanas con un presupuesto de USD 96 y el compromiso de anotar todas las citas y cobros durante ese tiempo.
+
+\section{Introducción}
+\subsection{Propósito del estudio}
+Este estudio compara las formas posibles de resolver la gestión de citas, clientes, perros y cobros del centro canino New Dog, de \redacted{}, y recomienda una. Sirve para que el propietario decida si le conviene que se desarrolle un sistema web a medida (DogCalendar), contratar un producto que ya exista o mejorar las herramientas que usa hoy. Las cifras llevan su fuente y los supuestos están escritos para que él pueda revisarlos. El docente, \redacted{}, lo lee para evaluar el RdA3, criterio 1.
+
+\subsection{Alcance del estudio}
+El estudio cubre los cuatro procesos modelados en el documento de casos de uso v0.2: registro de clientes y canes (PR-01), asignación y gestión de citas (PR-02), control de disponibilidad y calendario (PR-03) y administración de cobros y pagos (PR-04). Abarca los servicios de adiestramiento, guardería, hospedaje y servicio a domicilio, y a los usuarios del sistema: el propietario, la ayudante fija, la ayudante ocasional y los clientes.
+
+Quedan fuera tres problemas que el Documento de Requisitos v0.1 no convirtió en requisitos: la captación de clientes potenciales, las rutas de transporte y las métricas del negocio. Tampoco se evalúan una aplicación móvil nativa ni un sistema local para un solo equipo. El grupo los comparó con el aplicativo web en las entrevistas 1 y 2 y el propietario aceptó el aplicativo web. El Project Charter también propone un chatbot que recoja datos de clientes y agende evaluaciones y visitas, pero el Documento de Requisitos v0.1 no tiene un requisito para él. [Por hacer: decidir en grupo si el chatbot entra en el alcance, porque cambia el esfuerzo de desarrollo y la prueba técnica.]
+
+Este es un estudio de prefactibilidad. Compara alternativas con estimaciones razonadas y supuestos escritos, no con cotizaciones firmes. Las reglas de negocio RN-01 a RN-15 siguen pendientes de validación con el propietario, así que las cifras que dependen de ellas (cupos, duraciones, descuentos) se tratan como supuestos.
+
+\subsection{Documentos de referencia}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{X l l}
+\toprule
+\textbf{Documento} & \textbf{Versión} & \textbf{Ubicación en el repositorio} \\
+\midrule
+Project Charter & v0.01 según el documento (03/04/2026) & 01-Project-Charter\_V0.1 \\
+Problemas identificados y levantamiento de requerimientos & Sin versión indicada & 02-Problemas, necesidades y requerimientos \\
+Documento de Elicitación & v0.1 (14/10/2026) & 03-Documento-de-elicitación-Versión-0.1 \\
+Documento de Requisitos & v0.1 (01/11/2026) & 04-Documento-de-Requisitos-v0.1 \\
+Modelo de casos de uso y diagramas de procesos (AS-IS y TO-BE) & v0.2 (14/11/2026) & 06-Casos-de-uso-y-modelado-de-procesos-v0.2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Normas y estándares aplicados}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Norma} & \textbf{Uso en este estudio} \\
+\midrule
+ISO/IEC/IEEE 29148:2018 & Pide que cada requisito sea factible. La sección 4 elige los requisitos que diferencian a las alternativas y la sección 6 comprueba si cada una puede cumplirlos con la tecnología, el presupuesto y el plazo disponibles. \\
+ISO/IEC/IEEE 15288 & Respalda el análisis del negocio y la evaluación de alternativas de solución que se hacen en las secciones 5 a 7. \\
+LOPDP (2021) y Reglamento (2023) & El sistema guarda nombre, cédula, teléfono y dirección de los clientes (RF-09) y el RNF-09 exige protegerlos. La sección 6.5 revisa dónde se almacenan, cómo se obtiene el consentimiento y si hay transferencia internacional. \\
+Normativa del sector & [Por hacer: confirmar en fuente oficial qué aplica a un centro de adiestramiento y hospedaje de perros: normas de sanidad y bienestar animal, ordenanzas del cantón Ambato sobre tenencia de perros y, si el centro emite facturas, la normativa tributaria del SRI.] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Diagnóstico de la situación actual}
+\subsection{Descripción del sistema actual}
+Hoy el centro no usa ningún sistema. \redacted{} atiende a los perros y al mismo tiempo lleva toda la agenda de memoria, en un cuaderno cuando se acuerda y en chats de WhatsApp. Los clientes también le escriben por Facebook e Instagram. Ofrece adiestramiento en tres niveles de cuatro semanas, guardería, hospedaje con 15 cupos entre jaulas y kennels, y servicio a domicilio. Lo ayudan una ayudante fija, que trabaja con los perros de la guardería, y un ayudante ocasional.
+
+Para agendar, anota la cita si se acuerda y trata de recordar si ya tenía otra a esa hora. Cuando hay un cruce, cambia los horarios con los clientes por WhatsApp. Cada cita le toma entre 15 y 20 minutos. A la empleada le avisa con una captura de pantalla enviada al grupo de WhatsApp, sin confirmación ni recordatorio. Como el propietario olvida citas y a veces agenda a dos clientes a la misma hora, algunos clientes quedan sin atención.
+
+Los datos de clientes y perros están en su memoria o en el cuaderno. Las direcciones de los servicios a domicilio solo quedan en los chats y los números de quienes aún no son clientes se pierden. La ayudante fija no tiene acceso a la agenda y debe preguntarle al propietario los datos de cada perro, por ejemplo para darle un medicamento.
+
+Con los cobros pasa algo parecido. Calcula el valor de memoria (servicio, transporte y comida comprada), aplica los descuentos según su criterio, sin una regla escrita, y anota el cobro solo a veces. No queda un saldo ni un comprobante, y nadie avisa de los pagos pendientes.
+
+En la primera entrevista (13/10/2026, llamada telefónica de 9 minutos y 35 segundos) el propietario lo resumió así: como su registro es mental olvida citas, a veces agenda a dos personas al mismo tiempo, pierde la información de los clientes y le cuesta llevar las cuentas. Nosotros agregamos dos consecuencias: la pérdida de clientes y la molestia de los que no reciben atención. Este diagnóstico se basa en el documento de problemas identificados, el Project Charter, la sección 3 del Documento de Requisitos v0.1 y los procesos AS-IS de la sección 7 del documento de casos de uso v0.2, además de las entrevistas 1 y 3.
+
+\subsection{Datos del negocio}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X l X}
+\toprule
+\textbf{Indicador} & \textbf{Valor} & \textbf{Unidad} & \textbf{Fuente} \\
+\midrule
+Tiempo para agendar una cita & 15 a 20 & minutos por cita & Entrevistas 1 y 2 (Doc. Requisitos v0.1, sec. 3.1 y 9.1) \\
+Horario de atención & 8:00 a 18:00, sin agendar los domingos; a veces se atiende los sábados & horario & Entrevistas 1 y 2 (RN-01). Sábado pendiente (Q-01) \\
+Cupos de hospedaje & 15 & jaulas y kennels & Entrevistas 1 y 2 (RN-04) \\
+Duración de las citas & Evaluación de 30 a 40; clase de adiestramiento de 30; visita de 15; a domicilio +15 ida y +15 regreso & minutos & Entrevistas 1 y 2 (RN-02) \\
+Programa de adiestramiento & 3 niveles de 4 semanas cada uno & semanas & Entrevistas 1 y 2 (RN-10) \\
+Descuento por perro adicional en adiestramiento & ** & USD por perro & Entrevistas 1 y 2 (RF-23, RN-09) \\
+Tarifa mínima de hospedaje para clientes antiguos & ** & USD por día & Entrevistas 1 y 2 (RN-09). Base de ** por día (18/10) \\
+Personal & 3 & personas & Documento de Requisitos v0.1, sección 4 \\
+Temporada alta & Casi todo el año, salvo inicio de clases y enero & --- & Entrevistas 1 y 2 (RN-14) \\
+Dispositivo con el que opera el negocio & Celular & --- & Entrevistas 1 y 2 (RNF-02) \\
+Citas o servicios por día & Al menos 4 clases diarias (lun-vie) y 3 fijos guardería; temporada alta 6 a 10 & servicios/día & Entrevistas 18/10 y 01/11. Supuesto equipo: 5 citas/día \\
+Precio promedio por servicio & Adiestramiento: *** por nivel (2 pagos de ***). Guardería: ** día (*** 4 sem). Hospedaje: ** día, ** o ** & USD & Entrevista 18/10. Confirmar publicación \\
+Clientes que vuelven a contratar adiestramiento & Minoría: mayoría solo primer nivel; algunos 2 o 3 meses más & porcentaje & Entrevista 18/10 (PND-05 elicitación) \\
+Citas olvidadas, cruzadas o canceladas & No cuantificado. Supuesto del equipo: 6 al mes & por mes & Entrevistas 13/10 y 18/10 \\
+Horas semanales en tareas manuales & 6,25 a 8,3 solo para agendar (5 citas $\times$ 15-20 min $\times$ 5 días) & horas & Cálculo equipo entrevistas 13/10 y 01/11 \\
+Costo por hora del personal & 2,08 (supuesto del equipo) & USD/hora & Sección 6.4.1, supuesto 3 \\
+Días laborables al año & 260 (lunes a viernes); sábados como excepción & días & Entrevista 18/10 \\
+Fecha límite del cliente & 12/03/2027, deseable (supuesto del equipo: antes de Semana Santa) & --- & Confirmar con el propietario \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Análisis PIECES}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X X l}
+\toprule
+\textbf{Categoría} & \textbf{Problema observado} & \textbf{Evidencia} & \textbf{Requisitos} \\
+\midrule
+Rendimiento & Agendar toma 15 a 20 min; cruces de horario obligan a mover citas. & PP-02, PP-03, PP-09, PP-10; entrevistas 1 y 2 & RF-01, RF-02, RF-07, RNF-01, RNF-10, RNF-12 \\
+Información & Datos en memoria, cuaderno o chats; no se registran avances, conductas, enfermedades ni pertenencias. & PP-04, PS-03, PS-06, PS-07, PS-20, PS-21; entrevistas 1 y 2 & RF-09, RF-10, RF-11, RF-15, RF-17, RF-27, RNF-07 \\
+Economía & Sin registro claro de deudas; extras a mano y descuentos sin regla escrita; pérdida de clientes. & PP-05, PS-02, PS-05, PS-11; entrevistas 1 y 2 & RF-12, RF-21, RF-22, RF-23 \\
+Control y seguridad & Sin cuentas, permisos ni respaldos; sin control de vacunas/pipeta ni protección de datos personales. & PP-08, PS-09, PS-14; entrevistas 1 y 2; análisis equipo & RF-13, RF-25, RF-26, RNF-07, RNF-08, RNF-09 \\
+Eficiencia & Dependencia del propietario; avisos por capturas de pantalla; retrasos avisados tarde. & PP-06, PP-07, PS-09, PS-10, PS-12; entrevistas 1 y 3 & RF-06, RF-18, RF-19, RF-20, RF-28, RNF-11 \\
+Servicio & Molestia y pérdida de clientes; sin recordatorios, confirmaciones ni políticas claras. & PP-01, PP-05, PP-08; entrevistas 1 y 2 & RF-04, RF-05, RNF-06, RNF-14 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Requisitos usados en la evaluación}
+De los 28 requisitos funcionales y 13 no funcionales del Documento de Requisitos v0.1, se eligieron 15 diferenciadores para evaluar las alternativas.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X l l l}
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{Tipo} & \textbf{Prioridad} & \textbf{Fuente} \\
+\midrule
+RF-01 & Registrar cada cita con cliente, can, servicio, fecha, hora, duración estimada, responsable y modalidad. & Funcional & Obligatorio & ST-01 y ST-04; entrevistas 1 y 2 \\
+RF-02 & Validar disponibilidad del responsable e impedir dos citas a la misma hora para la misma persona. & Funcional & Eliminatorio & ST-01; problemas (PP-02, PP-05, PP-09) \\
+RF-04 & Enviar recordatorios automáticos al entrenador y al cliente: 24 horas antes y 45 minutos antes. & Funcional & Obligatorio & ST-01; entrevistas 1 y 2 \\
+RF-10 & Registrar ficha de cada can con nombre, raza, edad, enfermedades, medicamentos, dosis y observaciones. & Funcional & Obligatorio & ST-01; entrevistas 1 y 2 \\
+RF-16 & Controlar los 15 cupos de hospedaje, reservas anticipadas y lista de espera solo para el administrador. & Funcional & Obligatorio & ST-01; entrevistas 1 y 2 \\
+RF-21 & Registrar por cliente los abonos, saldo pendiente y gastos extra. & Funcional & Obligatorio & ST-01; entrevistas 1 y 2 \\
+RF-23 & Administrar catálogo de tarifas y registrar cada descuento con su valor. & Funcional & Obligatorio & ST-01; entrevistas 1 y 2 \\
+RF-24 & Guardar sugerencias de clientes en un apartado visible solo para el administrador. & Funcional & Deseable & Análisis del equipo \\
+RF-25 & Gestionar usuarios con roles (administrador, empleados y clientes) y permisos. & Funcional & Eliminatorio & ST-01; entrevistas 1 y 2 \\
+RF-28 & Ser un sistema web. & Funcional & Eliminatorio & ST-01; entrevistas 1 y 2 \\
+RNF-02 & Funcionar bien en smartphones. & No funcional & Eliminatorio & ST-01; entrevistas 1 y 2 \\
+RNF-07 & Hacer dos respaldos automáticos al día y permitir recuperar la información ante fallos. & No funcional & Obligatorio & Análisis equipo; problemas (PP-04) \\
+RNF-09 & Proteger datos personales de clientes según normativa ecuatoriana. & No funcional & Obligatorio & Análisis del equipo \\
+RNF-10 & Evitar dobles reservas cuando varios usuarios intentan agendar el mismo horario a la vez. & No funcional & Obligatorio & Análisis equipo; problemas (PP-02) \\
+RNF-14 & Enviar recordatorios al WhatsApp del propietario y, según elija el cliente, a su correo o WhatsApp. & No funcional & Obligatorio & ST-01; entrevistas 1 y 2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Soluciones candidatas}
+\subsection{Descripción de las alternativas}
+\textbf{Alternativa A: desarrollo a medida (DogCalendar).} Sistema desarrollado por el Grupo 5 en Visual Basic 6.0 con Access como base de datos, instalado en los equipos del centro y con servidor de respaldo. Incluye 13 módulos funcionales y no funcionales. Visual Basic 6.0 genera aplicaciones de escritorio para Windows, por lo que falta resolver cómo cumpliría RF-28 (sistema web) y RNF-02 (smartphones).
+
+\textbf{Alternativa B: software como servicio (Gingr, plan Stay).} Servicio en la nube para guardería, hospedaje, adiestramiento y peluquería. Precio publicado sin pasarela de pagos: USD 209/mes o USD 179/mes con suscripción anual. Limita SMS bidireccional a EE.UU. y Canadá y no menciona WhatsApp.
+
+\textbf{Alternativa C: mejorar lo que el cliente ya tiene.} Google Calendar compartido, Google Sheets para clientes/canes/cobros, Google Forms para solicitudes y WhatsApp Business. Operable desde el celular sin programar, pero los recordatorios y control de cruces dependen en buena parte de una persona.
+
+\subsection{Matriz de sistemas candidatos}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X X X}
+\toprule
+\textbf{Característica} & \textbf{A: a medida} & \textbf{B: Gingr Stay} & \textbf{C: herramientas actuales} \\
+\midrule
+Qué se automatiza & Citas, fichas, hospedaje, cobros y avisos & Reservas, fichas, cupos, cobros y recordatorios & Agenda y registro; avisos casi manuales \\
+Tecnología o producto & Visual Basic 6.0 y Access & SaaS en la nube & Google Calendar, Sheets, Forms y WhatsApp Business \\
+Dónde quedan los datos & Equipos del centro y servidor de respaldo & Servidores del proveedor (fuera de Ecuador) & Nube de Google y teléfono \\
+RF-02: impide cruces & Sí (por diseño) & Por verificar en demostración & No: permite eventos superpuestos \\
+RF-25: roles & Sí (por diseño) & Sí (permisos por verificar) & No: solo compartir archivos/calendarios \\
+RF-28: sistema web & No con VB6; por resolver & Sí & No es sistema propio; herramientas web sueltas \\
+RNF-02: smartphone & Sí (aplicación móvil) & Por comprobar & Sí \\
+Inversión inicial (USD) & 114 (estimado) & 114 (estimado) & 96 (estimado) \\
+Costo anual (USD) & 10 533 & 2 148 (anual) a 2 508 (mensual) & 0 en licencias (cuentas gratuitas) \\
+Tiempo implantación & 30 semanas (1 002,67 h) & 4 semanas & 2 semanas \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Pruebas de factibilidad}
+\subsection{Factibilidad operativa, técnica y cronograma}
+En la evaluación operativa, la alternativa A obtiene puntaje 3, mientras que B y C obtienen 2. En la evaluación técnica, A y C obtienen 2 y B obtiene 3 (por madurez comercial y soporte, aunque sujeta a verificación de WhatsApp y bloqueos). En cronograma (12 semanas disponibles hasta el 12/03/2027), A obtiene 2 (30 semanas estimadas, holgura -17,8 semanas), B obtiene 4 (4 semanas, holgura +8 semanas) y C obtiene 5 (2 semanas, holgura +10 semanas).
+
+\subsection{Factibilidad económica}
+Con horizonte de 5 años, tasa de descuento del 10\%, tarifa de desarrollo de USD 7,50/h y hora laboral de USD 2,08/h:
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l r r r}
+\toprule
+\textbf{Indicador} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+Inversión inicial (USD) & 10 533 & 114 & 96 \\
+Costo de operación anual (USD) & 629 & 2 148 & 50 \\
+Beneficio tangible anual (USD) & 1 123 & 1 051 & 700 \\
+Beneficio neto anual (USD) & 494 & -1 097 & 650 \\
+Período de recuperación (meses) & 256 & No se recupera & 1,8 \\
+ROI a 5 años (\%) & -59\% & -52\% & 912\% \\
+VAN al 10\% (USD) & -8 660 & -4 272 & 2 368 \\
+Puntaje económico (1-5) & 1 & 1 & 5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Factibilidad legal}
+En factibilidad legal, A obtiene puntaje 4 (datos en equipos propios, roles y consentimiento definibles, aunque faltan licencias y acuerdos escritos), B obtiene 3 (transferencia internacional por proveedor extranjero) y C obtiene 2 (datos repartidos en hojas y chats con control de acceso limitado).
+
+\section{Matriz de análisis de factibilidad y propuesta}
+\subsection{Filtro de requisitos eliminatorios y matriz ponderada}
+Aplicando los requisitos eliminatorios (RF-02, RF-25, RF-28 y RNF-02), A queda descartada tal como está planteada en Visual Basic 6.0, C queda descartada como solución definitiva y B pasa de forma condicionada.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l l r r r}
+\toprule
+\textbf{Prueba} & \textbf{Peso} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+Operativa & 25\% & 3 & 2 & 2 \\
+Técnica & 30\% & 2 & 3 & 2 \\
+Económica & 20\% & 1 & 1 & 5 \\
+Cronograma & 15\% & 2 & 4 & 5 \\
+Legal & 10\% & 4 & 3 & 2 \\
+\midrule
+\textbf{Total ponderado (sobre 5)} & \textbf{100\%} & \textbf{2,25} & \textbf{2,50} & \textbf{3,05} \\
+Supera filtro eliminatorio & --- & No & Condicionado & No \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Alternativa recomendada y decisión solicitada}
+Se recomienda ejecutar una fase temporal de 12 semanas con la alternativa C (presupuesto de USD 96) para registrar datos reales de citas, olvidos y cobros, realizar una demostración de Gingr y ejecutar una prueba de concepto web de DogCalendar antes de tomar la decisión definitiva.
+
+Se pide a \redacted{} aprobar la fase de 12 semanas con un presupuesto de USD 96 y comenzar apenas acepte este estudio.
+
+\section{Declaración de uso de inteligencia artificial}
+Nivel de uso autorizado: N3 (evaluación crítica de propuestas, comparación de soluciones, verificación de información técnica). Se documentó el uso de Claude (Anthropic) para apoyar la redacción de la parte de la Persona B, revisión de estilo, completado de tablas provisionales y formato del documento.
+
+\section*{Anexo B — Evidencias}
+Incluye referencias técnicas y normativas (ISO/IEC/IEEE 29148:2018, ISO/IEC/IEEE 15288, LOPDP 2021 y Reglamento 2023, Resolución SPDP-SPD-2026-0004-R, Ordenanza de bienestar animal del cantón Ambato, Gingr, Formbeep, Talently, El Universo) y registros de entrevistas a \redacted{}.
+
+\end{document}
