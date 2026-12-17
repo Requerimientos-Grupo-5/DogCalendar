@@ -1,0 +1,730 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{spanish}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{27, 54, 93}
+\definecolor{secondary}{RGB}{100, 116, 139}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=primary,
+    pdftitle={Estimación del Esfuerzo de Desarrollo - DogCalendar},
+    pdfauthor={Grupo 5}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+% ==================== PORTADA ====================
+\begin{titlepage}
+    \centering
+    {\Large \textbf{PONTIFICIA UNIVERSIDAD CATÓLICA DEL ECUADOR}}\\[0.2cm]
+    {\large \textbf{SEDE AMBATO}}\\[0.3cm]
+    {\normalsize Escuela de Hábitat, Infraestructura y Creatividad}\\
+    {\normalsize Carrera de Sistemas de Información}\\[2cm]
+
+    \rule{\textwidth}{1.5pt}\\[0.6cm]
+    {\Huge \textbf{Estimación del Esfuerzo}}\\[0.2cm]
+    {\Huge \textbf{de Desarrollo}}\\[0.4cm]
+    {\Large EDT con PERT y Puntos de Caso de Uso}\\[0.4cm]
+    {\LARGE \textbf{DogCalendar}}\\[0.2cm]
+    {\large Cliente: New Dog}\\[0.4cm]
+    \rule{\textwidth}{1.5pt}\\[1.8cm]
+
+    \begin{tabular}{ll}
+        \textbf{Asignatura:} & Ingeniería de Requerimientos \\[0.2cm]
+        \textbf{Nivel y paralelo:} & Tercero ``A'' \\[0.2cm]
+        \textbf{Resultado de aprendizaje:} & RDA3 \\[0.2cm]
+        \textbf{Equipo:} & Grupo 5 \\[0.2cm]
+        \textbf{Versión:} & 0.1 \\[0.2cm]
+        \textbf{Fecha:} & 14/12/2026 \\
+    \end{tabular}
+
+    \vfill
+
+    \textbf{Integrantes}\\[0.3cm]
+    Damián Acosta\\
+    Ismael Chalan\\
+    Brandon Macas\\
+    Mateo Rojas\\
+    Christian Vaca\\
+    Rafael Vargas\\[1cm]
+
+    \textbf{Docente:} Ing. Alex Mora, Mg.\\[0.2cm]
+    Periodo académico 2PO2026
+\end{titlepage}
+
+% ==================== ÍNDICE ====================
+\tableofcontents
+\newpage
+
+% ==================== CONTROL DE VERSIONES ====================
+\section*{Control de versiones}
+\addcontentsline{toc}{section}{Control de versiones}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{1.5cm} p{2.5cm} p{2cm} p{5.5cm} p{2.5cm}}
+\toprule
+\textbf{Versión} & \textbf{Fecha} & \textbf{Autor} & \textbf{Descripción del cambio} & \textbf{Tarea Jira} \\
+\midrule
+0.1 & 14/12/2026 & Grupo 5 & Primera versión de la estimación & IR1-12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==================== 1. INTRODUCCIÓN ====================
+\section{Introducción}
+
+\subsection{Propósito}
+Este documento estima el esfuerzo, en horas-persona, necesario para construir DogCalendar mediante dos técnicas independientes: la descomposición del trabajo con estimación de tres puntos (EDT con PERT) y el método de Puntos de Caso de Uso (UCP). Sus resultados alimentan la prueba económica y la prueba de cronograma del Estudio de Prefactibilidad.
+
+\subsection{Alcance de la estimación}
+\textit{Qué hacer.} Indique qué alternativa se estima (normalmente la de desarrollo a medida), qué módulos incluye y qué queda fuera (por ejemplo, la facturación electrónica si se deja para una fase posterior). Todo lo que quede dentro del alcance debe aparecer en la EDT y en el modelo de casos de uso.
+
+\textit{Ejemplo (caso Movimiento Vital).} Se estima la alternativa A, desarrollo a medida: agenda, recordatorios por WhatsApp, paquetes de sesiones, historia clínica, reportes, usuarios y roles, y dos sedes. No incluye facturación electrónica.
+
+Se estima la alternativa de desarrollo a medida un sistema que se llamará DogCalendar para el centro canino New Dog, con Visual Basic 6.0 y Access. La estimación incluye los 13 módulos del sistema: nueve módulos funcionales (Registro, Citas, Permisos, Calendario, Consulta, Notificaciones, Administración de cobros, Buzón de sugerencias y Pertenencias) y cuatro módulos que parten de los requisitos no funcionales (rendimiento y experiencia de usuario; operación, disponibilidad y concurrencia; seguridad, protección de datos y respaldos; y comunicaciones y notificaciones).
+
+Quedan fuera de la estimación la migración de datos de clientes antiguos, porque esa información no es necesaria para el funcionamiento del sistema y los datos se registrarán desde cero para los nuevos clientes; también queda descartada una función que permitía visualizar a los clientes como activos o inactivos ya que es una función ``inútil'', en palabras de nuestro stakeholder.
+
+\subsection{Documentos de referencia}
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{5cm} p{1.8cm} p{7.5cm}}
+\toprule
+\textbf{Documento} & \textbf{Versión} & \textbf{Ubicación en el repositorio} \\
+\midrule
+Documento de Requisitos & v0.1 & Grupo\_5\_Documento\_Requisitos\_v0\_1.docx \\
+Modelo de casos de uso y especificaciones & v0.2 & Casos\_de\_Uso\_y\_Procesos\_v0\_2\_Grupo\_5\_Validado.pdf \\
+Diagramas de procesos & v0.2 & Casos\_de\_Uso\_y\_Procesos\_v0\_2\_Grupo\_5\_Validado.pdf (sección 7) \\
+Diagramas de casos de uso por módulo y horas estimadas por módulo & Extra & Modulos\_completos.pdf \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==================== 2. INSUMOS DE LA ESTIMACIÓN ====================
+\section{Insumos de la estimación}
+
+\subsection{Casos de uso del sistema}
+\textit{Qué hacer.} Liste todos los casos de uso del modelo con el mismo identificador. Estos casos de uso son la base de los módulos de la EDT (sección 3) y del conteo de transacciones (sección 5).
+
+Nuestro modelo tiene 30 casos de uso: 23 casos de uso funcionales (CU-01 a CU-23) y 7 casos de uso hechos a partir de los requisitos no funcionales (CU-RNF-01 a CU-RNF-07). Hicimos dos clasificaciones distintas por petición de nuestro programador backend ya que prefiere tener separados los casos de uso de los RF's y de los RNF's.
+
+\begin{longtable}{p{2.2cm} p{7.5cm} p{4.5cm}}
+\toprule
+\textbf{ID} & \textbf{Caso de uso} & \textbf{Actor principal} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Caso de uso} & \textbf{Actor principal} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+CU-01 & Registrar clientes y canes & AC-04 Cliente \\
+CU-02 & Modificar información personal del cliente & AC-01 Administrador \\
+CU-03 & Modificar información de los canes & AC-02 Empleado de primer nivel \\
+CU-04 & Cancelar cita & AC-01 Administrador \\
+CU-05 & Reagendar cita & AC-01 Administrador \\
+CU-06 & Asignar cita por selección & AC-04 Cliente \\
+CU-07 & Asignar cita automáticamente & AC-04 Cliente \\
+CU-08 & Seleccionar servicio & AC-04 Cliente \\
+CU-09 & Habilitar permisos de una cuenta & AC-01 Administrador \\
+CU-10 & Deshabilitar permisos de una cuenta & AC-01 Administrador \\
+CU-11 & Modificar calendario & AC-01 Administrador \\
+CU-12 & Consultar horarios disponibles & AC-04 Cliente \\
+CU-13 & Controlar requisitos & AC-02 Empleado de primer nivel \\
+CU-14 & Editar espacio disponible & AC-01 Administrador \\
+CU-15 & Consultar espacio disponible & AC-04 Cliente \\
+CU-16 & Modificar notificaciones & AC-01 Administrador \\
+CU-17 & Recibir avisos de retraso & AC-04 Cliente \\
+CU-18 & Aplicar descuento & AC-01 Administrador \\
+CU-19 & Registrar pago & AC-01 Administrador \\
+CU-20 & Enviar sugerencia & AC-04 Cliente \\
+CU-21 & Ver sugerencias & AC-01 Administrador \\
+CU-22 & Registrar pertenencias de los canes & AC-02 Empleado de primer nivel \\
+CU-23 & Iniciar sesión & Todos los roles (AC-01 a AC-04) \\
+CU-RNF-01 & Garantizar rendimiento y usabilidad & AC-04 Cliente \\
+CU-RNF-02 & Adaptar interfaz móvil y formatos locales & AC-04 Cliente \\
+CU-RNF-03 & Validar disponibilidad y restricciones temporales & AC-01 Administrador \\
+CU-RNF-04 & Aplicar seguridad, roles y protección de datos & AC-01 Administrador \\
+CU-RNF-05 & Gestionar concurrencia y sincronización & AC-02 Empleado de primer nivel \\
+CU-RNF-06 & Enviar recordatorios y alertas confiables & AC-05 Servicio de mensajería \\
+CU-RNF-07 & Ejecutar respaldos automáticos & AC-06 Planificador automático \\
+\end{longtable}
+
+\subsection{Actores del sistema}
+\begin{longtable}{p{3.8cm} p{10.5cm}}
+\toprule
+\textbf{Actor} & \textbf{Descripción y forma de interactuar con el sistema} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Actor} & \textbf{Descripción y forma de interactuar con el sistema} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+AC-01 Administrador (dueño) & Configura el sistema, administra usuarios, horarios, tarifas y descuentos; agenda, asigna, reagenda y cancela citas; gestiona servicios, cobros y sugerencias. Usa la interfaz gráfica. \\
+AC-02 Empleado de primer nivel & Atiende las citas asignadas, consulta la agenda y las fichas de clientes y canes, y registra pertenencias y retrasos. Usa la interfaz gráfica. \\
+AC-03 Empleado de segundo nivel & Consulta la agenda del día y las alertas de cada can, recibe avisos de llegadas y retiros, y registra pertenencias y retrasos. Usa la interfaz gráfica. \\
+AC-04 Clientes & Dueño del can: se registra, agenda, reagenda o cancela sus citas, recibe recordatorios y deja sugerencias. Usa la interfaz gráfica, sobre todo desde el smartphone. \\
+AC-05 Servicio de mensajería (WhatsApp) & Sistema externo que entrega los recordatorios y avisos al WhatsApp del administrador y al WhatsApp o correo elegido por cada cliente. Se comunica mediante una API. \\
+AC-06 Planificador automático & Proceso programado que reparte las tareas automáticas: recordatorios, avisos de llegadas y retiros, clasificación de clientes activos e inactivos y respaldos. \\
+\end{longtable}
+
+\subsection{Supuestos generales}
+\textit{Qué hacer.} Registre los supuestos que condicionan la estimación: tecnología prevista, tamaño y experiencia del equipo de desarrollo que construiría el sistema, nivel de calidad esperado.
+
+\begin{enumerate}
+    \item \textbf{Tecnología prevista:} Visual Basic 6.0 para la aplicación y Access como base de datos.
+    \item \textbf{Equipo:} seis integrantes del Grupo 5, estudiantes de tercer nivel de Sistemas de Información, con poca experiencia en desarrollo de sistemas completos y sin experiencia previa en centros caninos. Trabajan en el proyecto a tiempo parcial.
+    \item \textbf{Calidad esperada:} cumplir los requisitos no funcionales validados (RNF-01 a RNF-14, sin RNF-04), entre ellos tiempo de respuesta de 2 segundos o menos, disponibilidad 24/7, dos respaldos diarios, acceso por roles y cumplimiento de la Ley Orgánica de Protección de Datos Personales.
+    \item \textbf{No habrá migración de datos:} la información de clientes antiguos es demasiada y no es necesaria, por lo que los registros se crean desde cero.
+    \item Se asume que Visual Basic 6.0 y Access permiten cumplir el uso en smartphones (RNF-02) y la sincronización en tiempo real (RNF-11). Este supuesto se comprobará con pruebas de concepto (véase la sección 4.5).
+    \item Las estimaciones están en horas-persona y miden el trabajo total del equipo, no la duración en calendario.
+\end{enumerate}
+
+% ==================== 3. EDT ====================
+\section{Estructura de desglose del trabajo (EDT)}
+\textit{Qué hacer.} Divida todo el trabajo del proyecto en tareas que puedan estimarse. Aplique tres reglas: (1) regla del 100\%: la EDT contiene todo el trabajo, no solo la programación; (2) tamaño de tarea: entre 8 y 80 horas; una tarea mayor se divide; (3) base en los casos de uso: agrupe los casos de uso en módulos y añada las tareas transversales.
+
+\subsection{Estructura jerárquica}
+\textit{Qué hacer.} Presente la EDT en niveles: 1 = proyecto; 2 = fases o módulos; 3 = tareas. Puede usar una lista numerada o insertar un diagrama.
+
+\textit{Ejemplo (caso Movimiento Vital).} 1. Sistema Movimiento Vital. 1.1 Análisis y diseño; 1.2 Módulo de agenda (CU-01, CU-02, CU-09); 1.3 Módulo de recordatorios (CU-03); 1.4 Módulo de paquetes (CU-04); 1.5 Módulo de pacientes e historia (CU-05, CU-06); 1.6 Reportes (CU-07); 1.7 Usuarios y seguridad (CU-08); 1.8 Pruebas; 1.9 Despliegue; 1.10 Capacitación; 1.11 Gestión.
+
+\textbf{1. DogCalendar}
+\begin{itemize}
+    \item \textbf{1.1. Análisis y diseño}
+    \begin{itemize}
+        \item 1.1.1. Análisis y diseño detallado
+        \item 1.1.2. Modelo de datos y configuración del proyecto
+    \end{itemize}
+    \item \textbf{1.2. Módulo de Registro (CU-01 a CU-03)}
+    \begin{itemize}
+        \item 1.2.1. Registro de clientes y canes
+        \item 1.2.2. Modificación de datos de clientes y canes
+    \end{itemize}
+    \item \textbf{1.3. Módulo de Citas (CU-04 a CU-08)}
+    \begin{itemize}
+        \item 1.3.1. Selección de servicio y asignación por selección
+        \item 1.3.2. Asignación automática de citas
+        \item 1.3.3. Cancelación y reagendamiento de citas
+    \end{itemize}
+    \item \textbf{1.4. Módulo de Permisos (CU-09, CU-10, CU-23)}
+    \begin{itemize}
+        \item 1.4.1. Permisos de cuentas e inicio de sesión
+    \end{itemize}
+    \item \textbf{1.5. Módulo de Calendario (CU-11, CU-12)}
+    \begin{itemize}
+        \item 1.5.1. Calendario
+    \end{itemize}
+    \item \textbf{1.6. Módulo de Consulta (CU-13 a CU-15)}
+    \begin{itemize}
+        \item 1.6.1. Consulta y control de espacio y requisitos
+    \end{itemize}
+    \item \textbf{1.7. Módulo de Notificaciones (CU-16, CU-17)}
+    \begin{itemize}
+        \item 1.7.1. Notificaciones
+    \end{itemize}
+    \item \textbf{1.8. Módulo de Administración de cobros (CU-18, CU-19)}
+    \begin{itemize}
+        \item 1.8.1. Administración de cobros
+    \end{itemize}
+    \item \textbf{1.9. Módulo de Buzón de sugerencias (CU-20, CU-21)}
+    \begin{itemize}
+        \item 1.9.1. Buzón de sugerencias
+    \end{itemize}
+    \item \textbf{1.10. Módulo de Pertenencias (CU-22)}
+    \begin{itemize}
+        \item 1.10.1. Pertenencias de los canes
+    \end{itemize}
+    \item \textbf{1.11. Módulo RNF 1: Rendimiento y experiencia de usuario (CU-RNF-01, CU-RNF-02)}
+    \begin{itemize}
+        \item 1.11.1. Rendimiento y experiencia de usuario
+    \end{itemize}
+    \item \textbf{1.12. Módulo RNF 2: Operación, disponibilidad y concurrencia (CU-RNF-03, CU-RNF-05)}
+    \begin{itemize}
+        \item 1.12.1. Operación, disponibilidad y concurrencia
+    \end{itemize}
+    \item \textbf{1.13. Módulo RNF 3: Seguridad, protección de datos y respaldos (CU-RNF-04, CU-RNF-07)}
+    \begin{itemize}
+        \item 1.13.1. Seguridad, protección de datos y respaldos
+    \end{itemize}
+    \item \textbf{1.14. Módulo RNF 4: Comunicaciones y notificaciones (CU-RNF-06)}
+    \begin{itemize}
+        \item 1.14.1. Comunicaciones y notificaciones
+    \end{itemize}
+\end{itemize}
+
+\subsection{Diccionario de la EDT}
+\textit{Qué hacer.} Describa cada tarea de último nivel: qué incluye, qué casos de uso cubre y qué entregable produce. El diccionario evita que dos personas entiendan distinto la misma tarea.
+
+\begin{longtable}{p{1.2cm} p{2.7cm} p{5.5cm} p{2cm} p{2.8cm}}
+\toprule
+\textbf{Código} & \textbf{Tarea} & \textbf{Descripción} & \textbf{Casos de uso} & \textbf{Entregable} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Código} & \textbf{Tarea} & \textbf{Descripción} & \textbf{Casos de uso} & \textbf{Entregable} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1.1.1 & Análisis y diseño detallado & Refinamiento de requisitos, diseño de interfaces para smartphone y escritorio, y diseño de la estructura de la aplicación. & Todos & Documento de diseño y prototipos de interfaz \\
+1.1.2 & Modelo de datos y configuración del proyecto & Diseño de tablas y relaciones en Access, creación de la base de datos y configuración del proyecto en Visual Basic 6.0. & Todos & Base de datos Access y proyecto base \\
+1.2.1 & Registro de clientes y canes & Formularios y lógica de alta de clientes y canes, con validación de campos obligatorios y de duplicados. & CU-01 & Alta de clientes y canes operativa \\
+1.2.2 & Modificación de datos de clientes y canes & Edición de datos personales del cliente y de la ficha del can (alertas de salud y conducta), con registro del cambio. & CU-02, CU-03 & Edición de clientes y canes operativa \\
+1.3.1 & Selección de servicio y asignación por selección & Elección del servicio (con hospedaje habilitable por el administrador) y selección manual del horario de la cita. & CU-06, CU-08 & Selección de servicio y de horario operativa \\
+1.3.2 & Asignación automática de citas & Propuesta automática del primer horario disponible según espacio, restricciones y reglas de agenda. & CU-07 & Asignación automática operativa \\
+1.3.3 & Cancelación y reagendamiento de citas & Cancelar citas y reprogramarlas, liberando el horario anterior y notificando al cliente. & CU-04, CU-05 & Cancelación y reagendamiento operativos \\
+1.4.1 & Permisos de cuentas e inicio de sesión & Habilitar y deshabilitar permisos de una cuenta e inicio de sesión con funciones según el rol. & CU-09, CU-10, CU-23 & Gestión de permisos y acceso operativos \\
+1.5.1 & Calendario & Modificación del calendario con aviso a los clientes afectados y consulta de horarios disponibles y no disponibles. & CU-11, CU-12 & Calendario operativo \\
+1.6.1 & Consulta y control de espacio y requisitos & Lista de control de requisitos con comentarios, edición y consulta del espacio disponible. & CU-13, CU-14, CU-15 & Módulo de consulta operativo \\
+1.7.1 & Notificaciones & Modificación de las notificaciones predeterminadas y avisos de retraso al cliente. & CU-16, CU-17 & Módulo de notificaciones operativo \\
+1.8.1 & Administración de cobros & Descuentos por cantidad y registro de pagos (efectivo o transferencia). & CU-18, CU-19 & Módulo de cobros operativo \\
+1.9.1 & Buzón de sugerencias & Envío de sugerencias por el cliente y consulta por el administrador. & CU-20, CU-21 & Buzón de sugerencias operativo \\
+1.10.1 & Pertenencias de los canes & Registro de las pertenencias de cada can por el personal. & CU-22 & Registro de pertenencias operativo \\
+1.11.1 & Rendimiento y experiencia de usuario & Tiempo de respuesta de 2 s o menos, usabilidad, interfaz para smartphone y formatos locales (español, dd/mm/aaaa, USD). & CU-RNF-01, CU-RNF-02 & Interfaz optimizada y verificada \\
+1.12.1 & Operación, disponibilidad y concurrencia & Validación de disponibilidad y restricciones de fechas, control de reservas simultáneas y sincronización entre dispositivos. & CU-RNF-03, CU-RNF-05 & Control de concurrencia y sincronización \\
+1.13.1 & Seguridad, protección de datos y respaldos & Autenticación y roles, protección de datos personales según la LOPDP y respaldos automáticos diarios. & CU-RNF-04, CU-RNF-07 & Seguridad y respaldos operativos \\
+1.14.1 & Comunicaciones y notificaciones & Envío confiable de recordatorios por WhatsApp o correo, con reintentos automáticos. & CU-RNF-06 & Envío de recordatorios operativo \\
+1.15.1 & Pruebas funcionales & Diseño y ejecución de casos de prueba de los módulos funcionales. & CU-01 a CU-23 & Informe de pruebas funcionales \\
+1.15.2 & Pruebas de sistema y no funcionales & Pruebas de rendimiento, seguridad, concurrencia, respaldos y recordatorios. & CU-RNF-01 a CU-RNF-07 & Informe de pruebas no funcionales \\
+1.15.3 & Corrección de errores & Corrección de los errores encontrados en las pruebas y nueva verificación. & Todos & Sistema corregido \\
+1.16.1 & Instalación y despliegue & Instalación y configuración del sistema en los equipos del centro y del servidor de respaldo. & Todos & Sistema instalado en el centro \\
+1.17.1 & Manual de usuario y capacitación & Elaboración del manual y capacitación al administrador y a los empleados. & Todos & Manual de usuario y capacitación realizada \\
+1.18.1 & Gestión del proyecto y reuniones & Planificación, seguimiento y reuniones del equipo y con el cliente. & Todos & Actas y seguimiento del proyecto \\
+\end{longtable}
+
+\subsection{Verificación de tareas transversales}
+\textit{Qué hacer.} Marque las tareas transversales incluidas. Si alguna no aplica, justifique por qué.
+
+\begin{itemize}
+    \item Análisis y diseño detallado.
+    \item Modelo de datos y configuración del proyecto.
+    \item Seguridad, roles y protección de datos personales.
+    \item Integración con servicios externos (mensajería, pagos, facturación).
+    \item Pruebas y corrección de errores.
+    \item[$\circ$] Migración de datos existentes. La información de los clientes posteriores a la creación del sistema se remonta a 5 años atrás ya que tiene muchos clientes antiguos que nuestro stakeholder no requiere su información, así que prefiere que los clientes nuevos se registren en el sistema a menos de que sean personas mayores ya que reconoce que pueden llegar a tener dificultades con la tecnología actual.
+    \item Configuración del servidor, dominio, certificados y despliegue.
+    \item Capacitación de usuarios y manual.
+    \item Gestión del proyecto y reuniones.
+\end{itemize}
+
+\textit{Nota.} Los puntos negros equivalen a que las tareas transversales fueron/serán incluidas en nuestro sistema.
+
+% ==================== 4. PERT ====================
+\section{Estimación de tres puntos (PERT)}
+
+\subsection{Criterios de estimación}
+\textit{Qué hacer.} Explique cómo definió los tres valores de cada tarea y quién participó. Optimista ($O$): todo sale bien. Más probable ($M$): condiciones normales. Pesimista ($P$): aparecen problemas razonables, no catástrofes. Debe cumplirse $O \le M \le P$.
+
+Los seis integrantes del equipo definieron los tres valores de cada tarea, en horas-persona. Optimista ($O$): todo sale bien. Más probable ($M$): condiciones normales. Pesimista ($P$): aparecen problemas razonables, no catástrofes. En todas las tareas se cumple $O \le M \le P$.
+
+Los valores de cada módulo se definieron a partir de sus casos de uso. Los módulos de Citas ($M=125~\text{h}$) y Registro ($M=90~\text{h}$) superaban las 80 horas en su valor más probable, por lo que se dividieron en tareas más pequeñas que conservan los totales de $O$, $M$ y $P$ del módulo. Las tareas transversales (análisis y diseño, modelo de datos, pruebas, corrección de errores, despliegue, capacitación y gestión) se estimaron con los mismos criterios.
+
+\subsection{Tabla de estimación}
+\textit{Qué hacer.} Para cada tarea calcule las siguientes fórmulas. Todos los valores en horas-persona, con dos decimales en $E$ y $\sigma$.
+\[
+E = \frac{O + 4M + P}{6} \qquad \sigma = \frac{P - O}{6} \qquad \sigma^2 = \left(\frac{P - O}{6}\right)^2
+\]
+
+\textit{Ejemplo (caso Movimiento Vital).} Tarea ``Agenda y citas'': $O=140$, $M=190$, $P=280$. $E = (140 + 4 \times 190 + 280)/6 = 196{,}67~\text{h}$; $\sigma = (280 - 140)/6 = 23{,}33~\text{h}$; $\sigma^2 = 544{,}44$.
+
+\begin{longtable}{p{1.2cm} p{5.5cm} r r r r r r}
+\toprule
+\textbf{Código} & \textbf{Tarea} & \textbf{O} & \textbf{M} & \textbf{P} & \textbf{E} & \textbf{$\sigma$} & \textbf{$\sigma^2$} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Código} & \textbf{Tarea} & \textbf{O} & \textbf{M} & \textbf{P} & \textbf{E} & \textbf{$\sigma$} & \textbf{$\sigma^2$} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1.1.1 & Análisis y diseño detallado & 30 & 45 & 70 & 46,67 & 6,67 & 44,44 \\
+1.1.2 & Modelo de datos y configuración del proyecto & 15 & 25 & 40 & 25,83 & 4,17 & 17,36 \\
+1.2.1 & Registro de clientes y canes & 30 & 50 & 75 & 50,83 & 7,50 & 56,25 \\
+1.2.2 & Modificación de datos de clientes y canes & 25 & 40 & 60 & 40,83 & 5,83 & 34,03 \\
+1.3.1 & Selección de servicio y asignación por selección & 25 & 40 & 65 & 41,67 & 6,67 & 44,44 \\
+1.3.2 & Asignación automática de citas & 30 & 50 & 80 & 51,67 & 8,33 & 69,44 \\
+1.3.3 & Cancelación y reagendamiento de citas & 20 & 35 & 55 & 35,83 & 5,83 & 34,03 \\
+1.4.1 & Permisos de cuentas e inicio de sesión & 20 & 30 & 50 & 31,67 & 5,00 & 25,00 \\
+1.5.1 & Calendario & 25 & 40 & 70 & 42,50 & 7,50 & 56,25 \\
+1.6.1 & Consulta y control de espacio y requisitos & 35 & 55 & 85 & 56,67 & 8,33 & 69,44 \\
+1.7.1 & Notificaciones & 30 & 50 & 80 & 51,67 & 8,33 & 69,44 \\
+1.8.1 & Administración de cobros & 30 & 50 & 80 & 51,67 & 8,33 & 69,44 \\
+1.9.1 & Buzón de sugerencias & 20 & 30 & 45 & 30,83 & 4,17 & 17,36 \\
+1.10.1 & Pertenencias de los canes & 15 & 20 & 35 & 21,67 & 3,33 & 11,11 \\
+1.11.1 & Rendimiento y experiencia de usuario & 30 & 50 & 80 & 51,67 & 8,33 & 69,44 \\
+1.12.1 & Operación, disponibilidad y concurrencia & 35 & 60 & 90 & 60,83 & 9,17 & 84,03 \\
+1.13.1 & Seguridad, protección de datos y respaldos & 25 & 45 & 70 & 45,83 & 7,50 & 56,25 \\
+1.14.1 & Comunicaciones y notificaciones & 20 & 40 & 60 & 40,00 & 6,67 & 44,44 \\
+1.15.1 & Pruebas funcionales & 30 & 50 & 80 & 51,67 & 8,33 & 69,44 \\
+1.15.2 & Pruebas de sistema y no funcionales & 20 & 35 & 60 & 36,67 & 6,67 & 44,44 \\
+1.15.3 & Corrección de errores & 25 & 45 & 75 & 46,67 & 8,33 & 69,44 \\
+1.16.1 & Instalación y despliegue & 8 & 16 & 30 & 17,00 & 3,67 & 13,44 \\
+1.17.1 & Manual de usuario y capacitación & 12 & 20 & 32 & 20,67 & 3,33 & 11,11 \\
+1.18.1 & Gestión del proyecto y reuniones & 30 & 50 & 80 & 51,67 & 8,33 & 69,44 \\
+\midrule
+\textbf{Total} & & \textbf{585} & \textbf{971} & \textbf{1.547} & \textbf{1.002,67} & \textbf{33,91} & \textbf{1.149,56} \\
+\end{longtable}
+
+\subsection{Resultado de la EDT con PERT}
+\textit{Qué hacer.} La desviación total no es la suma de las desviaciones: es la raíz cuadrada de la suma de las varianzas.
+\[
+E_{\text{total}} = \sum E \qquad \sigma_{\text{total}} = \sqrt{\sum \sigma^2} \qquad \text{Rango 95\%} = E_{\text{total}} \pm 2 \cdot \sigma_{\text{total}}
+\]
+
+\textit{Ejemplo (caso Movimiento Vital).} 13 tareas: $E_{\text{total}} = 1.102{,}50~\text{h}$; $\sum \sigma^2 = 1.997{,}92$; $\sigma_{\text{total}} = \sqrt{1.997{,}92} = 44{,}70~\text{h}$; rango 95\%: de $1.013$ a $1.192~\text{h}$.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{8cm} r}
+\toprule
+\textbf{Indicador} & \textbf{Valor (h)} \\
+\midrule
+Esfuerzo esperado total ($E_{\text{total}}$) & 1.002,67 \\
+Suma de varianzas ($\sum \sigma^2$) & 1.149,56 \\
+Desviación estándar total ($\sigma_{\text{total}}$) & 33,91 \\
+Límite inferior ($E_{\text{total}} - 2\sigma_{\text{total}}$) & 934,86 \\
+Límite superior ($E_{\text{total}} + 2\sigma_{\text{total}}$) & 1.070,48 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Distribución del esfuerzo}
+\textit{Qué hacer.} Calcule qué porcentaje del esfuerzo corresponde a funcionalidades (módulos con casos de uso) y cuánto a tareas transversales. Un porcentaje de funcionalidades superior al 80\% suele indicar tareas transversales omitidas.
+
+\textit{Ejemplo (caso Movimiento Vital).} Funcionalidades: 651,67 h (59\%). Tareas transversales: 450,83 h (41\%).
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{6cm} r r}
+\toprule
+\textbf{Tipo de tarea} & \textbf{Horas} & \textbf{\%} \\
+\midrule
+Funcionalidades & 507,50 & 50,6 \\
+Tareas transversales & 495,17 & 49,4 \\
+\midrule
+\textbf{Total} & \textbf{1.002,67} & \textbf{100,0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tareas de mayor incertidumbre}
+\textit{Qué hacer.} Identifique las tres tareas con mayor $\sigma$. Explique la causa de la incertidumbre y cómo podría reducirse (dividir la tarea, prueba de concepto, consulta al cliente).
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{4cm} r p{9cm}}
+\toprule
+\textbf{Tarea} & \textbf{$\sigma$ (h)} & \textbf{Causa y acción para reducirla} \\
+\midrule
+1.12.1 Operación, disponibilidad y concurrencia & 9,17 & \textbf{Causa:} resolver reservas simultáneas y sincronización en tiempo real (RNF-10, RNF-11) con Visual Basic 6.0 y Access, herramientas que el equipo no domina. \textbf{Acción:} hacer una prueba de concepto de reserva simultánea desde dos equipos antes de iniciar el módulo y dividir la tarea en concurrencia y sincronización. \\
+\addlinespace
+1.3.2 Asignación automática de citas & 8,33 & \textbf{Causa:} la regla de asignación depende de horarios y espacio disponible que aún no están totalmente definidos. \textbf{Acción:} confirmar las reglas con el cliente y dividir la tarea en cálculo de horarios y validación. \\
+\addlinespace
+1.11.1 Rendimiento y experiencia de usuario & 8,33 & \textbf{Causa:} lograr 2 segundos de respuesta y uso desde smartphone (RNF-02, RNF-12) con una herramienta pensada para escritorio es incierto. \textbf{Acción:} hacer una prueba de concepto de la interfaz en smartphone y de los tiempos de respuesta con datos reales. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==================== 5. UCP ====================
+\section{Puntos de Caso de Uso (UCP)}
+
+\subsection{Paso 1: Peso de los casos de uso (UUCW)}
+\textit{Qué hacer.} Cuente las transacciones de cada caso de uso en su especificación. Una transacción es un par estímulo-respuesta: el actor realiza una acción y el sistema responde. Cuente las del flujo principal y las de los flujos alternativos. Clasificación: simple (hasta 3 transacciones) = 5; medio (4 a 7) = 10; complejo (más de 7) = 15.
+
+\textit{Ejemplo (caso Movimiento Vital).} CU-01 Agendar cita. Flujo principal: (1) busca al paciente $\rightarrow$ muestra sus datos; (2) elige fisioterapeuta y fecha $\rightarrow$ muestra horarios libres; (3) elige horario $\rightarrow$ valida cruces; (4) confirma $\rightarrow$ registra la cita y programa el recordatorio. Flujos alternativos: (5) paciente nuevo $\rightarrow$ registro rápido; (6) horario ocupado $\rightarrow$ sugiere alternativas. Total: 6 transacciones, clase media, peso 10. Con los 9 casos de uso del caso: $\text{UUCW} = 70$.
+
+\begin{longtable}{p{2cm} p{5.5cm} r r l r}
+\toprule
+\textbf{ID} & \textbf{Caso de uso} & \textbf{Flujo princ.} & \textbf{Flujos alt.} & \textbf{Clase} & \textbf{Peso} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Caso de uso} & \textbf{Flujo princ.} & \textbf{Flujos alt.} & \textbf{Clase} & \textbf{Peso} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+CU-01 & Registrar clientes y canes & 2 & 2 & Medio & 10 \\
+CU-02 & Modificar información personal del cliente & 2 & 2 & Medio & 10 \\
+CU-03 & Modificar información de los canes & 3 & 2 & Medio & 10 \\
+CU-04 & Cancelar cita & 2 & 2 & Medio & 10 \\
+CU-05 & Reagendar cita & 2 & 2 & Medio & 10 \\
+CU-06 & Asignar cita por selección & 2 & 2 & Medio & 10 \\
+CU-07 & Asignar cita automáticamente & 2 & 2 & Medio & 10 \\
+CU-08 & Seleccionar servicio & 2 & 2 & Medio & 10 \\
+CU-09 & Habilitar permisos de una cuenta & 2 & 2 & Medio & 10 \\
+CU-10 & Deshabilitar permisos de una cuenta & 2 & 2 & Medio & 10 \\
+CU-11 & Modificar calendario & 3 & 2 & Medio & 10 \\
+CU-12 & Consultar horarios disponibles & 2 & 2 & Medio & 10 \\
+CU-13 & Controlar requisitos & 2 & 2 & Medio & 10 \\
+CU-14 & Editar espacio disponible & 3 & 2 & Medio & 10 \\
+CU-15 & Consultar espacio disponible & 2 & 2 & Medio & 10 \\
+CU-16 & Modificar notificaciones & 2 & 2 & Medio & 10 \\
+CU-17 & Recibir avisos de retraso & 1 & 2 & Simple & 5 \\
+CU-18 & Aplicar descuento & 2 & 2 & Medio & 10 \\
+CU-19 & Registrar pago & 2 & 2 & Medio & 10 \\
+CU-20 & Enviar sugerencia & 2 & 2 & Medio & 10 \\
+CU-21 & Ver sugerencias & 3 & 2 & Medio & 10 \\
+CU-22 & Registrar pertenencias de los canes & 3 & 2 & Medio & 10 \\
+CU-23 & Iniciar sesión & 2 & 2 & Medio & 10 \\
+CU-RNF-01 & Garantizar rendimiento y usabilidad & 2 & 2 & Medio & 10 \\
+CU-RNF-02 & Adaptar interfaz móvil y formatos locales & 2 & 2 & Medio & 10 \\
+CU-RNF-03 & Validar disponibilidad y restricciones temporales & 1 & 2 & Simple & 5 \\
+CU-RNF-04 & Aplicar seguridad, roles y protección de datos & 1 & 2 & Simple & 5 \\
+CU-RNF-05 & Gestionar concurrencia y sincronización & 1 & 2 & Simple & 5 \\
+CU-RNF-06 & Enviar recordatorios y alertas confiables & 1 & 2 & Simple & 5 \\
+CU-RNF-07 & Ejecutar respaldos automáticos & 1 & 2 & Simple & 5 \\
+\midrule
+\multicolumn{5}{r}{\textbf{UUCW}} & \textbf{270} \\
+\end{longtable}
+
+\subsection{Paso 2: Peso de los actores (UAW)}
+\textit{Qué hacer.} Clasifique cada actor. Simple = 1: sistema externo que se comunica mediante una API. Medio = 2: sistema externo que se comunica por protocolo, archivo o base de datos. Complejo = 3: persona que usa una interfaz gráfica.
+
+\textit{Ejemplo (caso Movimiento Vital).} Recepcionista, fisioterapeuta y propietaria: complejos (3 cada uno). API de WhatsApp Business: simple (1). $\text{UAW} = 10$. El paciente no es actor porque no usa el sistema directamente.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{l p{6.5cm} l r}
+\toprule
+\textbf{ID} & \textbf{Actor} & \textbf{Clase} & \textbf{Peso} \\
+\midrule
+AC-01 & Administrador (dueño) & Complejo & 3 \\
+AC-02 & Empleado de primer nivel & Complejo & 3 \\
+AC-03 & Empleado de segundo nivel & Complejo & 3 \\
+AC-04 & Cliente & Complejo & 3 \\
+AC-05 & Servicio de mensajería (WhatsApp) & Simple & 1 \\
+AC-06 & Planificador automático & Medio & 2 \\
+\midrule
+\multicolumn{3}{r}{\textbf{UAW}} & \textbf{15} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\[
+UUCP = UUCW + UAW = \underline{270} + \underline{15} = \underline{285}
+\]
+
+\subsection{Paso 3: Factor de complejidad técnica (TCF)}
+\textit{Qué hacer.} Califique cada factor de 0 (sin influencia) a 5 (influencia esencial). Resultado = peso $\times$ calificación. Cada calificación se justifica con un requisito (ID) o una característica del sistema.
+\[
+TCF = 0{,}6 + 0{,}01 \times \sum (\text{peso} \times \text{calificación})
+\]
+
+\textit{Ejemplo (caso Movimiento Vital).} T11 Seguridad especial: calificación 3, porque el sistema trata datos de salud y exige roles y consentimiento (RNF-01, RN-01). Suma de los 13 factores del caso: 28; $TCF = 0{,}6 + 0{,}01 \times 28 = 0{,}88$.
+
+\begin{longtable}{p{3.6cm} r r r p{6.8cm}}
+\toprule
+\textbf{Factor} & \textbf{Peso} & \textbf{Calif.} & \textbf{Result.} & \textbf{Justificación} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Factor} & \textbf{Peso} & \textbf{Calif.} & \textbf{Result.} & \textbf{Justificación} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+T1 Sistema distribuido & 2 & 3 & 6,0 & RNF-11: la información se sincroniza en tiempo real entre los dispositivos del dueño y de los empleados. \\
+T2 Objetivos de rendimiento & 1 & 3 & 3,0 & RNF-12: tiempo de respuesta de 2 segundos o menos al cambiar de apartado. \\
+T3 Eficiencia para el usuario final & 1 & 4 & 4,0 & RNF-01 y RNF-02: agendar una cita en poco tiempo y uso principal desde smartphone. \\
+T4 Procesamiento interno complejo & 1 & 3 & 3,0 & Asignación automática de citas (CU-07) y validación de restricciones de fechas (CU-RNF-03). \\
+T5 Código reutilizable & 1 & 2 & 2,0 & No hay requisito de reutilización; se separa en módulos por la posible evolución futura del sistema. \\
+T6 Facilidad de instalación & 0,5 & 3 & 1,5 & Instalación en los equipos del centro y configuración del servidor de respaldo (RNF-07). \\
+T7 Facilidad de uso & 0,5 & 4 & 2,0 & RNF-01 y RNF-03: usuarios sin formación técnica, interfaz en español y con formatos locales. \\
+T8 Portabilidad & 2 & 3 & 6,0 & RNF-02: debe funcionar sobre todo en smartphones y también en otros equipos. \\
+T9 Facilidad de cambio & 1 & 3 & 3,0 & El administrador modifica horarios, espacio y notificaciones (CU-11, CU-14, CU-16). \\
+T10 Concurrencia & 1 & 4 & 4,0 & RNF-10 y RNF-11: evitar dobles reservas cuando varios usuarios agendan a la vez. \\
+T11 Seguridad especial & 1 & 4 & 4,0 & RNF-08 y RNF-09: acceso por rol y cumplimiento de la Ley Orgánica de Protección de Datos Personales. \\
+T12 Acceso directo de terceros & 1 & 3 & 3,0 & Los clientes usan el sistema directamente (CU-01, CU-06) y WhatsApp envía los recordatorios (RNF-14). \\
+T13 Capacitación especial & 2 & 1 & 2,0 & Se requiere un manual y una capacitación básica para el administrador y los empleados. \\
+\midrule
+\multicolumn{3}{r}{\textbf{Suma}} & \textbf{43,5} & \\
+\end{longtable}
+
+\[
+TCF = 0{,}6 + 0{,}01 \times \underline{43{,}5} = \underline{1{,}035}
+\]
+
+\subsection{Paso 4: Factor del entorno (ECF)}
+\textit{Qué hacer.} Califique de 0 a 5 los factores del equipo que construiría el sistema. Sea realista: sobrevalorar al equipo reduce artificialmente el resultado. E7 y E8 tienen peso negativo.
+\[
+ECF = 1{,}4 - 0{,}03 \times \sum (\text{peso} \times \text{calificación})
+\]
+
+\textit{Ejemplo (caso Movimiento Vital).} E2 Experiencia en el dominio: calificación 2, porque es el primer sistema del equipo en el área de salud. Suma de los 8 factores del caso: 18; $ECF = 1{,}4 - 0{,}03 \times 18 = 0{,}86$.
+
+\begin{longtable}{p{3.6cm} r r r p{6.8cm}}
+\toprule
+\textbf{Factor} & \textbf{Peso} & \textbf{Calif.} & \textbf{Result.} & \textbf{Justificación} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Factor} & \textbf{Peso} & \textbf{Calif.} & \textbf{Result.} & \textbf{Justificación} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+E1 Familiaridad con el proceso de desarrollo & 1,5 & 2 & 3,0 & El equipo conoce el proceso de desarrollo solo por la asignatura. \\
+E2 Experiencia en el dominio & 0,5 & 1 & 0,5 & Es el primer sistema del equipo para un centro canino. \\
+E3 Experiencia en orientación a objetos & 1 & 2 & 2,0 & Conocimiento básico por los cursos de programación. \\
+E4 Capacidad del analista líder & 0,5 & 2 & 1,0 & El analista líder es estudiante y tiene poca experiencia. \\
+E5 Motivación & 1 & 4 & 4,0 & El equipo tiene interés en continuar el sistema a futuro si tiene éxito. \\
+E6 Estabilidad de los requisitos & 2 & 3 & 6,0 & Los requisitos están validados, pero quedan reglas y preguntas pendientes de validación. \\
+E7 Personal a medio tiempo & -1 & 4 & -4,0 & Los seis integrantes son estudiantes y trabajan en el proyecto a tiempo parcial. \\
+E8 Dificultad del lenguaje & -1 & 4 & -4,0 & Visual Basic 6.0 es nuevo para el equipo y es una herramienta antigua. \\
+\midrule
+\multicolumn{3}{r}{\textbf{Suma}} & \textbf{8,5} & \\
+\end{longtable}
+
+\[
+ECF = 1{,}4 - 0{,}03 \times \underline{8{,}5} = \underline{1{,}145}
+\]
+
+\subsection{Horas por punto}
+\textit{Qué hacer.} Regla de Schneider y Winters: cuente los factores E1 a E6 con calificación menor a 3 y los factores E7 y E8 con calificación mayor a 3. Hasta 2 factores: 20 h por punto; 3 o 4: 28 h; 5 o más: 36 h.
+
+\textit{Ejemplo (caso Movimiento Vital).} Solo E2 tiene calificación menor a 3; E7 y E8 no superan 3. Factores desfavorables: $1 \Rightarrow 20~\text{h}$ por punto.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{8cm} r}
+\toprule
+\textbf{Concepto} & \textbf{Valor} \\
+\midrule
+Factores E1--E6 con calificación menor a 3 & 4 \\
+Factores E7--E8 con calificación mayor a 3 & 2 \\
+Total de factores desfavorables & 6 \\
+Horas por punto & 36 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Paso 5: Resultado: puntos y esfuerzo}
+\textit{Qué hacer.} Calcule los puntos de caso de uso ajustados y el esfuerzo. Muestre el reemplazo de valores en cada fórmula.
+\[
+UCP = UUCP \times TCF \times ECF \qquad \text{Esfuerzo} = UCP \times \text{horas por punto}
+\]
+
+\textit{Ejemplo (caso Movimiento Vital).} $UCP = 80 \times 0{,}88 \times 0{,}86 = 60{,}54$ puntos. Esfuerzo = $60{,}54 \times 20 = 1.210{,}88~\text{h}$.
+
+\[
+UCP = UUCP \times TCF \times ECF = \underline{285} \times \underline{1{,}035} \times \underline{1{,}145} = \underline{337{,}75}\text{ puntos}
+\]
+\[
+\text{Esfuerzo} = UCP \times \text{horas por punto} = \underline{337{,}75} \times \underline{36} = \underline{12.159{,}00}\text{ horas-persona}
+\]
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{6cm} r}
+\toprule
+\textbf{Indicador} & \textbf{Valor} \\
+\midrule
+UUCW & 270 \\
+UAW & 15 \\
+UUCP & 285 \\
+TCF & 1,035 \\
+ECF & 1,145 \\
+UCP (puntos) & 337,75 \\
+Horas por punto & 36 \\
+Esfuerzo (horas-persona) & 12.159,00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==================== 6. RESUMEN DE RESULTADOS ====================
+\section{Resumen de resultados}
+\textit{Qué hacer.} Presente los resultados de ambas técnicas. El contraste entre ellas, la duración y el precio se desarrollarán en la siguiente etapa del Estudio de Prefactibilidad.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{8cm} r}
+\toprule
+\textbf{Técnica} & \textbf{Horas} \\
+\midrule
+EDT con PERT: esfuerzo esperado & 1.002,67 \\
+EDT con PERT: Rango 95\% & 934,86 a 1.070,48 \\
+Puntos de Caso de Uso & 12.159,00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==================== 7. DECLARACIÓN DE USO DE IA ====================
+\section{Declaración de uso de inteligencia artificial}
+\textit{Qué hacer.} Nivel autorizado: N3. Copilot puede usarse para revisar si la EDT omite tareas o para cuestionar las calificaciones de los factores. Los valores $O$, $M$, $P$ y las calificaciones son decisión del equipo. Complete una fila por cada uso.
+
+\begin{longtable}{p{3.2cm} p{2.8cm} p{4.2cm} p{4.2cm}}
+\toprule
+\textbf{Para qué se usó} & \textbf{Prompt empleado} & \textbf{Resultado obtenido} & \textbf{Análisis y aporte propio} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Para qué se usó} & \textbf{Prompt empleado} & \textbf{Resultado obtenido} & \textbf{Análisis y aporte propio} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Se utilizó para la traducción del documento ``.tex'', a documento Word. Esto fue hecho en Claude & ``Traduce este documento a un word'' & Me dio el documento como un documento word, pero al ver el formato enviado tenía partes incompletas y muchos de los cuadros implementados no se veía la información que incluyó el docente & Al revisar el formato que me dio la IA descubrí que tenía muchos errores así que decidí hacerle la misma petición a otra IA ya que las páginas en internet presentaban errores de traducción \\
+\addlinespace
+Se utilizó para la traducción del documento ``.tex'', a documento Word. Esto fue hecho en Gemini & ``Traduce esto a un pdf'' y ``Ahora dámelo en un Word'' & Primero le pedí un documento en pdf por error, después se lo pedí en word ya que lo necesitaba para poder editarlo, también tenía errores, pero distintos a los que tuvo el primer documento pedido a Claude & Al momento de revisar el nuevo documento descubrí que también tenía errores, pero al ser distintos errores decidimos unir ambos documentos para hacer uno solo y que el formato quede bien hecho \\
+\addlinespace
+Se utilizó Gemini para la traducción de las siglas en todo el documento ya que así ahorramos mucho tiempo en la búsqueda de su significado en las diapositivas de la clase & ``Ayúdame traduciendo las siglas que están en el documento'' & El significado de todas las siglas dentro de todo el documento & Se utilizó esta información para poder ir directo a la información necesaria en las diapositivas \\
+\end{longtable}
+
+\textit{Nota.} Los títulos son retráctiles ya que se está utilizando el formato de una IA.
+
+% ==================== REFERENCIAS ====================
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+
+\begin{itemize}[label={}]
+    \item Karner, G. (1993). \textit{Resource estimation for Objectory projects}. Objective Systems SF AB.
+    \item McConnell, S. (2006). \textit{Software estimation: Demystifying the black art}. Microsoft Press.
+    \item Project Management Institute. (2021). \textit{Guía de los fundamentos para la dirección de proyectos (Guía del PMBOK)} (7.\textsuperscript{a} ed.). PMI.
+    \item Schneider, G. y Winters, J. P. (2001). \textit{Applying use cases: A practical guide} (2.\textsuperscript{a} ed.). Addison-Wesley.
+    \item Mora, A. (2026). PUCESA Virtual. Obtenido de EVA Pucesa: \url{https://eva.pucesa.edu.ec/eva2026/mod/resource/view.php?id=196702}
+\end{itemize}
+
+% ==================== LISTA DE VERIFICACIÓN ====================
+\section*{Lista de verificación antes de entregar}
+\addcontentsline{toc}{section}{Lista de verificación antes de entregar}
+
+\begin{itemize}
+    \item Todos los casos de uso del modelo aparecen en la EDT y en el conteo de transacciones, con el mismo ID.
+    \item La EDT cumple la regla del 100\% e incluye las tareas transversales.
+    \item Ninguna tarea supera las 80 horas en su valor más probable.
+    \item En todas las tareas se cumple $O \le M \le P$.
+    \item $\sigma_{\text{total}}$ se calculó como raíz de la suma de varianzas.
+    \item Las transacciones de cada caso de uso coinciden con su especificación.
+    \item Los 13 factores técnicos y los 8 del entorno tienen calificación y justificación.
+    \item Cada fórmula muestra el reemplazo de valores.
+    \item Se completó la declaración de uso de IA.
+    \item Se eliminaron los recuadros de instrucciones, los ejemplos y los textos entre corchetes.
+\end{itemize}
+
+\textit{Nota.} Los puntos negros equivalen a que las tareas fueron completadas.
+
+\end{document}
